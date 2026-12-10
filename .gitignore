@@ -1,0 +1,29 @@
+# .NET build outputs
+**/bin/
+**/obj/
+.vs/
+TestResults/
+
+# IDE/user files
+*.user
+*.suo
+.idea/
+.DS_Store
+
+# Local secrets/configuration
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+*.pfx
+*.p12
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local artifacts
+*.log
+*.tmp

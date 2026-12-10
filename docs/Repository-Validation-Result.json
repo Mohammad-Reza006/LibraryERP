@@ -1,0 +1,14 @@
+{
+  "status": "PASS_REPOSITORY_STRUCTURE",
+  "targetFramework": "net8.0",
+  "projects": [
+    "LibraryERP.Domain/LibraryERP.Domain.csproj"
+  ],
+  "fourLayerFoldersPresent": true,
+  "unimplementedLayerFolders": [
+    "LibraryERP.Application",
+    "LibraryERP.Infrastructure",
+    "LibraryERP.Web"
+  ],
+  "errors": []
+}

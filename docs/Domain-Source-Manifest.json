@@ -1,0 +1,434 @@
+{
+  "description": "SHA-256 manifest for the reviewed Domain entity, enum, and common interface source files included in this monorepo bootstrap.",
+  "fileCount": 107,
+  "files": [
+    {
+      "path": "Entities/Audit/ActivityEvent.cs",
+      "sha256": "4feb5377547d3868c1506029d6dc48a165a8f9aa9315bc331be8c680eb9789ed"
+    },
+    {
+      "path": "Entities/Catalog/Author.cs",
+      "sha256": "e65f0b00284eb395b884104c1c0502f6fa7c50993707ec56d47b4364d7093795"
+    },
+    {
+      "path": "Entities/Catalog/BookEdition.cs",
+      "sha256": "5c1906d24e5efc0670615c3b653c5156112a18901cc89a4b4a3ca0b3d7eb95b3"
+    },
+    {
+      "path": "Entities/Catalog/BookEditionCategory.cs",
+      "sha256": "e2f19be85dc0ae0d3da63085ba2d9b04e40df9111a82d28d3aaea6c85a17f93c"
+    },
+    {
+      "path": "Entities/Catalog/BookWork.cs",
+      "sha256": "7e3d44b30d4ba3205b87779eee441bcbef27cdd92915046cabe61fa85ec8a9d7"
+    },
+    {
+      "path": "Entities/Catalog/BookWorkAuthor.cs",
+      "sha256": "d86f651a356120ff3d852cbdc2123837fa0439646946d14521743014e5e2a792"
+    },
+    {
+      "path": "Entities/Catalog/Category.cs",
+      "sha256": "2bfe91544bdcce86835d7e8f287b590727be94ca3ee3c3f67724af2e3e46ef67"
+    },
+    {
+      "path": "Entities/Catalog/Publisher.cs",
+      "sha256": "90a81f06ba7e381dda285239ecac237ba38690bb7bdfc9fc4fc410e2a018e9e6"
+    },
+    {
+      "path": "Entities/Circulation/BookCopy.cs",
+      "sha256": "94cf058c1ee9a9e8b162b4f6a7d33632096440c669f132d0924b3caae8f26609"
+    },
+    {
+      "path": "Entities/Circulation/BookReservation.cs",
+      "sha256": "76fc8921070ae4b693c2b2d25a2fbf7a0b07061f301d79b878a1c1d8e0d3c7a7"
+    },
+    {
+      "path": "Entities/Circulation/BorrowingRule.cs",
+      "sha256": "6c115ecc9075ea8f8b093567a165875b02a30e31b01445868f5cee1850c9c340"
+    },
+    {
+      "path": "Entities/Circulation/Loan.cs",
+      "sha256": "00a27aba179346d3254414618486f0b0753731db5857fbd32fedc3de177eb9e1"
+    },
+    {
+      "path": "Entities/Crm/CustomerAddress.cs",
+      "sha256": "bc0acbacdb3570d622d5ee17df5e9016612b0e1044b67d3e8db7cbb32db6299b"
+    },
+    {
+      "path": "Entities/Crm/CustomerContact.cs",
+      "sha256": "0fc59f868df0a03c98f56d8cfe45e52a7c400106982ddcfe2c473305ce15fa7e"
+    },
+    {
+      "path": "Entities/Crm/CustomerInteraction.cs",
+      "sha256": "d37c796055b155751665325fc88622af6294c3c4232c1aacc48b232e3ca309e1"
+    },
+    {
+      "path": "Entities/Crm/CustomerProfile.cs",
+      "sha256": "78704bee9b63c63b4d0b076a1b348efd49ccb15392c80a0fba5456f3f8ffb58a"
+    },
+    {
+      "path": "Entities/Crm/CustomerTag.cs",
+      "sha256": "fa0b82eab058e0e895e670b6136bb7ecdfc769e5411de88c0ef49b332497607f"
+    },
+    {
+      "path": "Entities/Crm/CustomerTagAssignment.cs",
+      "sha256": "6cd3e4466f9097abfd5baacffcd81205a3962a74d0dac9b65fc273d04f610fcd"
+    },
+    {
+      "path": "Entities/Crm/ServiceRequest.cs",
+      "sha256": "364094237c07ac01d4eb13d335d87c930fc616b723105821bb159f4897bebe43"
+    },
+    {
+      "path": "Entities/Devices/Camera.cs",
+      "sha256": "3fbb5b1a4d612e64235efdd9a42fdeb6549424989fc7ae918b3ecce6d13f43e9"
+    },
+    {
+      "path": "Entities/Devices/Device.cs",
+      "sha256": "d5565861a0c49b81cb3d0b6567a9432349393a8311f02bed175cfd8de26b2404"
+    },
+    {
+      "path": "Entities/Devices/DeviceCommand.cs",
+      "sha256": "b94699bac5f5a3d8b0ab727d131c3f4cf3b35b37db9e95e11cc0479fcd67f08e"
+    },
+    {
+      "path": "Entities/Devices/SecurityIncident.cs",
+      "sha256": "812da6f99ad8381fbac0a2655db6f50f6caa4a4da147077b52d324e9b94bbfc4"
+    },
+    {
+      "path": "Entities/Devices/VideoEvidenceClip.cs",
+      "sha256": "7d9b3352162b8dad42f31b690e5e79e49de89308374c80ab3f6db776eca425be"
+    },
+    {
+      "path": "Entities/Facilities/Resource.cs",
+      "sha256": "6355b26b208379f107b6c92d1429601ea703d2c1030fb9a290286b90788499e6"
+    },
+    {
+      "path": "Entities/Facilities/ResourceReservation.cs",
+      "sha256": "04c12fc81be1aeb04abd674274404c9124b96243130d7688018625789bdcf639"
+    },
+    {
+      "path": "Entities/Files/FileAsset.cs",
+      "sha256": "d73f92b2f87e7c7a907924b4672840418079ffe09c71ac223b50e47b47b39e49"
+    },
+    {
+      "path": "Entities/Finance/EmployeeSalaryRecord.cs",
+      "sha256": "646140671ece1858e57826c73ac0bfd11c6a21f348a5bd5f7ae7e3cf416ab6c2"
+    },
+    {
+      "path": "Entities/Finance/Expense.cs",
+      "sha256": "699778d3be1cf559bdd89d150b7f54e1fc9dd57fd3855077313053f27ecd5c9c"
+    },
+    {
+      "path": "Entities/Finance/Invoice.cs",
+      "sha256": "f103c4092e05caebe37956e9aa0872b7f99b503575ab06eca9b0302631aa269f"
+    },
+    {
+      "path": "Entities/Finance/Payment.cs",
+      "sha256": "9518cfc663023750a26d603fe7b4e1105c5aa7e4fa8e4fa10e32d15d919a02ef"
+    },
+    {
+      "path": "Entities/Finance/PaymentAttempt.cs",
+      "sha256": "02323deb5944cca6cab034c4279d7a2892fac102b00f8445b49f4878e958d023"
+    },
+    {
+      "path": "Entities/Finance/PayrollPeriod.cs",
+      "sha256": "b7e3ec8a72df1fd16f4b146a65b7bd2f8670b6d588cda20b355a5665e644b687"
+    },
+    {
+      "path": "Entities/Finance/Payslip.cs",
+      "sha256": "03cfebabd402dab2b68ed612188f985fc980914de93afdaae79cb3e88c87c6dd"
+    },
+    {
+      "path": "Entities/Finance/Refund.cs",
+      "sha256": "ac0abef91054b29b9a8289f588935970e4e0a01b9fa7d2eb50cd6b0462af6879"
+    },
+    {
+      "path": "Entities/Identity/User.cs",
+      "sha256": "31da87bee3e8c6a76b0ee2dc26bfebb4e89b467121c507c9ab2306dedf36b042"
+    },
+    {
+      "path": "Entities/Inventory/Product.cs",
+      "sha256": "30eaef94c4f3a5361a907cecf227427e198fbf921ef92cdfe37e09d31e17d94e"
+    },
+    {
+      "path": "Entities/Inventory/StockBalance.cs",
+      "sha256": "32b7ada166d00a261c11af3ba81b1610bbbabdf5b857a98355fd8cee9f50821e"
+    },
+    {
+      "path": "Entities/Inventory/StockMovement.cs",
+      "sha256": "d5ca9158d80f7073e1f5666d229b8356704a1d6096de329ade90d6ac52d37781"
+    },
+    {
+      "path": "Entities/Inventory/Supplier.cs",
+      "sha256": "c08c62ab30be297ed543bc1672b8ce892c3f4a18407c0fefaa5cb998c797dd84"
+    },
+    {
+      "path": "Entities/Inventory/Warehouse.cs",
+      "sha256": "eaaf1d99c904216eb212df43b502742a48559f7bbd82a85440ce61a6d4101d2f"
+    },
+    {
+      "path": "Entities/Membership/CustomerMembership.cs",
+      "sha256": "7d323ab25eed7d1a8d45ab72b13842d72506c14e55f114143e271a04e505687d"
+    },
+    {
+      "path": "Entities/Membership/MembershipPlan.cs",
+      "sha256": "bd9b07d986e1aac86b4a08fbfcf10e240b4b2bec6efaa03c168ef9268d178196"
+    },
+    {
+      "path": "Entities/Messaging/Conversation.cs",
+      "sha256": "3a511da1ca8cf079c5d6f3054357270eff55328578eb785e515ec213c3ab32c0"
+    },
+    {
+      "path": "Entities/Messaging/ConversationParticipant.cs",
+      "sha256": "26e8a862d23a84c303fa502b140ac4b41629dc02ea0030ace866a1cf231937ac"
+    },
+    {
+      "path": "Entities/Messaging/Message.cs",
+      "sha256": "2bd2dd86fb9168d64bead4a86d6809c155929baacf372c6595683216c07d2c5a"
+    },
+    {
+      "path": "Entities/Notifications/UserNotification.cs",
+      "sha256": "9eef1884dfb6eb62a2f7b9ecbdf1a16c88a06b40e66add196acf0fd4eb6a6663"
+    },
+    {
+      "path": "Entities/Organization/Branch.cs",
+      "sha256": "d419dd722e33bae058118e2eee019877d87ca099f9a080b4ab33b6d6ce5d4f2b"
+    },
+    {
+      "path": "Entities/Organization/BranchService.cs",
+      "sha256": "2e2d56a9c7dda0f92c0432acb7ee8c14fa88375fcd65d4c1703d88f1150db487"
+    },
+    {
+      "path": "Entities/Organization/TenantSetting.cs",
+      "sha256": "238543ab623498b50693ccac574a6ef59795095c1d225e771541aef4808a7c5e"
+    },
+    {
+      "path": "Entities/Platform/PlatformPlan.cs",
+      "sha256": "5c4eb4f3b296eeef26689c5388487bf678285913e259fed31c87c06cf86721b6"
+    },
+    {
+      "path": "Entities/Platform/Tenant.cs",
+      "sha256": "7326014610b1bb5da5cb6db8ed3f943a5e27dc3d75419886347e028bbb3ce786"
+    },
+    {
+      "path": "Entities/Platform/TenantSubscription.cs",
+      "sha256": "9b5f9904dbd54f8cc01d5030ddc1ff9aecf056ef9e56e066091614ee9cdf7f3b"
+    },
+    {
+      "path": "Entities/Security/Permission.cs",
+      "sha256": "6b63ef60768422db4cd57061e9daf91d76a0e1bab888bdbabe463c81b6b77b7c"
+    },
+    {
+      "path": "Entities/Security/Role.cs",
+      "sha256": "43254acd134750b41f2bf0fb783827fd0c3ed59a91d57599a79e505f40653e49"
+    },
+    {
+      "path": "Entities/Security/RolePermission.cs",
+      "sha256": "bccb3fc98e4fd21827e5164139074538cbcd1c270d101e088b5664668f5364a1"
+    },
+    {
+      "path": "Entities/Security/UserRoleAssignment.cs",
+      "sha256": "0e1891e9c3a54a171e9662b8f9e7604ad478230342f82c08dd8a50af066077ae"
+    },
+    {
+      "path": "Entities/Security/UserTenantAccess.cs",
+      "sha256": "edfbcc7f5d176d70ca6d45d348e2ab30300c875da11140ba9af7385963f4dc9e"
+    },
+    {
+      "path": "Entities/Shop/Cart.cs",
+      "sha256": "f7bfd9078506aabae42c5bc3093a1e4304d6aee494fb491494077094ebdb1bf9"
+    },
+    {
+      "path": "Entities/Shop/CartItem.cs",
+      "sha256": "b32443c8420d51431f3cfd7ea31d1f9cf0a0d08e1deb5477f4a64663f9998941"
+    },
+    {
+      "path": "Entities/Shop/Order.cs",
+      "sha256": "da10fb3c39af12fb1fee8a6709420cd4d3dbd2436db2247261ec0904efc3df03"
+    },
+    {
+      "path": "Entities/Shop/OrderFulfillment.cs",
+      "sha256": "a4fd2538bbed606078b9e38be1b5189a413854f2927571fbdc465b99590449c8"
+    },
+    {
+      "path": "Entities/Shop/OrderItem.cs",
+      "sha256": "2fa2fa9ba4fcc5bc6700c52dc831fd24bc0b02b4c1f6ea9ea4030f5efc58a89c"
+    },
+    {
+      "path": "Entities/Shop/ProductListing.cs",
+      "sha256": "c9ebd64c4cda5ac8cdd1abcc6f9070939e98b5f16b5c0eece45b4db0b0587087"
+    },
+    {
+      "path": "Entities/Shop/Storefront.cs",
+      "sha256": "1a80c0635142825edddfb84c09f2b5169ea74adb1f736aced333aaacc27ae76e"
+    },
+    {
+      "path": "Entities/Staff/EmployeeBranchAssignment.cs",
+      "sha256": "0910c8a43b5909e229a0f78f6063d73c3f7c5f43811a07c11d0b67de7999f98b"
+    },
+    {
+      "path": "Entities/Staff/EmployeeProfile.cs",
+      "sha256": "e1f466c636ab0b6cd2e41aed7f7709d57e0d6c77f250e804404012d3a9fdab5f"
+    },
+    {
+      "path": "Enums/Circulation/BookCopyCirculationStatus.cs",
+      "sha256": "fa047062f8e36effd982e50192804ea2a7e99001690ac08499c9de8c0e307bb0"
+    },
+    {
+      "path": "Enums/Circulation/BookCopyCondition.cs",
+      "sha256": "8206152bc72bdb8f09d475d83d5305068f3303b85d6f2b2ebb485edd182ba5b6"
+    },
+    {
+      "path": "Enums/Circulation/BookReservationStatus.cs",
+      "sha256": "e016747a3bee73f8f51f6c35a40cfd97c7832500af520bb4dea88ce49e076235"
+    },
+    {
+      "path": "Enums/Circulation/LoanStatus.cs",
+      "sha256": "56b32206e2a5a3e9f04edd2ec3dae3d51dcec1a2950f444b171d84e849771047"
+    },
+    {
+      "path": "Enums/Crm/CustomerContactType.cs",
+      "sha256": "3b48afbb0c111186e16ebc08b1a097780fe8e1a30d17f1595e51e21f01bef6a5"
+    },
+    {
+      "path": "Enums/Crm/CustomerInteractionType.cs",
+      "sha256": "5766303dd5f8dc253d9683fa9cd1711699f2c77f197d95d4a090786f208e2eaf"
+    },
+    {
+      "path": "Enums/Crm/CustomerStatus.cs",
+      "sha256": "f73cef53c6a3aa4e906ac78b9a54372aad58aeaddaec693c2e9089d63865a61d"
+    },
+    {
+      "path": "Enums/Crm/Gender.cs",
+      "sha256": "55ac5aa0ab18afc7ab5b4386ab99a7276be0916775c6ecced4e4ba8da4169a88"
+    },
+    {
+      "path": "Enums/Crm/ServiceRequestPriority.cs",
+      "sha256": "b7414b1a49154d4e4a7d066f4e22dab6d6d194e962a371105db376ebe29a59c4"
+    },
+    {
+      "path": "Enums/Crm/ServiceRequestStatus.cs",
+      "sha256": "40eec7e3d46245b01ba2871b11cb0aa845ef6a5295bbe152281155850bdbc6e6"
+    },
+    {
+      "path": "Enums/Devices/DeviceCommandStatus.cs",
+      "sha256": "17b555480fff8d9c1e80ca011d9246b2fd1650431afb051faa42f8d06c8c1114"
+    },
+    {
+      "path": "Enums/Devices/DeviceStatus.cs",
+      "sha256": "604b5196d7ae7bc7e80af839939b091322d6359033966862801aac6924fda946"
+    },
+    {
+      "path": "Enums/Devices/IncidentDetectionSource.cs",
+      "sha256": "7a978875ecaa496ebd6e55aa09b9730ef68d8da2d6b4130ad967a075c2eb9d43"
+    },
+    {
+      "path": "Enums/Devices/SecurityIncidentStatus.cs",
+      "sha256": "78196992b502673941f1490cfab26415039c3d80780ad8d0ade39f886cbd9a83"
+    },
+    {
+      "path": "Enums/Facilities/ResourceReservationStatus.cs",
+      "sha256": "489f093ec43617f2677df85db2d7aa58a9f1aeb4d3715664b3dc5d1168ea3b7b"
+    },
+    {
+      "path": "Enums/Files/FileClassification.cs",
+      "sha256": "0a3988713fe62d8706ecd86f5faccf7595ddb8a1fd187680f6c32e90c2d3da56"
+    },
+    {
+      "path": "Enums/Finance/InvoiceStatus.cs",
+      "sha256": "babf347350bdf2ea941c526d0271bfb69dbe3a445dd9104be7c19e9d52eb4d3c"
+    },
+    {
+      "path": "Enums/Finance/InvoiceType.cs",
+      "sha256": "c73e821cc1f69d6bc42722ff5f9580b039d41aab397b749a15a4d29df9e3eb1b"
+    },
+    {
+      "path": "Enums/Finance/PaymentAttemptStatus.cs",
+      "sha256": "063a03973cc5c9cceb4c36e43ddfa92cf210bb1de16d4e60c1c3f719dab60cb0"
+    },
+    {
+      "path": "Enums/Finance/PaymentMethod.cs",
+      "sha256": "b1e8b216a8a53eb34f6a115db5b2a45f9b0e6530f22a63590453c73f07013c5d"
+    },
+    {
+      "path": "Enums/Finance/PaymentStatus.cs",
+      "sha256": "29d78bf9d5e7361ff1326ff02f32636f35cd5b1e9e056b13670ef8fc1ea2b52f"
+    },
+    {
+      "path": "Enums/Finance/PayrollPeriodStatus.cs",
+      "sha256": "c1009813f003c8718bbfb8a02668540ff15c8b9a50e66563ea2aa25cd7b44c72"
+    },
+    {
+      "path": "Enums/Finance/PayslipStatus.cs",
+      "sha256": "8842e2476c01721f3fddd39255c754d1187b110badbf885309fffab573db398d"
+    },
+    {
+      "path": "Enums/Finance/RefundStatus.cs",
+      "sha256": "3cb63caaba0578b125876eabe1cc80a2ecf21c3b3efe718542b448a11c97f7d0"
+    },
+    {
+      "path": "Enums/Inventory/ProductType.cs",
+      "sha256": "202ef559f47b68faf409b69e6abbcaddafef7eb312a2dba93db323518ad108ad"
+    },
+    {
+      "path": "Enums/Inventory/StockMovementType.cs",
+      "sha256": "a956c1779ee5f07a1bc11036652d57b41c501b20b23d54a054497f9ab9c11e42"
+    },
+    {
+      "path": "Enums/Membership/CustomerMembershipStatus.cs",
+      "sha256": "4d9b95139fdb4e3f6900708a81972cb50aa13815da22b8553a972cc6e45be4f0"
+    },
+    {
+      "path": "Enums/Messaging/ConversationType.cs",
+      "sha256": "d70e02169c882d5041d63d4a92588da52293ba1d985fd16f5eea07fa3d4fa0cb"
+    },
+    {
+      "path": "Enums/Messaging/MessageType.cs",
+      "sha256": "7216b4ee7edfb6d3e0c86ca9989427bf1b02b0fefc2a69d28624166d70c4af34"
+    },
+    {
+      "path": "Enums/Platform/TenantSubscriptionStatus.cs",
+      "sha256": "48b6063c0236688cdd2d511b8e68383e7c2fc15a477b9bdab9421dfeb045a7da"
+    },
+    {
+      "path": "Enums/Shop/CartStatus.cs",
+      "sha256": "c84843e43ceb514ae2cf406751d1cdc2a3f6503b66ee9f00b7d94b8a5c8f9f4f"
+    },
+    {
+      "path": "Enums/Shop/FulfillmentMethod.cs",
+      "sha256": "c007275cc02e3d63053ccd9182bb20ed75e8b9baf55db9c849b2cf4a01111fa5"
+    },
+    {
+      "path": "Enums/Shop/FulfillmentStatus.cs",
+      "sha256": "a9a2c73a13b57a6cc97ad097166c036da6773906a79afec35927406a12eb8bfc"
+    },
+    {
+      "path": "Enums/Shop/FulfillmentType.cs",
+      "sha256": "67da74aefb2e45ce75eee069ac82bcb31d1f4b69cd5792fadaead54f2b96d5dc"
+    },
+    {
+      "path": "Enums/Shop/OrderStatus.cs",
+      "sha256": "ea1120aeec00dda78a2f21dfd93a102a068ed7d861db601fb1281eae8c36538c"
+    },
+    {
+      "path": "Enums/Staff/EmploymentStatus.cs",
+      "sha256": "8f08c4f04e8c92a35981e3905410e2355fe1a333fa1dd2d07d78ab826f54d765"
+    },
+    {
+      "path": "Common/Interfaces/IConcurrencyTracked.cs",
+      "sha256": "d150299e9c388f15589dc83a5c3dd169a5643d7f20a91b2f0f074631be8063f1"
+    },
+    {
+      "path": "Common/Interfaces/IGlobalOrTenantScoped.cs",
+      "sha256": "c3250164415eb79c77de2cf60aa511dabca1c6b616cdf830f3a1787c2e1cb365"
+    },
+    {
+      "path": "Common/Interfaces/ISoftDeletable.cs",
+      "sha256": "0aed75936469bff98a201a44f8b780652e1772d9364b4ce94e2e62ffc520eddb"
+    },
+    {
+      "path": "Common/Interfaces/ITenantOwned.cs",
+      "sha256": "7a209d9996ba587f4254e741b74058155172c85250e17d6683e97f2574d6356e"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "status": "PASS_DEEP_STATIC_SOURCE_CHECKS",
+  "targetFramework": "net8.0",
+  "entities": 67,
+  "sqlScalarColumnsMapped": 553,
+  "publicScalarAndNavigationProperties": 787,
+  "activeForeignKeys": 117,
+  "dependentAndInverseNavigationPropertiesVerified": 234,
+  "byteBackedEnums": 36,
+  "dictionaryEnums": 35,
+  "genderEnum": true,
+  "tenantStatusRemainsByte": true,
+  "primaryKeyCatalogEntriesWithColumns": 67,
+  "checkCatalogEntriesWithDefinitions": 109,
+  "efCoreDependencies": 0,
+  "dotnetSdkAvailable": true,
+  "dotnetBuildExecuted": false,
+  "csharpLexicalErrors": 0,
+  "errors": []
+}

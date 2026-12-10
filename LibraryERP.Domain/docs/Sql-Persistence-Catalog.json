@@ -1,0 +1,4246 @@
+{
+  "sourceSql": "LibraryERP_v0.4_Create_All_Tables_Phase8.sql",
+  "sourceSqlSha256": "7e037c765f75636bcef6134106824df00bfe968b38f9c47e0bd5ed29e689b535",
+  "primaryKeys": [
+    {
+      "type": "PK",
+      "table": "platform.Tenants",
+      "name": "PK_Tenants",
+      "columns": [
+        "TenantId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "platform.PlatformPlans",
+      "name": "PK_PlatformPlans",
+      "columns": [
+        "PlatformPlanId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "platform.TenantSubscriptions",
+      "name": "PK_TenantSubscriptions",
+      "columns": [
+        "TenantSubscriptionId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "organization.Branches",
+      "name": "PK_Branches",
+      "columns": [
+        "BranchId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "organization.TenantSettings",
+      "name": "PK_TenantSettings",
+      "columns": [
+        "TenantSettingId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "organization.BranchServices",
+      "name": "PK_BranchServices",
+      "columns": [
+        "BranchServiceId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "identity.Users",
+      "name": "PK_Users",
+      "columns": [
+        "UserId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "security.Roles",
+      "name": "PK_Roles",
+      "columns": [
+        "RoleId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "security.Permissions",
+      "name": "PK_Permissions",
+      "columns": [
+        "PermissionId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "security.RolePermissions",
+      "name": "PK_RolePermissions",
+      "columns": [
+        "RoleId",
+        "PermissionId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "security.UserTenantAccess",
+      "name": "PK_UserTenantAccess",
+      "columns": [
+        "UserTenantAccessId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "security.UserRoleAssignments",
+      "name": "PK_UserRoleAssignments",
+      "columns": [
+        "UserRoleAssignmentId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "staff.EmployeeProfiles",
+      "name": "PK_EmployeeProfiles",
+      "columns": [
+        "EmployeeProfileId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "staff.EmployeeBranchAssignments",
+      "name": "PK_EmployeeBranchAssignments",
+      "columns": [
+        "EmployeeBranchAssignmentId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "crm.CustomerProfiles",
+      "name": "PK_CustomerProfiles",
+      "columns": [
+        "CustomerProfileId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "crm.CustomerContacts",
+      "name": "PK_CustomerContacts",
+      "columns": [
+        "CustomerContactId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "crm.CustomerAddresses",
+      "name": "PK_CustomerAddresses",
+      "columns": [
+        "CustomerAddressId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "crm.CustomerTags",
+      "name": "PK_CustomerTags",
+      "columns": [
+        "CustomerTagId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "crm.CustomerTagAssignments",
+      "name": "PK_CustomerTagAssignments",
+      "columns": [
+        "CustomerProfileId",
+        "CustomerTagId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "crm.CustomerInteractions",
+      "name": "PK_CustomerInteractions",
+      "columns": [
+        "CustomerInteractionId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "crm.ServiceRequests",
+      "name": "PK_ServiceRequests",
+      "columns": [
+        "ServiceRequestId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "catalog.Publishers",
+      "name": "PK_Publishers",
+      "columns": [
+        "PublisherId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "catalog.Authors",
+      "name": "PK_Authors",
+      "columns": [
+        "AuthorId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "catalog.BookWorks",
+      "name": "PK_BookWorks",
+      "columns": [
+        "BookWorkId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "catalog.BookWorkAuthors",
+      "name": "PK_BookWorkAuthors",
+      "columns": [
+        "BookWorkId",
+        "AuthorId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "catalog.BookEditions",
+      "name": "PK_BookEditions",
+      "columns": [
+        "BookEditionId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "catalog.Categories",
+      "name": "PK_Categories",
+      "columns": [
+        "CategoryId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "catalog.BookEditionCategories",
+      "name": "PK_BookEditionCategories",
+      "columns": [
+        "BookEditionId",
+        "CategoryId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "circulation.BookCopies",
+      "name": "PK_BookCopies",
+      "columns": [
+        "BookCopyId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "membership.MembershipPlans",
+      "name": "PK_MembershipPlans",
+      "columns": [
+        "MembershipPlanId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "membership.CustomerMemberships",
+      "name": "PK_CustomerMemberships",
+      "columns": [
+        "CustomerMembershipId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "circulation.BorrowingRules",
+      "name": "PK_BorrowingRules",
+      "columns": [
+        "BorrowingRuleId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "circulation.Loans",
+      "name": "PK_Loans",
+      "columns": [
+        "LoanId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "circulation.BookReservations",
+      "name": "PK_BookReservations",
+      "columns": [
+        "BookReservationId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "inventory.Products",
+      "name": "PK_Products",
+      "columns": [
+        "ProductId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "inventory.Warehouses",
+      "name": "PK_Warehouses",
+      "columns": [
+        "WarehouseId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "inventory.StockBalances",
+      "name": "PK_StockBalances",
+      "columns": [
+        "StockBalanceId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "inventory.StockMovements",
+      "name": "PK_StockMovements",
+      "columns": [
+        "StockMovementId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "inventory.Suppliers",
+      "name": "PK_Suppliers",
+      "columns": [
+        "SupplierId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "shop.Storefronts",
+      "name": "PK_Storefronts",
+      "columns": [
+        "StorefrontId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "shop.ProductListings",
+      "name": "PK_ProductListings",
+      "columns": [
+        "ProductListingId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "shop.Carts",
+      "name": "PK_Carts",
+      "columns": [
+        "CartId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "shop.CartItems",
+      "name": "PK_CartItems",
+      "columns": [
+        "CartItemId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "shop.Orders",
+      "name": "PK_Orders",
+      "columns": [
+        "OrderId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "shop.OrderItems",
+      "name": "PK_OrderItems",
+      "columns": [
+        "OrderItemId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "shop.OrderFulfillments",
+      "name": "PK_OrderFulfillments",
+      "columns": [
+        "OrderFulfillmentId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "finance.Invoices",
+      "name": "PK_Invoices",
+      "columns": [
+        "InvoiceId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "finance.Payments",
+      "name": "PK_Payments",
+      "columns": [
+        "PaymentId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "finance.PaymentAttempts",
+      "name": "PK_PaymentAttempts",
+      "columns": [
+        "PaymentAttemptId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "finance.Refunds",
+      "name": "PK_Refunds",
+      "columns": [
+        "RefundId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "finance.Expenses",
+      "name": "PK_Expenses",
+      "columns": [
+        "ExpenseId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "finance.PayrollPeriods",
+      "name": "PK_PayrollPeriods",
+      "columns": [
+        "PayrollPeriodId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "finance.EmployeeSalaryRecords",
+      "name": "PK_EmployeeSalaryRecords",
+      "columns": [
+        "EmployeeSalaryRecordId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "finance.Payslips",
+      "name": "PK_Payslips",
+      "columns": [
+        "PayslipId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "messaging.Conversations",
+      "name": "PK_Conversations",
+      "columns": [
+        "ConversationId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "messaging.ConversationParticipants",
+      "name": "PK_ConversationParticipants",
+      "columns": [
+        "ConversationParticipantId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "messaging.Messages",
+      "name": "PK_Messages",
+      "columns": [
+        "MessageId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "notifications.UserNotifications",
+      "name": "PK_UserNotifications",
+      "columns": [
+        "UserNotificationId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "files.FileAssets",
+      "name": "PK_FileAssets",
+      "columns": [
+        "FileAssetId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "devices.Devices",
+      "name": "PK_Devices",
+      "columns": [
+        "DeviceId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "devices.Cameras",
+      "name": "PK_Cameras",
+      "columns": [
+        "CameraId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "devices.DeviceCommands",
+      "name": "PK_DeviceCommands",
+      "columns": [
+        "DeviceCommandId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "devices.SecurityIncidents",
+      "name": "PK_SecurityIncidents",
+      "columns": [
+        "SecurityIncidentId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "devices.VideoEvidenceClips",
+      "name": "PK_VideoEvidenceClips",
+      "columns": [
+        "VideoEvidenceClipId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "facilities.Resources",
+      "name": "PK_Resources",
+      "columns": [
+        "ResourceId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "facilities.ResourceReservations",
+      "name": "PK_ResourceReservations",
+      "columns": [
+        "ResourceReservationId"
+      ]
+    },
+    {
+      "type": "PK",
+      "table": "audit.ActivityEvents",
+      "name": "PK_ActivityEvents",
+      "columns": [
+        "ActivityEventId"
+      ]
+    }
+  ],
+  "uniqueConstraints": [
+    {
+      "type": "UQ",
+      "table": "platform.Tenants",
+      "name": "UQ_Tenants_Code",
+      "columns": [
+        "TenantCode"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "platform.PlatformPlans",
+      "name": "UQ_PlatformPlans_Code",
+      "columns": [
+        "Code"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "platform.TenantSubscriptions",
+      "name": "UQ_TenantSubs_TenantId",
+      "columns": [
+        "TenantId",
+        "TenantSubscriptionId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "organization.Branches",
+      "name": "UQ_Branches_Tenant_Branch",
+      "columns": [
+        "TenantId",
+        "BranchId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "organization.Branches",
+      "name": "UQ_Branches_Code",
+      "columns": [
+        "TenantId",
+        "BranchCode"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "organization.TenantSettings",
+      "name": "UQ_TenantSettings_Key",
+      "columns": [
+        "TenantId",
+        "SettingKey"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "organization.BranchServices",
+      "name": "UQ_BranchServices",
+      "columns": [
+        "TenantId",
+        "BranchId",
+        "ServiceCode"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "identity.Users",
+      "name": "UQ_Users_UserName",
+      "columns": [
+        "UserName"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "security.Roles",
+      "name": "UQ_Roles_Tenant_Code",
+      "columns": [
+        "TenantId",
+        "Code"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "security.Permissions",
+      "name": "UQ_Permissions_Code",
+      "columns": [
+        "Code"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "security.UserTenantAccess",
+      "name": "UQ_UserTenantAccess",
+      "columns": [
+        "UserId",
+        "TenantId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "staff.EmployeeProfiles",
+      "name": "UQ_EmployeeProfiles_Tenant_Id",
+      "columns": [
+        "TenantId",
+        "EmployeeProfileId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "staff.EmployeeProfiles",
+      "name": "UQ_EmployeeProfiles_Number",
+      "columns": [
+        "TenantId",
+        "EmployeeNumber"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "staff.EmployeeProfiles",
+      "name": "UQ_EmployeeProfiles_User",
+      "columns": [
+        "TenantId",
+        "UserId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "crm.CustomerProfiles",
+      "name": "UQ_CustomerProfiles_Tenant_Id",
+      "columns": [
+        "TenantId",
+        "CustomerProfileId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "crm.CustomerProfiles",
+      "name": "UQ_CustomerProfiles_Number",
+      "columns": [
+        "TenantId",
+        "CustomerNumber"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "crm.CustomerTags",
+      "name": "UQ_CustomerTags",
+      "columns": [
+        "TenantId",
+        "Name"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "crm.ServiceRequests",
+      "name": "UQ_ServiceRequests_Number",
+      "columns": [
+        "TenantId",
+        "RequestNumber"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "catalog.Publishers",
+      "name": "UQ_Publishers_Name",
+      "columns": [
+        "Name"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "circulation.BookCopies",
+      "name": "UQ_BookCopies_Tenant_Id",
+      "columns": [
+        "TenantId",
+        "BookCopyId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "circulation.BookCopies",
+      "name": "UQ_BookCopies_Barcode",
+      "columns": [
+        "TenantId",
+        "Barcode"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "membership.MembershipPlans",
+      "name": "UQ_MembershipPlans_Tenant_Id",
+      "columns": [
+        "TenantId",
+        "MembershipPlanId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "inventory.Products",
+      "name": "UQ_Products_Tenant_Id",
+      "columns": [
+        "TenantId",
+        "ProductId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "inventory.Products",
+      "name": "UQ_Products_SKU",
+      "columns": [
+        "TenantId",
+        "SKU"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "inventory.Warehouses",
+      "name": "UQ_Warehouses_Tenant_Id",
+      "columns": [
+        "TenantId",
+        "WarehouseId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "inventory.Warehouses",
+      "name": "UQ_Warehouses_Code",
+      "columns": [
+        "TenantId",
+        "Code"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "inventory.StockBalances",
+      "name": "UQ_StockBalances",
+      "columns": [
+        "TenantId",
+        "WarehouseId",
+        "ProductId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "inventory.Suppliers",
+      "name": "UQ_Suppliers_Tenant_Id",
+      "columns": [
+        "TenantId",
+        "SupplierId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "shop.Storefronts",
+      "name": "UQ_Storefronts_Tenant_Id",
+      "columns": [
+        "TenantId",
+        "StorefrontId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "shop.ProductListings",
+      "name": "UQ_ProductListings_Tenant_Id",
+      "columns": [
+        "TenantId",
+        "ProductListingId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "shop.Orders",
+      "name": "UQ_Orders_Tenant_Id",
+      "columns": [
+        "TenantId",
+        "OrderId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "shop.Orders",
+      "name": "UQ_Orders_Number",
+      "columns": [
+        "TenantId",
+        "OrderNumber"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "finance.Invoices",
+      "name": "UQ_Invoices_Tenant_Id",
+      "columns": [
+        "TenantId",
+        "InvoiceId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "finance.Invoices",
+      "name": "UQ_Invoices_Number",
+      "columns": [
+        "TenantId",
+        "InvoiceNumber"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "finance.PaymentAttempts",
+      "name": "UQ_PaymentAttempts",
+      "columns": [
+        "PaymentId",
+        "AttemptNumber"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "finance.PayrollPeriods",
+      "name": "UQ_PayrollPeriods",
+      "columns": [
+        "TenantId",
+        "PeriodStart",
+        "PeriodEnd"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "finance.Payslips",
+      "name": "UQ_Payslips",
+      "columns": [
+        "PayrollPeriodId",
+        "EmployeeProfileId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "messaging.ConversationParticipants",
+      "name": "UQ_ConversationParticipants",
+      "columns": [
+        "ConversationId",
+        "UserId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "devices.Devices",
+      "name": "UQ_Devices_Tenant_Id",
+      "columns": [
+        "TenantId",
+        "DeviceId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "devices.Devices",
+      "name": "UQ_Devices_Code",
+      "columns": [
+        "TenantId",
+        "DeviceCode"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "devices.Cameras",
+      "name": "UQ_Cameras_Device",
+      "columns": [
+        "DeviceId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "facilities.Resources",
+      "name": "UQ_Resources_Tenant_Id",
+      "columns": [
+        "TenantId",
+        "ResourceId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "facilities.Resources",
+      "name": "UQ_Resources_Code",
+      "columns": [
+        "TenantId",
+        "BranchId",
+        "ResourceCode"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "messaging.Conversations",
+      "name": "UQ_Conversations_Tenant_Id",
+      "columns": [
+        "TenantId",
+        "ConversationId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "crm.CustomerTags",
+      "name": "UQ_CustomerTags_Tenant_Id",
+      "columns": [
+        "TenantId",
+        "CustomerTagId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "shop.Carts",
+      "name": "UQ_Carts_Tenant_Id",
+      "columns": [
+        "TenantId",
+        "CartId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "finance.Payments",
+      "name": "UQ_Payments_Tenant_Id",
+      "columns": [
+        "TenantId",
+        "PaymentId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "finance.PayrollPeriods",
+      "name": "UQ_PayrollPeriods_Tenant_Id",
+      "columns": [
+        "TenantId",
+        "PayrollPeriodId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "devices.Devices",
+      "name": "UQ_Devices_Tenant_Device_Branch",
+      "columns": [
+        "TenantId",
+        "DeviceId",
+        "BranchId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "devices.Cameras",
+      "name": "UQ_Cameras_Tenant_Branch_Id",
+      "columns": [
+        "TenantId",
+        "BranchId",
+        "CameraId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "devices.SecurityIncidents",
+      "name": "UQ_SecurityIncidents_Tenant_Id",
+      "columns": [
+        "TenantId",
+        "SecurityIncidentId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "files.FileAssets",
+      "name": "UQ_FileAssets_Tenant_Id",
+      "columns": [
+        "TenantId",
+        "FileAssetId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "catalog.BookWorkAuthors",
+      "name": "UQ_BookWorkAuthors_Work_Order",
+      "columns": [
+        "BookWorkId",
+        "AuthorOrder"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "shop.Storefronts",
+      "name": "UQ_Storefronts_Tenant_Name",
+      "columns": [
+        "TenantId",
+        "Name"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "shop.ProductListings",
+      "name": "UQ_ProductListings_Tenant_Storefront_Currency",
+      "columns": [
+        "TenantId",
+        "StorefrontId",
+        "ProductListingId",
+        "CurrencyCode"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "shop.Carts",
+      "name": "UQ_Carts_Tenant_Storefront_Currency",
+      "columns": [
+        "TenantId",
+        "StorefrontId",
+        "CartId",
+        "CurrencyCode"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "shop.Orders",
+      "name": "UQ_Orders_Tenant_Storefront_Currency",
+      "columns": [
+        "TenantId",
+        "StorefrontId",
+        "OrderId",
+        "CurrencyCode"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "shop.CartItems",
+      "name": "UQ_CartItems_OneListingPerCart",
+      "columns": [
+        "TenantId",
+        "CartId",
+        "ProductListingId"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "finance.Invoices",
+      "name": "UQ_Invoices_Tenant_Id_Currency",
+      "columns": [
+        "TenantId",
+        "InvoiceId",
+        "CurrencyCode"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "finance.Payments",
+      "name": "UQ_Payments_Tenant_Id_Currency",
+      "columns": [
+        "TenantId",
+        "PaymentId",
+        "CurrencyCode"
+      ]
+    },
+    {
+      "type": "UQ",
+      "table": "shop.Orders",
+      "name": "UQ_Orders_Tenant_Order_FulfillmentMethod",
+      "columns": [
+        "TenantId",
+        "OrderId",
+        "FulfillmentMethod"
+      ]
+    }
+  ],
+  "checkConstraints": [
+    {
+      "type": "CK",
+      "table": "platform.Tenants",
+      "name": "CK_Tenants_Status",
+      "columns": [
+        "Status"
+      ],
+      "definition": "Status IN (1,2,3,4)"
+    },
+    {
+      "type": "CK",
+      "table": "platform.TenantSubscriptions",
+      "name": "CK_TenantSubs_Dates",
+      "columns": [
+        "StartsAtUtc",
+        "EndsAtUtc"
+      ],
+      "definition": "EndsAtUtc IS NULL OR EndsAtUtc > StartsAtUtc"
+    },
+    {
+      "type": "CK",
+      "table": "organization.Branches",
+      "name": "CK_Branches_Lat",
+      "columns": [
+        "Latitude"
+      ],
+      "definition": "Latitude IS NULL OR Latitude BETWEEN -90 AND 90"
+    },
+    {
+      "type": "CK",
+      "table": "organization.Branches",
+      "name": "CK_Branches_Lon",
+      "columns": [
+        "Longitude"
+      ],
+      "definition": "Longitude IS NULL OR Longitude BETWEEN -180 AND 180"
+    },
+    {
+      "type": "CK",
+      "table": "organization.BranchServices",
+      "name": "CK_BranchServices_Json",
+      "columns": [
+        "ConfigurationJson"
+      ],
+      "definition": "ConfigurationJson IS NULL OR ISJSON(ConfigurationJson)=1"
+    },
+    {
+      "type": "CK",
+      "table": "security.UserRoleAssignments",
+      "name": "CK_UserRoleAssignments_Expiry",
+      "columns": [
+        "AssignedAtUtc",
+        "ExpiresAtUtc"
+      ],
+      "definition": "ExpiresAtUtc IS NULL OR ExpiresAtUtc > AssignedAtUtc"
+    },
+    {
+      "type": "CK",
+      "table": "staff.EmployeeBranchAssignments",
+      "name": "CK_EmployeeBranch_Dates",
+      "columns": [
+        "StartsOn",
+        "EndsOn"
+      ],
+      "definition": "EndsOn IS NULL OR EndsOn >= StartsOn"
+    },
+    {
+      "type": "CK",
+      "table": "catalog.BookEditions",
+      "name": "CK_BookEditions_PageCount",
+      "columns": [
+        "PageCount"
+      ],
+      "definition": "PageCount IS NULL OR PageCount > 0"
+    },
+    {
+      "type": "CK",
+      "table": "membership.MembershipPlans",
+      "name": "CK_MembershipPlans_Duration",
+      "columns": [
+        "DurationDays"
+      ],
+      "definition": "DurationDays > 0"
+    },
+    {
+      "type": "CK",
+      "table": "membership.MembershipPlans",
+      "name": "CK_MembershipPlans_Price",
+      "columns": [
+        "Price"
+      ],
+      "definition": "Price >= 0"
+    },
+    {
+      "type": "CK",
+      "table": "membership.CustomerMemberships",
+      "name": "CK_CustomerMemberships_Dates",
+      "columns": [
+        "StartsAtUtc",
+        "EndsAtUtc"
+      ],
+      "definition": "EndsAtUtc > StartsAtUtc"
+    },
+    {
+      "type": "CK",
+      "table": "circulation.BorrowingRules",
+      "name": "CK_BorrowingRules_Values",
+      "columns": [
+        "MaxActiveLoans",
+        "LoanDurationDays",
+        "MaxRenewals",
+        "FinePerDay"
+      ],
+      "definition": "MaxActiveLoans >= 0 AND LoanDurationDays > 0 AND MaxRenewals >= 0 AND FinePerDay >= 0"
+    },
+    {
+      "type": "CK",
+      "table": "circulation.Loans",
+      "name": "CK_Loans_Dates",
+      "columns": [
+        "CheckedOutAtUtc",
+        "DueAtUtc",
+        "ReturnedAtUtc"
+      ],
+      "definition": "DueAtUtc > CheckedOutAtUtc AND (ReturnedAtUtc IS NULL OR ReturnedAtUtc >= CheckedOutAtUtc)"
+    },
+    {
+      "type": "CK",
+      "table": "inventory.StockBalances",
+      "name": "CK_StockBalances_Qty",
+      "columns": [
+        "QuantityOnHand",
+        "QuantityReserved"
+      ],
+      "definition": "QuantityOnHand >= 0 AND QuantityReserved >= 0 AND QuantityReserved <= QuantityOnHand"
+    },
+    {
+      "type": "CK",
+      "table": "inventory.StockMovements",
+      "name": "CK_StockMovements_Qty",
+      "columns": [
+        "Quantity"
+      ],
+      "definition": "Quantity > 0"
+    },
+    {
+      "type": "CK",
+      "table": "shop.ProductListings",
+      "name": "CK_ProductListings_Price",
+      "columns": [
+        "Price"
+      ],
+      "definition": "Price >= 0"
+    },
+    {
+      "type": "CK",
+      "table": "shop.CartItems",
+      "name": "CK_CartItems_Values",
+      "columns": [
+        "Quantity",
+        "UnitPrice"
+      ],
+      "definition": "Quantity > 0 AND UnitPrice >= 0"
+    },
+    {
+      "type": "CK",
+      "table": "shop.Orders",
+      "name": "CK_Orders_Totals",
+      "columns": [
+        "Subtotal",
+        "DiscountTotal",
+        "ShippingTotal",
+        "GrandTotal"
+      ],
+      "definition": "Subtotal >= 0 AND DiscountTotal >= 0 AND ShippingTotal >= 0 AND GrandTotal >= 0"
+    },
+    {
+      "type": "CK",
+      "table": "shop.OrderItems",
+      "name": "CK_OrderItems_Values",
+      "columns": [
+        "Quantity",
+        "UnitPrice",
+        "LineTotal"
+      ],
+      "definition": "Quantity > 0 AND UnitPrice >= 0 AND LineTotal >= 0"
+    },
+    {
+      "type": "CK",
+      "table": "finance.Invoices",
+      "name": "CK_Invoices_Amounts",
+      "columns": [
+        "Subtotal",
+        "TaxTotal",
+        "TotalAmount"
+      ],
+      "definition": "Subtotal >= 0 AND TaxTotal >= 0 AND TotalAmount >= 0"
+    },
+    {
+      "type": "CK",
+      "table": "finance.Payments",
+      "name": "CK_Payments_Amount",
+      "columns": [
+        "Amount"
+      ],
+      "definition": "Amount > 0"
+    },
+    {
+      "type": "CK",
+      "table": "finance.Refunds",
+      "name": "CK_Refunds_Amount",
+      "columns": [
+        "Amount"
+      ],
+      "definition": "Amount > 0"
+    },
+    {
+      "type": "CK",
+      "table": "finance.Expenses",
+      "name": "CK_Expenses_Amount",
+      "columns": [
+        "Amount"
+      ],
+      "definition": "Amount >= 0"
+    },
+    {
+      "type": "CK",
+      "table": "finance.PayrollPeriods",
+      "name": "CK_PayrollPeriods_Dates",
+      "columns": [
+        "PeriodStart",
+        "PeriodEnd"
+      ],
+      "definition": "PeriodEnd >= PeriodStart"
+    },
+    {
+      "type": "CK",
+      "table": "finance.EmployeeSalaryRecords",
+      "name": "CK_EmployeeSalary_Values",
+      "columns": [
+        "EffectiveFrom",
+        "EffectiveTo",
+        "BaseSalary"
+      ],
+      "definition": "BaseSalary >= 0 AND (EffectiveTo IS NULL OR EffectiveTo >= EffectiveFrom)"
+    },
+    {
+      "type": "CK",
+      "table": "finance.Payslips",
+      "name": "CK_Payslips_Amounts",
+      "columns": [
+        "GrossPay",
+        "Deductions",
+        "NetPay"
+      ],
+      "definition": "GrossPay >= 0 AND Deductions >= 0 AND NetPay >= 0"
+    },
+    {
+      "type": "CK",
+      "table": "notifications.UserNotifications",
+      "name": "CK_UserNotifications_Json",
+      "columns": [
+        "PayloadJson"
+      ],
+      "definition": "PayloadJson IS NULL OR ISJSON(PayloadJson)=1"
+    },
+    {
+      "type": "CK",
+      "table": "files.FileAssets",
+      "name": "CK_FileAssets_Size",
+      "columns": [
+        "SizeBytes"
+      ],
+      "definition": "SizeBytes >= 0"
+    },
+    {
+      "type": "CK",
+      "table": "devices.DeviceCommands",
+      "name": "CK_DeviceCommands_Params",
+      "columns": [
+        "ParametersJson"
+      ],
+      "definition": "ParametersJson IS NULL OR ISJSON(ParametersJson)=1"
+    },
+    {
+      "type": "CK",
+      "table": "devices.DeviceCommands",
+      "name": "CK_DeviceCommands_Result",
+      "columns": [
+        "ResultJson"
+      ],
+      "definition": "ResultJson IS NULL OR ISJSON(ResultJson)=1"
+    },
+    {
+      "type": "CK",
+      "table": "devices.SecurityIncidents",
+      "name": "CK_SecurityIncidents_Confidence",
+      "columns": [
+        "Confidence"
+      ],
+      "definition": "Confidence IS NULL OR Confidence BETWEEN 0 AND 100"
+    },
+    {
+      "type": "CK",
+      "table": "devices.VideoEvidenceClips",
+      "name": "CK_VideoEvidence_Duration",
+      "columns": [
+        "ClipStartUtc",
+        "ClipEndUtc"
+      ],
+      "definition": "ClipEndUtc > ClipStartUtc"
+    },
+    {
+      "type": "CK",
+      "table": "facilities.Resources",
+      "name": "CK_Resources_Capacity",
+      "columns": [
+        "Capacity"
+      ],
+      "definition": "Capacity IS NULL OR Capacity > 0"
+    },
+    {
+      "type": "CK",
+      "table": "facilities.ResourceReservations",
+      "name": "CK_ResourceReservations_Dates",
+      "columns": [
+        "StartsAtUtc",
+        "EndsAtUtc"
+      ],
+      "definition": "EndsAtUtc > StartsAtUtc"
+    },
+    {
+      "type": "CK",
+      "table": "audit.ActivityEvents",
+      "name": "CK_ActivityEvents_Json",
+      "columns": [
+        "DetailsJson"
+      ],
+      "definition": "DetailsJson IS NULL OR ISJSON(DetailsJson)=1"
+    },
+    {
+      "type": "CK",
+      "table": "organization.Branches",
+      "name": "CK_Branches_Location_Pair",
+      "columns": [
+        "Latitude",
+        "Longitude"
+      ],
+      "definition": "(Latitude IS NULL AND Longitude IS NULL)\n            OR\n            (Latitude IS NOT NULL AND Longitude IS NOT NULL)"
+    },
+    {
+      "type": "CK",
+      "table": "crm.CustomerProfiles",
+      "name": "CK_CustomerProfiles_Gender",
+      "columns": [
+        "Gender"
+      ],
+      "definition": "Gender IN (0, 1, 2, 3)"
+    },
+    {
+      "type": "CK",
+      "table": "catalog.BookWorkAuthors",
+      "name": "CK_BookWorkAuthors_AuthorOrder",
+      "columns": [
+        "AuthorOrder"
+      ],
+      "definition": "AuthorOrder > 0"
+    },
+    {
+      "type": "CK",
+      "table": "catalog.BookEditions",
+      "name": "CK_BookEditions_ISBN13_Format",
+      "columns": [
+        "ISBN13"
+      ],
+      "definition": "ISBN13 IS NULL\n                OR (LEN(RTRIM(ISBN13)) = 13 AND RTRIM(ISBN13) NOT LIKE '%[^0-9]%')"
+    },
+    {
+      "type": "CK",
+      "table": "catalog.Categories",
+      "name": "CK_Categories_NoDirectSelfParent",
+      "columns": [
+        "CategoryId",
+        "ParentCategoryId"
+      ],
+      "definition": "ParentCategoryId IS NULL OR ParentCategoryId <> CategoryId"
+    },
+    {
+      "type": "CK",
+      "table": "circulation.BookCopies",
+      "name": "CK_BookCopies_AcquisitionCost_NonNegative",
+      "columns": [
+        "AcquisitionCost"
+      ],
+      "definition": "AcquisitionCost IS NULL OR AcquisitionCost >= 0"
+    },
+    {
+      "type": "CK",
+      "table": "circulation.BookReservations",
+      "name": "CK_BookReservations_QueuePosition_Positive",
+      "columns": [
+        "QueuePosition"
+      ],
+      "definition": "QueuePosition IS NULL OR QueuePosition > 0"
+    },
+    {
+      "type": "CK",
+      "table": "circulation.BookReservations",
+      "name": "CK_BookReservations_ExpiryAfterRequest",
+      "columns": [
+        "RequestedAtUtc",
+        "ExpiresAtUtc"
+      ],
+      "definition": "ExpiresAtUtc IS NULL OR ExpiresAtUtc > RequestedAtUtc"
+    },
+    {
+      "type": "CK",
+      "table": "inventory.Products",
+      "name": "CK_Products_UnitOfMeasure_NotBlank",
+      "columns": [
+        "UnitOfMeasure"
+      ],
+      "definition": "LEN(LTRIM(RTRIM(UnitOfMeasure))) > 0"
+    },
+    {
+      "type": "CK",
+      "table": "inventory.StockMovements",
+      "name": "CK_StockMovements_ReferencePair",
+      "columns": [
+        "ReferenceType",
+        "ReferenceId"
+      ],
+      "definition": "(ReferenceType IS NULL AND ReferenceId IS NULL) OR (ReferenceType IS NOT NULL AND LEN(LTRIM(RTRIM(ReferenceType))) > 0 AND ReferenceId IS NOT NULL AND LEN(LTRIM(RTRIM(ReferenceId))) > 0)"
+    },
+    {
+      "type": "CK",
+      "table": "shop.Carts",
+      "name": "CK_Carts_ExpiryAfterCreation",
+      "columns": [
+        "CreatedAtUtc",
+        "ExpiresAtUtc"
+      ],
+      "definition": "ExpiresAtUtc IS NULL OR ExpiresAtUtc > CreatedAtUtc"
+    },
+    {
+      "type": "CK",
+      "table": "shop.OrderFulfillments",
+      "name": "CK_OrderFulfillments_CompletedAfterDispatch",
+      "columns": [
+        "DispatchedAtUtc",
+        "CompletedAtUtc"
+      ],
+      "definition": "CompletedAtUtc IS NULL OR DispatchedAtUtc IS NULL OR CompletedAtUtc >= DispatchedAtUtc"
+    },
+    {
+      "type": "CK",
+      "table": "shop.OrderItems",
+      "name": "CK_OrderItems_LineTotal",
+      "columns": [
+        "Quantity",
+        "UnitPrice",
+        "LineTotal"
+      ],
+      "definition": "LineTotal = CONVERT(decimal(19,4), Quantity * UnitPrice)"
+    },
+    {
+      "type": "CK",
+      "table": "finance.Invoices",
+      "name": "CK_Invoices_DueAfterIssue",
+      "columns": [
+        "IssuedAtUtc",
+        "DueAtUtc"
+      ],
+      "definition": "DueAtUtc IS NULL OR DueAtUtc >= IssuedAtUtc"
+    },
+    {
+      "type": "CK",
+      "table": "finance.Invoices",
+      "name": "CK_Invoices_SourcePair",
+      "columns": [
+        "SourceModule",
+        "SourceReference"
+      ],
+      "definition": "(SourceModule IS NULL AND SourceReference IS NULL)\n            OR (SourceModule IS NOT NULL AND SourceReference IS NOT NULL)"
+    },
+    {
+      "type": "CK",
+      "table": "finance.Invoices",
+      "name": "CK_Invoices_Total_Reconciles",
+      "columns": [
+        "Subtotal",
+        "TaxTotal",
+        "TotalAmount"
+      ],
+      "definition": "TotalAmount = Subtotal + TaxTotal"
+    },
+    {
+      "type": "CK",
+      "table": "finance.PaymentAttempts",
+      "name": "CK_PaymentAttempts_Number_Positive",
+      "columns": [
+        "AttemptNumber"
+      ],
+      "definition": "AttemptNumber > 0"
+    },
+    {
+      "type": "CK",
+      "table": "finance.PaymentAttempts",
+      "name": "CK_PaymentAttempts_ResponseAfterRequest",
+      "columns": [
+        "RequestedAtUtc",
+        "RespondedAtUtc"
+      ],
+      "definition": "RespondedAtUtc IS NULL OR RespondedAtUtc >= RequestedAtUtc"
+    },
+    {
+      "type": "CK",
+      "table": "finance.Refunds",
+      "name": "CK_Refunds_ProcessedAfterRequest",
+      "columns": [
+        "RequestedAtUtc",
+        "ProcessedAtUtc"
+      ],
+      "definition": "ProcessedAtUtc IS NULL OR ProcessedAtUtc >= RequestedAtUtc"
+    },
+    {
+      "type": "CK",
+      "table": "finance.Payslips",
+      "name": "CK_Payslips_NetPay_Reconciles",
+      "columns": [
+        "GrossPay",
+        "Deductions",
+        "NetPay"
+      ],
+      "definition": "Deductions <= GrossPay AND NetPay = GrossPay - Deductions"
+    },
+    {
+      "type": "CK",
+      "table": "messaging.ConversationParticipants",
+      "name": "CK_ConversationParticipants_LeftAfterJoin",
+      "columns": [
+        "JoinedAtUtc",
+        "LeftAtUtc"
+      ],
+      "definition": "LeftAtUtc IS NULL OR LeftAtUtc >= JoinedAtUtc"
+    },
+    {
+      "type": "CK",
+      "table": "messaging.ConversationParticipants",
+      "name": "CK_ConversationParticipants_LastReadAfterJoin",
+      "columns": [
+        "JoinedAtUtc",
+        "LastReadAtUtc"
+      ],
+      "definition": "LastReadAtUtc IS NULL OR LastReadAtUtc >= JoinedAtUtc"
+    },
+    {
+      "type": "CK",
+      "table": "messaging.Messages",
+      "name": "CK_Messages_LifecycleChronology",
+      "columns": [
+        "SentAtUtc",
+        "EditedAtUtc",
+        "DeletedAtUtc"
+      ],
+      "definition": "(EditedAtUtc IS NULL OR EditedAtUtc >= SentAtUtc)\n                AND (DeletedAtUtc IS NULL OR DeletedAtUtc >= SentAtUtc)\n                AND (EditedAtUtc IS NULL OR DeletedAtUtc IS NULL OR EditedAtUtc <= DeletedAtUtc)"
+    },
+    {
+      "type": "CK",
+      "table": "notifications.UserNotifications",
+      "name": "CK_UserNotifications_ReadAfterCreated",
+      "columns": [
+        "CreatedAtUtc",
+        "ReadAtUtc"
+      ],
+      "definition": "ReadAtUtc IS NULL OR ReadAtUtc >= CreatedAtUtc"
+    },
+    {
+      "type": "CK",
+      "table": "notifications.UserNotifications",
+      "name": "CK_UserNotifications_RequiredText",
+      "columns": [
+        "NotificationType",
+        "Title"
+      ],
+      "definition": "LEN(LTRIM(RTRIM(NotificationType))) > 0 AND LEN(LTRIM(RTRIM(Title))) > 0"
+    },
+    {
+      "type": "CK",
+      "table": "facilities.Resources",
+      "name": "CK_Resources_RequiredText",
+      "columns": [
+        "ResourceType",
+        "ResourceCode",
+        "Name"
+      ],
+      "definition": "LEN(LTRIM(RTRIM(ResourceType))) > 0\n                AND LEN(LTRIM(RTRIM(ResourceCode))) > 0\n                AND LEN(LTRIM(RTRIM(Name))) > 0"
+    },
+    {
+      "type": "CK",
+      "table": "devices.Devices",
+      "name": "CK_Devices_RequiredText",
+      "columns": [
+        "DeviceCode",
+        "Name",
+        "DeviceType"
+      ],
+      "definition": "LEN(LTRIM(RTRIM(DeviceCode))) > 0\n                AND LEN(LTRIM(RTRIM(Name))) > 0\n                AND LEN(LTRIM(RTRIM(DeviceType))) > 0"
+    },
+    {
+      "type": "CK",
+      "table": "devices.Devices",
+      "name": "CK_Devices_LastSeenAfterInstalled",
+      "columns": [
+        "InstalledAtUtc",
+        "LastSeenAtUtc"
+      ],
+      "definition": "InstalledAtUtc IS NULL OR LastSeenAtUtc IS NULL OR LastSeenAtUtc >= InstalledAtUtc"
+    },
+    {
+      "type": "CK",
+      "table": "devices.DeviceCommands",
+      "name": "CK_DeviceCommands_CompletedAfterRequested",
+      "columns": [
+        "RequestedAtUtc",
+        "CompletedAtUtc"
+      ],
+      "definition": "CompletedAtUtc IS NULL OR CompletedAtUtc >= RequestedAtUtc"
+    },
+    {
+      "type": "CK",
+      "table": "devices.SecurityIncidents",
+      "name": "CK_SecurityIncidents_ReviewAfterDetected",
+      "columns": [
+        "DetectedAtUtc",
+        "ReviewedAtUtc"
+      ],
+      "definition": "ReviewedAtUtc IS NULL OR ReviewedAtUtc >= DetectedAtUtc"
+    },
+    {
+      "type": "CK",
+      "table": "devices.SecurityIncidents",
+      "name": "CK_SecurityIncidents_ReviewPair",
+      "columns": [
+        "ReviewedByUserId",
+        "ReviewedAtUtc"
+      ],
+      "definition": "(ReviewedByUserId IS NULL AND ReviewedAtUtc IS NULL)\n                OR (ReviewedByUserId IS NOT NULL AND ReviewedAtUtc IS NOT NULL)"
+    },
+    {
+      "type": "CK",
+      "table": "devices.VideoEvidenceClips",
+      "name": "CK_VideoEvidence_RetainAfterClip",
+      "columns": [
+        "ClipEndUtc",
+        "RetainUntilUtc"
+      ],
+      "definition": "RetainUntilUtc IS NULL OR RetainUntilUtc >= ClipEndUtc"
+    },
+    {
+      "type": "CK",
+      "table": "files.FileAssets",
+      "name": "CK_FileAssets_RequiredMetadata",
+      "columns": [
+        "StorageProvider",
+        "StorageKey",
+        "OriginalFileName",
+        "ContentType"
+      ],
+      "definition": "LEN(LTRIM(RTRIM(StorageProvider))) > 0\n                AND LEN(LTRIM(RTRIM(StorageKey))) > 0\n                AND LEN(LTRIM(RTRIM(OriginalFileName))) > 0\n                AND LEN(LTRIM(RTRIM(ContentType))) > 0"
+    },
+    {
+      "type": "CK",
+      "table": "files.FileAssets",
+      "name": "CK_FileAssets_Sha256_Format",
+      "columns": [
+        "Sha256Hash"
+      ],
+      "definition": "Sha256Hash IS NULL\n                OR (LEN(RTRIM(Sha256Hash)) = 64 AND Sha256Hash NOT LIKE ''%[^0-9A-Fa-f]%'')"
+    },
+    {
+      "type": "CK",
+      "table": "audit.ActivityEvents",
+      "name": "CK_ActivityEvents_EventType_NotBlank",
+      "columns": [
+        "EventType"
+      ],
+      "definition": "LEN(LTRIM(RTRIM(REPLACE(REPLACE(REPLACE(EventType, CHAR(9), N'' ''), CHAR(10), N'' ''), CHAR(13), N'' '')))) > 0"
+    },
+    {
+      "type": "CK",
+      "table": "audit.ActivityEvents",
+      "name": "CK_ActivityEvents_EntityLocator_Consistent",
+      "columns": [
+        "EntitySchema",
+        "EntityName",
+        "EntityKey"
+      ],
+      "definition": "(EntitySchema IS NULL AND EntityName IS NULL AND EntityKey IS NULL)\n            OR\n            (\n                EntitySchema IS NOT NULL\n                AND LEN(LTRIM(RTRIM(REPLACE(REPLACE(REPLACE(EntitySchema, CHAR(9), N'' ''), CHAR(10), N'' ''), CHAR(13), N'' '')))) > 0\n                AND EntityName IS NOT NULL\n                AND LEN(LTRIM(RTRIM(REPLACE(REPLACE(REPLACE(EntityName, CHAR(9), N'' ''), CHAR(10), N'' ''), CHAR(13), N'' '')))) > 0\n                AND (EntityKey IS NULL OR LEN(LTRIM(RTRIM(REPLACE(REPLACE(REPLACE(EntityKey, CHAR(9), N'' ''), CHAR(10), N'' ''), CHAR(13), N'' '')))) > 0)\n            )"
+    },
+    {
+      "type": "CK",
+      "table": "platform.TenantSubscriptions",
+      "name": "CK_Code_TenantSubscriptions_Status",
+      "columns": [
+        "Status"
+      ],
+      "definition": "Status IN (1, 2, 3, 4, 5, 6, 7)"
+    },
+    {
+      "type": "CK",
+      "table": "staff.EmployeeProfiles",
+      "name": "CK_Code_EmployeeProfiles_EmploymentStatus",
+      "columns": [
+        "EmploymentStatus"
+      ],
+      "definition": "EmploymentStatus IN (1, 2, 3, 4)"
+    },
+    {
+      "type": "CK",
+      "table": "crm.CustomerProfiles",
+      "name": "CK_Code_CustomerProfiles_Status",
+      "columns": [
+        "Status"
+      ],
+      "definition": "Status IN (1, 2, 3, 4)"
+    },
+    {
+      "type": "CK",
+      "table": "crm.CustomerContacts",
+      "name": "CK_Code_CustomerContacts_ContactType",
+      "columns": [
+        "ContactType"
+      ],
+      "definition": "ContactType IN (1, 2, 3, 4)"
+    },
+    {
+      "type": "CK",
+      "table": "crm.CustomerInteractions",
+      "name": "CK_Code_CustomerInteractions_InteractionType",
+      "columns": [
+        "InteractionType"
+      ],
+      "definition": "InteractionType IN (1, 2, 3, 4, 5)"
+    },
+    {
+      "type": "CK",
+      "table": "crm.ServiceRequests",
+      "name": "CK_Code_ServiceRequests_Priority",
+      "columns": [
+        "Priority"
+      ],
+      "definition": "Priority IN (1, 2, 3, 4)"
+    },
+    {
+      "type": "CK",
+      "table": "crm.ServiceRequests",
+      "name": "CK_Code_ServiceRequests_Status",
+      "columns": [
+        "Status"
+      ],
+      "definition": "Status IN (1, 2, 3, 4, 5, 6)"
+    },
+    {
+      "type": "CK",
+      "table": "circulation.BookCopies",
+      "name": "CK_Code_BookCopies_ConditionStatus",
+      "columns": [
+        "ConditionStatus"
+      ],
+      "definition": "ConditionStatus IN (1, 2, 3, 4, 5)"
+    },
+    {
+      "type": "CK",
+      "table": "circulation.BookCopies",
+      "name": "CK_Code_BookCopies_CirculationStatus",
+      "columns": [
+        "CirculationStatus"
+      ],
+      "definition": "CirculationStatus IN (1, 2, 3, 4, 5, 6)"
+    },
+    {
+      "type": "CK",
+      "table": "membership.CustomerMemberships",
+      "name": "CK_Code_CustomerMemberships_Status",
+      "columns": [
+        "Status"
+      ],
+      "definition": "Status IN (1, 2, 4, 5)"
+    },
+    {
+      "type": "CK",
+      "table": "circulation.Loans",
+      "name": "CK_Code_Loans_LoanStatus",
+      "columns": [
+        "LoanStatus"
+      ],
+      "definition": "LoanStatus IN (1, 2, 3, 4)"
+    },
+    {
+      "type": "CK",
+      "table": "circulation.BookReservations",
+      "name": "CK_Code_BookReservations_Status",
+      "columns": [
+        "Status"
+      ],
+      "definition": "Status IN (1, 2, 3, 4, 5)"
+    },
+    {
+      "type": "CK",
+      "table": "inventory.Products",
+      "name": "CK_Code_Products_ProductType",
+      "columns": [
+        "ProductType"
+      ],
+      "definition": "ProductType IN (1, 2)"
+    },
+    {
+      "type": "CK",
+      "table": "inventory.StockMovements",
+      "name": "CK_Code_StockMovements_MovementType",
+      "columns": [
+        "MovementType"
+      ],
+      "definition": "MovementType IN (1, 2, 3, 4, 5, 6, 7, 8, 9, 10)"
+    },
+    {
+      "type": "CK",
+      "table": "shop.Carts",
+      "name": "CK_Code_Carts_Status",
+      "columns": [
+        "Status"
+      ],
+      "definition": "Status IN (1, 2, 3, 4)"
+    },
+    {
+      "type": "CK",
+      "table": "shop.Orders",
+      "name": "CK_Code_Orders_FulfillmentMethod",
+      "columns": [
+        "FulfillmentMethod"
+      ],
+      "definition": "FulfillmentMethod IN (1, 2)"
+    },
+    {
+      "type": "CK",
+      "table": "shop.Orders",
+      "name": "CK_Code_Orders_OrderStatus",
+      "columns": [
+        "OrderStatus"
+      ],
+      "definition": "OrderStatus IN (1, 2, 3, 4, 5, 6, 7)"
+    },
+    {
+      "type": "CK",
+      "table": "shop.OrderFulfillments",
+      "name": "CK_Code_OrderFulfillments_FulfillmentType",
+      "columns": [
+        "FulfillmentType"
+      ],
+      "definition": "FulfillmentType IN (1, 2)"
+    },
+    {
+      "type": "CK",
+      "table": "shop.OrderFulfillments",
+      "name": "CK_Code_OrderFulfillments_Status",
+      "columns": [
+        "Status"
+      ],
+      "definition": "Status IN (1, 2, 3, 4, 5, 6, 7)"
+    },
+    {
+      "type": "CK",
+      "table": "finance.Invoices",
+      "name": "CK_Code_Invoices_InvoiceType",
+      "columns": [
+        "InvoiceType"
+      ],
+      "definition": "InvoiceType IN (1, 2, 3, 4)"
+    },
+    {
+      "type": "CK",
+      "table": "finance.Invoices",
+      "name": "CK_Code_Invoices_Status",
+      "columns": [
+        "Status"
+      ],
+      "definition": "Status IN (1, 2, 3, 4, 6)"
+    },
+    {
+      "type": "CK",
+      "table": "finance.Payments",
+      "name": "CK_Code_Payments_PaymentMethod",
+      "columns": [
+        "PaymentMethod"
+      ],
+      "definition": "PaymentMethod IN (1, 2, 3, 4, 5)"
+    },
+    {
+      "type": "CK",
+      "table": "finance.Payments",
+      "name": "CK_Code_Payments_PaymentStatus",
+      "columns": [
+        "PaymentStatus"
+      ],
+      "definition": "PaymentStatus IN (1, 2, 3, 4, 5)"
+    },
+    {
+      "type": "CK",
+      "table": "finance.PaymentAttempts",
+      "name": "CK_Code_PaymentAttempts_Status",
+      "columns": [
+        "Status"
+      ],
+      "definition": "Status IN (1, 2, 3, 4, 5)"
+    },
+    {
+      "type": "CK",
+      "table": "finance.Refunds",
+      "name": "CK_Code_Refunds_Status",
+      "columns": [
+        "Status"
+      ],
+      "definition": "Status IN (1, 2, 3, 4, 5)"
+    },
+    {
+      "type": "CK",
+      "table": "finance.PayrollPeriods",
+      "name": "CK_Code_PayrollPeriods_Status",
+      "columns": [
+        "Status"
+      ],
+      "definition": "Status IN (1, 2, 3, 4, 5)"
+    },
+    {
+      "type": "CK",
+      "table": "finance.Payslips",
+      "name": "CK_Code_Payslips_Status",
+      "columns": [
+        "Status"
+      ],
+      "definition": "Status IN (1, 2, 3, 4)"
+    },
+    {
+      "type": "CK",
+      "table": "messaging.Conversations",
+      "name": "CK_Code_Conversations_ConversationType",
+      "columns": [
+        "ConversationType"
+      ],
+      "definition": "ConversationType IN (1, 2, 3)"
+    },
+    {
+      "type": "CK",
+      "table": "messaging.Messages",
+      "name": "CK_Code_Messages_MessageType",
+      "columns": [
+        "MessageType"
+      ],
+      "definition": "MessageType IN (1, 4)"
+    },
+    {
+      "type": "CK",
+      "table": "files.FileAssets",
+      "name": "CK_Code_FileAssets_Classification",
+      "columns": [
+        "Classification"
+      ],
+      "definition": "Classification IN (1, 2, 3, 4)"
+    },
+    {
+      "type": "CK",
+      "table": "devices.Devices",
+      "name": "CK_Code_Devices_Status",
+      "columns": [
+        "Status"
+      ],
+      "definition": "Status IN (1, 2, 3, 4, 5)"
+    },
+    {
+      "type": "CK",
+      "table": "devices.DeviceCommands",
+      "name": "CK_Code_DeviceCommands_Status",
+      "columns": [
+        "Status"
+      ],
+      "definition": "Status IN (1, 2, 3, 4, 5, 6)"
+    },
+    {
+      "type": "CK",
+      "table": "devices.SecurityIncidents",
+      "name": "CK_Code_SecurityIncidents_DetectionSource",
+      "columns": [
+        "DetectionSource"
+      ],
+      "definition": "DetectionSource IN (1, 2)"
+    },
+    {
+      "type": "CK",
+      "table": "devices.SecurityIncidents",
+      "name": "CK_Code_SecurityIncidents_Status",
+      "columns": [
+        "Status"
+      ],
+      "definition": "Status IN (1, 2, 3, 4, 5)"
+    },
+    {
+      "type": "CK",
+      "table": "facilities.ResourceReservations",
+      "name": "CK_Code_ResourceReservations_Status",
+      "columns": [
+        "Status"
+      ],
+      "definition": "Status IN (1, 2, 3, 4, 5, 6)"
+    },
+    {
+      "type": "CK",
+      "table": "inventory.Products",
+      "name": "CK_Products_ProductType_BookEdition",
+      "columns": [
+        "ProductType",
+        "BookEditionId"
+      ],
+      "definition": "(ProductType = 1 AND BookEditionId IS NULL) OR (ProductType = 2 AND BookEditionId IS NOT NULL)"
+    },
+    {
+      "type": "CK",
+      "table": "finance.Payslips",
+      "name": "CK_Payslips_PaidAt_RequiredForPaid",
+      "columns": [
+        "Status",
+        "PaidAtUtc"
+      ],
+      "definition": "Status <> 3 OR PaidAtUtc IS NOT NULL"
+    },
+    {
+      "type": "CK",
+      "table": "shop.OrderFulfillments",
+      "name": "CK_OrderFulfillments_Status_CompatibleWithType",
+      "columns": [
+        "FulfillmentType",
+        "Status"
+      ],
+      "definition": "(FulfillmentType = 1 AND Status IN (1, 2, 3, 5, 6, 7)) OR (FulfillmentType = 2 AND Status IN (1, 2, 4, 5, 6, 7))"
+    }
+  ],
+  "standaloneIndexes": [
+    {
+      "table": "identity.Users",
+      "name": "UX_Users_Email_NotNull",
+      "unique": true,
+      "columns": [
+        "Email"
+      ],
+      "filter": "Email IS NOT NULL",
+      "include": null
+    },
+    {
+      "table": "identity.Users",
+      "name": "UX_Users_Phone_NotNull",
+      "unique": true,
+      "columns": [
+        "PhoneNumber"
+      ],
+      "filter": "PhoneNumber IS NOT NULL",
+      "include": null
+    },
+    {
+      "table": "catalog.BookEditions",
+      "name": "UX_BookEditions_ISBN13",
+      "unique": true,
+      "columns": [
+        "ISBN13"
+      ],
+      "filter": "ISBN13 IS NOT NULL",
+      "include": null
+    },
+    {
+      "table": "messaging.Messages",
+      "name": "IX_Messages_Conversation_Sent",
+      "unique": false,
+      "columns": [
+        "ConversationId",
+        "SentAtUtc DESC",
+        "MessageId DESC"
+      ],
+      "filter": null,
+      "include": null
+    },
+    {
+      "table": "organization.Branches",
+      "name": "IX_Branches_Tenant_Active",
+      "unique": false,
+      "columns": [
+        "TenantId",
+        "IsActive"
+      ],
+      "filter": null,
+      "include": null
+    },
+    {
+      "table": "crm.CustomerProfiles",
+      "name": "IX_Customers_Tenant_Name",
+      "unique": false,
+      "columns": [
+        "TenantId",
+        "LastName",
+        "FirstName"
+      ],
+      "filter": "IsDeleted = 0",
+      "include": null
+    },
+    {
+      "table": "circulation.BookCopies",
+      "name": "IX_BookCopies_Branch_Status",
+      "unique": false,
+      "columns": [
+        "TenantId",
+        "BranchId",
+        "CirculationStatus"
+      ],
+      "filter": "IsDeleted = 0",
+      "include": null
+    },
+    {
+      "table": "circulation.Loans",
+      "name": "IX_Loans_Tenant_Customer_Due",
+      "unique": false,
+      "columns": [
+        "TenantId",
+        "CustomerProfileId",
+        "DueAtUtc"
+      ],
+      "filter": null,
+      "include": "LoanStatus, ReturnedAtUtc"
+    },
+    {
+      "table": "shop.Orders",
+      "name": "IX_Orders_Tenant_Created",
+      "unique": false,
+      "columns": [
+        "TenantId",
+        "CreatedAtUtc DESC"
+      ],
+      "filter": null,
+      "include": null
+    },
+    {
+      "table": "finance.Payments",
+      "name": "IX_Payments_Tenant_Created",
+      "unique": false,
+      "columns": [
+        "TenantId",
+        "CreatedAtUtc DESC"
+      ],
+      "filter": null,
+      "include": null
+    },
+    {
+      "table": "devices.SecurityIncidents",
+      "name": "IX_Incidents_Tenant_Detected",
+      "unique": false,
+      "columns": [
+        "TenantId",
+        "DetectedAtUtc DESC"
+      ],
+      "filter": null,
+      "include": null
+    },
+    {
+      "table": "audit.ActivityEvents",
+      "name": "IX_Audit_Tenant_Occurred",
+      "unique": false,
+      "columns": [
+        "TenantId",
+        "OccurredAtUtc DESC"
+      ],
+      "filter": null,
+      "include": null
+    },
+    {
+      "table": "crm.CustomerProfiles",
+      "name": "UX_CustomerProfiles_Tenant_NationalIN",
+      "unique": true,
+      "columns": [
+        "TenantId",
+        "NationalIN"
+      ],
+      "filter": "NationalIN IS NOT NULL",
+      "include": null
+    },
+    {
+      "table": "crm.CustomerContacts",
+      "name": "UX_CustomerContacts_OnePrimaryPerType",
+      "unique": true,
+      "columns": [
+        "TenantId",
+        "CustomerProfileId",
+        "ContactType"
+      ],
+      "filter": "IsPrimary = 1",
+      "include": null
+    },
+    {
+      "table": "crm.CustomerAddresses",
+      "name": "UX_CustomerAddresses_OneDefaultPerCustomer",
+      "unique": true,
+      "columns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "filter": "IsDefault = 1",
+      "include": null
+    },
+    {
+      "table": "circulation.BorrowingRules",
+      "name": "UX_BorrowingRules_OneActiveRulePerPlan",
+      "unique": true,
+      "columns": [
+        "TenantId",
+        "MembershipPlanId"
+      ],
+      "filter": "IsActive = 1 AND MembershipPlanId IS NOT NULL",
+      "include": null
+    },
+    {
+      "table": "circulation.BorrowingRules",
+      "name": "UX_BorrowingRules_OneActiveDefaultRulePerTenant",
+      "unique": true,
+      "columns": [
+        "TenantId"
+      ],
+      "filter": "IsActive = 1 AND MembershipPlanId IS NULL",
+      "include": null
+    },
+    {
+      "table": "inventory.Products",
+      "name": "UX_Products_Tenant_BookEdition",
+      "unique": true,
+      "columns": [
+        "TenantId",
+        "BookEditionId"
+      ],
+      "filter": "BookEditionId IS NOT NULL",
+      "include": null
+    },
+    {
+      "table": "finance.Payments",
+      "name": "UX_Payments_ProviderTransaction",
+      "unique": true,
+      "columns": [
+        "TenantId",
+        "ProviderCode",
+        "ProviderTransactionId"
+      ],
+      "filter": "ProviderCode IS NOT NULL AND ProviderTransactionId IS NOT NULL",
+      "include": null
+    },
+    {
+      "table": "messaging.ConversationParticipants",
+      "name": "IX_ConversationParticipants_Tenant_User_Conversation",
+      "unique": false,
+      "columns": [
+        "TenantId",
+        "UserId",
+        "ConversationId"
+      ],
+      "filter": null,
+      "include": "LeftAtUtc, LastReadAtUtc"
+    },
+    {
+      "table": "notifications.UserNotifications",
+      "name": "IX_Notifications_Tenant_User_Created",
+      "unique": false,
+      "columns": [
+        "TenantId",
+        "UserId",
+        "CreatedAtUtc DESC"
+      ],
+      "filter": null,
+      "include": "ReadAtUtc"
+    },
+    {
+      "table": "facilities.ResourceReservations",
+      "name": "IX_ResourceReservations_Tenant_Resource_Starts",
+      "unique": false,
+      "columns": [
+        "TenantId",
+        "ResourceId",
+        "StartsAtUtc"
+      ],
+      "filter": null,
+      "include": "EndsAtUtc, Status, CustomerProfileId"
+    },
+    {
+      "table": "devices.DeviceCommands",
+      "name": "IX_DeviceCommands_Tenant_Device_Requested",
+      "unique": false,
+      "columns": [
+        "TenantId",
+        "DeviceId",
+        "RequestedAtUtc DESC"
+      ],
+      "filter": null,
+      "include": "CommandCode, Status, CompletedAtUtc"
+    },
+    {
+      "table": "devices.VideoEvidenceClips",
+      "name": "IX_VideoEvidence_Tenant_Incident_ClipStart",
+      "unique": false,
+      "columns": [
+        "TenantId",
+        "SecurityIncidentId",
+        "ClipStartUtc"
+      ],
+      "filter": null,
+      "include": "FileAssetId, ClipEndUtc, RetainUntilUtc, LegalHold"
+    }
+  ],
+  "foreignKeys": [
+    {
+      "child": "platform.TenantSubscriptions",
+      "name": "FK_TenantSubs_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": false,
+      "inverseNavigation": "TenantSubscriptions"
+    },
+    {
+      "child": "platform.TenantSubscriptions",
+      "name": "FK_TenantSubs_Plan",
+      "localColumns": [
+        "PlatformPlanId"
+      ],
+      "parent": "platform.PlatformPlans",
+      "parentColumns": [
+        "PlatformPlanId"
+      ],
+      "navigation": "PlatformPlan",
+      "isOptional": false,
+      "inverseNavigation": "TenantSubscriptions"
+    },
+    {
+      "child": "organization.Branches",
+      "name": "FK_Branches_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": false,
+      "inverseNavigation": "Branches"
+    },
+    {
+      "child": "organization.TenantSettings",
+      "name": "FK_TenantSettings_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": false,
+      "inverseNavigation": "TenantSettings"
+    },
+    {
+      "child": "organization.BranchServices",
+      "name": "FK_BranchServices_Branch",
+      "localColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "parent": "organization.Branches",
+      "parentColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "navigation": "Branch",
+      "isOptional": false,
+      "inverseNavigation": "BranchServices"
+    },
+    {
+      "child": "security.RolePermissions",
+      "name": "FK_RolePermissions_Role",
+      "localColumns": [
+        "RoleId"
+      ],
+      "parent": "security.Roles",
+      "parentColumns": [
+        "RoleId"
+      ],
+      "navigation": "Role",
+      "isOptional": false,
+      "inverseNavigation": "RolePermissions"
+    },
+    {
+      "child": "security.RolePermissions",
+      "name": "FK_RolePermissions_Permission",
+      "localColumns": [
+        "PermissionId"
+      ],
+      "parent": "security.Permissions",
+      "parentColumns": [
+        "PermissionId"
+      ],
+      "navigation": "Permission",
+      "isOptional": false,
+      "inverseNavigation": "RolePermissions"
+    },
+    {
+      "child": "security.UserTenantAccess",
+      "name": "FK_UserTenantAccess_User",
+      "localColumns": [
+        "UserId"
+      ],
+      "parent": "identity.Users",
+      "parentColumns": [
+        "UserId"
+      ],
+      "navigation": "User",
+      "isOptional": false,
+      "inverseNavigation": "UserTenantAccess"
+    },
+    {
+      "child": "security.UserTenantAccess",
+      "name": "FK_UserTenantAccess_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": false,
+      "inverseNavigation": "UserTenantAccess"
+    },
+    {
+      "child": "security.UserRoleAssignments",
+      "name": "FK_UserRoleAssignments_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": false,
+      "inverseNavigation": "UserRoleAssignments"
+    },
+    {
+      "child": "security.UserRoleAssignments",
+      "name": "FK_UserRoleAssignments_Branch",
+      "localColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "parent": "organization.Branches",
+      "parentColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "navigation": "Branch",
+      "isOptional": true,
+      "inverseNavigation": "UserRoleAssignments"
+    },
+    {
+      "child": "security.UserRoleAssignments",
+      "name": "FK_UserRoleAssignments_Role",
+      "localColumns": [
+        "RoleId"
+      ],
+      "parent": "security.Roles",
+      "parentColumns": [
+        "RoleId"
+      ],
+      "navigation": "Role",
+      "isOptional": false,
+      "inverseNavigation": "UserRoleAssignments"
+    },
+    {
+      "child": "staff.EmployeeProfiles",
+      "name": "FK_EmployeeProfiles_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": false,
+      "inverseNavigation": "EmployeeProfiles"
+    },
+    {
+      "child": "staff.EmployeeBranchAssignments",
+      "name": "FK_EmployeeBranch_Employee",
+      "localColumns": [
+        "TenantId",
+        "EmployeeProfileId"
+      ],
+      "parent": "staff.EmployeeProfiles",
+      "parentColumns": [
+        "TenantId",
+        "EmployeeProfileId"
+      ],
+      "navigation": "EmployeeProfile",
+      "isOptional": false,
+      "inverseNavigation": "EmployeeBranchAssignments"
+    },
+    {
+      "child": "staff.EmployeeBranchAssignments",
+      "name": "FK_EmployeeBranch_Branch",
+      "localColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "parent": "organization.Branches",
+      "parentColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "navigation": "Branch",
+      "isOptional": false,
+      "inverseNavigation": "EmployeeBranchAssignments"
+    },
+    {
+      "child": "crm.CustomerProfiles",
+      "name": "FK_CustomerProfiles_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": false,
+      "inverseNavigation": "CustomerProfiles"
+    },
+    {
+      "child": "crm.CustomerContacts",
+      "name": "FK_CustomerContacts_Customer",
+      "localColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "parent": "crm.CustomerProfiles",
+      "parentColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "navigation": "CustomerProfile",
+      "isOptional": false,
+      "inverseNavigation": "CustomerContacts"
+    },
+    {
+      "child": "crm.CustomerAddresses",
+      "name": "FK_CustomerAddresses_Customer",
+      "localColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "parent": "crm.CustomerProfiles",
+      "parentColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "navigation": "CustomerProfile",
+      "isOptional": false,
+      "inverseNavigation": "CustomerAddresses"
+    },
+    {
+      "child": "crm.CustomerTags",
+      "name": "FK_CustomerTags_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": false,
+      "inverseNavigation": "CustomerTags"
+    },
+    {
+      "child": "crm.CustomerInteractions",
+      "name": "FK_CustomerInteractions_Customer",
+      "localColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "parent": "crm.CustomerProfiles",
+      "parentColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "navigation": "CustomerProfile",
+      "isOptional": false,
+      "inverseNavigation": "CustomerInteractions"
+    },
+    {
+      "child": "crm.CustomerInteractions",
+      "name": "FK_CustomerInteractions_Branch",
+      "localColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "parent": "organization.Branches",
+      "parentColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "navigation": "Branch",
+      "isOptional": true,
+      "inverseNavigation": "CustomerInteractions"
+    },
+    {
+      "child": "crm.ServiceRequests",
+      "name": "FK_ServiceRequests_Customer",
+      "localColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "parent": "crm.CustomerProfiles",
+      "parentColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "navigation": "CustomerProfile",
+      "isOptional": false,
+      "inverseNavigation": "ServiceRequests"
+    },
+    {
+      "child": "crm.ServiceRequests",
+      "name": "FK_ServiceRequests_Branch",
+      "localColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "parent": "organization.Branches",
+      "parentColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "navigation": "Branch",
+      "isOptional": true,
+      "inverseNavigation": "ServiceRequests"
+    },
+    {
+      "child": "catalog.BookWorkAuthors",
+      "name": "FK_BookWorkAuthors_Work",
+      "localColumns": [
+        "BookWorkId"
+      ],
+      "parent": "catalog.BookWorks",
+      "parentColumns": [
+        "BookWorkId"
+      ],
+      "navigation": "BookWork",
+      "isOptional": false,
+      "inverseNavigation": "BookWorkAuthors"
+    },
+    {
+      "child": "catalog.BookWorkAuthors",
+      "name": "FK_BookWorkAuthors_Author",
+      "localColumns": [
+        "AuthorId"
+      ],
+      "parent": "catalog.Authors",
+      "parentColumns": [
+        "AuthorId"
+      ],
+      "navigation": "Author",
+      "isOptional": false,
+      "inverseNavigation": "BookWorkAuthors"
+    },
+    {
+      "child": "catalog.BookEditions",
+      "name": "FK_BookEditions_Work",
+      "localColumns": [
+        "BookWorkId"
+      ],
+      "parent": "catalog.BookWorks",
+      "parentColumns": [
+        "BookWorkId"
+      ],
+      "navigation": "BookWork",
+      "isOptional": false,
+      "inverseNavigation": "BookEditions"
+    },
+    {
+      "child": "catalog.BookEditions",
+      "name": "FK_BookEditions_Publisher",
+      "localColumns": [
+        "PublisherId"
+      ],
+      "parent": "catalog.Publishers",
+      "parentColumns": [
+        "PublisherId"
+      ],
+      "navigation": "Publisher",
+      "isOptional": true,
+      "inverseNavigation": "BookEditions"
+    },
+    {
+      "child": "catalog.Categories",
+      "name": "FK_Categories_Parent",
+      "localColumns": [
+        "ParentCategoryId"
+      ],
+      "parent": "catalog.Categories",
+      "parentColumns": [
+        "CategoryId"
+      ],
+      "navigation": "ParentCategory",
+      "isOptional": true,
+      "inverseNavigation": "Categories"
+    },
+    {
+      "child": "catalog.BookEditionCategories",
+      "name": "FK_BookEditionCategories_Edition",
+      "localColumns": [
+        "BookEditionId"
+      ],
+      "parent": "catalog.BookEditions",
+      "parentColumns": [
+        "BookEditionId"
+      ],
+      "navigation": "BookEdition",
+      "isOptional": false,
+      "inverseNavigation": "BookEditionCategories"
+    },
+    {
+      "child": "catalog.BookEditionCategories",
+      "name": "FK_BookEditionCategories_Category",
+      "localColumns": [
+        "CategoryId"
+      ],
+      "parent": "catalog.Categories",
+      "parentColumns": [
+        "CategoryId"
+      ],
+      "navigation": "Category",
+      "isOptional": false,
+      "inverseNavigation": "BookEditionCategories"
+    },
+    {
+      "child": "circulation.BookCopies",
+      "name": "FK_BookCopies_Branch",
+      "localColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "parent": "organization.Branches",
+      "parentColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "navigation": "Branch",
+      "isOptional": false,
+      "inverseNavigation": "BookCopies"
+    },
+    {
+      "child": "circulation.BookCopies",
+      "name": "FK_BookCopies_Edition",
+      "localColumns": [
+        "BookEditionId"
+      ],
+      "parent": "catalog.BookEditions",
+      "parentColumns": [
+        "BookEditionId"
+      ],
+      "navigation": "BookEdition",
+      "isOptional": false,
+      "inverseNavigation": "BookCopies"
+    },
+    {
+      "child": "membership.MembershipPlans",
+      "name": "FK_MembershipPlans_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": false,
+      "inverseNavigation": "MembershipPlans"
+    },
+    {
+      "child": "membership.CustomerMemberships",
+      "name": "FK_CustomerMemberships_Customer",
+      "localColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "parent": "crm.CustomerProfiles",
+      "parentColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "navigation": "CustomerProfile",
+      "isOptional": false,
+      "inverseNavigation": "CustomerMemberships"
+    },
+    {
+      "child": "membership.CustomerMemberships",
+      "name": "FK_CustomerMemberships_Plan",
+      "localColumns": [
+        "TenantId",
+        "MembershipPlanId"
+      ],
+      "parent": "membership.MembershipPlans",
+      "parentColumns": [
+        "TenantId",
+        "MembershipPlanId"
+      ],
+      "navigation": "MembershipPlan",
+      "isOptional": false,
+      "inverseNavigation": "CustomerMemberships"
+    },
+    {
+      "child": "circulation.BorrowingRules",
+      "name": "FK_BorrowingRules_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": false,
+      "inverseNavigation": "BorrowingRules"
+    },
+    {
+      "child": "circulation.BorrowingRules",
+      "name": "FK_BorrowingRules_Plan",
+      "localColumns": [
+        "TenantId",
+        "MembershipPlanId"
+      ],
+      "parent": "membership.MembershipPlans",
+      "parentColumns": [
+        "TenantId",
+        "MembershipPlanId"
+      ],
+      "navigation": "MembershipPlan",
+      "isOptional": true,
+      "inverseNavigation": "BorrowingRules"
+    },
+    {
+      "child": "circulation.Loans",
+      "name": "FK_Loans_Copy",
+      "localColumns": [
+        "TenantId",
+        "BookCopyId"
+      ],
+      "parent": "circulation.BookCopies",
+      "parentColumns": [
+        "TenantId",
+        "BookCopyId"
+      ],
+      "navigation": "BookCopy",
+      "isOptional": false,
+      "inverseNavigation": "Loans"
+    },
+    {
+      "child": "circulation.Loans",
+      "name": "FK_Loans_Customer",
+      "localColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "parent": "crm.CustomerProfiles",
+      "parentColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "navigation": "CustomerProfile",
+      "isOptional": false,
+      "inverseNavigation": "Loans"
+    },
+    {
+      "child": "circulation.Loans",
+      "name": "FK_Loans_Branch",
+      "localColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "parent": "organization.Branches",
+      "parentColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "navigation": "Branch",
+      "isOptional": false,
+      "inverseNavigation": "LoansAsBranch"
+    },
+    {
+      "child": "circulation.Loans",
+      "name": "FK_Loans_ReturnBranch",
+      "localColumns": [
+        "TenantId",
+        "ReturnedToBranchId"
+      ],
+      "parent": "organization.Branches",
+      "parentColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "navigation": "ReturnedToBranch",
+      "isOptional": true,
+      "inverseNavigation": "LoansAsReturnedToBranch"
+    },
+    {
+      "child": "circulation.BookReservations",
+      "name": "FK_BookReservations_Customer",
+      "localColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "parent": "crm.CustomerProfiles",
+      "parentColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "navigation": "CustomerProfile",
+      "isOptional": false,
+      "inverseNavigation": "BookReservations"
+    },
+    {
+      "child": "circulation.BookReservations",
+      "name": "FK_BookReservations_Edition",
+      "localColumns": [
+        "BookEditionId"
+      ],
+      "parent": "catalog.BookEditions",
+      "parentColumns": [
+        "BookEditionId"
+      ],
+      "navigation": "BookEdition",
+      "isOptional": false,
+      "inverseNavigation": "BookReservations"
+    },
+    {
+      "child": "circulation.BookReservations",
+      "name": "FK_BookReservations_Branch",
+      "localColumns": [
+        "TenantId",
+        "PickupBranchId"
+      ],
+      "parent": "organization.Branches",
+      "parentColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "navigation": "PickupBranch",
+      "isOptional": false,
+      "inverseNavigation": "BookReservations"
+    },
+    {
+      "child": "inventory.Products",
+      "name": "FK_Products_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": false,
+      "inverseNavigation": "Products"
+    },
+    {
+      "child": "inventory.Warehouses",
+      "name": "FK_Warehouses_Branch",
+      "localColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "parent": "organization.Branches",
+      "parentColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "navigation": "Branch",
+      "isOptional": false,
+      "inverseNavigation": "Warehouses"
+    },
+    {
+      "child": "inventory.StockBalances",
+      "name": "FK_StockBalances_Warehouse",
+      "localColumns": [
+        "TenantId",
+        "WarehouseId"
+      ],
+      "parent": "inventory.Warehouses",
+      "parentColumns": [
+        "TenantId",
+        "WarehouseId"
+      ],
+      "navigation": "Warehouse",
+      "isOptional": false,
+      "inverseNavigation": "StockBalances"
+    },
+    {
+      "child": "inventory.StockBalances",
+      "name": "FK_StockBalances_Product",
+      "localColumns": [
+        "TenantId",
+        "ProductId"
+      ],
+      "parent": "inventory.Products",
+      "parentColumns": [
+        "TenantId",
+        "ProductId"
+      ],
+      "navigation": "Product",
+      "isOptional": false,
+      "inverseNavigation": "StockBalances"
+    },
+    {
+      "child": "inventory.StockMovements",
+      "name": "FK_StockMovements_Warehouse",
+      "localColumns": [
+        "TenantId",
+        "WarehouseId"
+      ],
+      "parent": "inventory.Warehouses",
+      "parentColumns": [
+        "TenantId",
+        "WarehouseId"
+      ],
+      "navigation": "Warehouse",
+      "isOptional": false,
+      "inverseNavigation": "StockMovements"
+    },
+    {
+      "child": "inventory.StockMovements",
+      "name": "FK_StockMovements_Product",
+      "localColumns": [
+        "TenantId",
+        "ProductId"
+      ],
+      "parent": "inventory.Products",
+      "parentColumns": [
+        "TenantId",
+        "ProductId"
+      ],
+      "navigation": "Product",
+      "isOptional": false,
+      "inverseNavigation": "StockMovements"
+    },
+    {
+      "child": "inventory.Suppliers",
+      "name": "FK_Suppliers_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": false,
+      "inverseNavigation": "Suppliers"
+    },
+    {
+      "child": "shop.Storefronts",
+      "name": "FK_Storefronts_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": false,
+      "inverseNavigation": "Storefronts"
+    },
+    {
+      "child": "shop.ProductListings",
+      "name": "FK_ProductListings_Storefront",
+      "localColumns": [
+        "TenantId",
+        "StorefrontId"
+      ],
+      "parent": "shop.Storefronts",
+      "parentColumns": [
+        "TenantId",
+        "StorefrontId"
+      ],
+      "navigation": "Storefront",
+      "isOptional": false,
+      "inverseNavigation": "ProductListings"
+    },
+    {
+      "child": "shop.Carts",
+      "name": "FK_Carts_Customer",
+      "localColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "parent": "crm.CustomerProfiles",
+      "parentColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "navigation": "CustomerProfile",
+      "isOptional": false,
+      "inverseNavigation": "Carts"
+    },
+    {
+      "child": "shop.Orders",
+      "name": "FK_Orders_Customer",
+      "localColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "parent": "crm.CustomerProfiles",
+      "parentColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "navigation": "CustomerProfile",
+      "isOptional": false,
+      "inverseNavigation": "Orders"
+    },
+    {
+      "child": "shop.Orders",
+      "name": "FK_Orders_Branch",
+      "localColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "parent": "organization.Branches",
+      "parentColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "navigation": "Branch",
+      "isOptional": true,
+      "inverseNavigation": "Orders"
+    },
+    {
+      "child": "finance.Invoices",
+      "name": "FK_Invoices_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": false,
+      "inverseNavigation": "Invoices"
+    },
+    {
+      "child": "finance.Invoices",
+      "name": "FK_Invoices_Customer",
+      "localColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "parent": "crm.CustomerProfiles",
+      "parentColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "navigation": "CustomerProfile",
+      "isOptional": true,
+      "inverseNavigation": "Invoices"
+    },
+    {
+      "child": "finance.Payments",
+      "name": "FK_Payments_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": false,
+      "inverseNavigation": "Payments"
+    },
+    {
+      "child": "finance.PaymentAttempts",
+      "name": "FK_PaymentAttempts_Payment",
+      "localColumns": [
+        "PaymentId"
+      ],
+      "parent": "finance.Payments",
+      "parentColumns": [
+        "PaymentId"
+      ],
+      "navigation": "Payment",
+      "isOptional": false,
+      "inverseNavigation": "PaymentAttempts"
+    },
+    {
+      "child": "finance.Refunds",
+      "name": "FK_Refunds_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": false,
+      "inverseNavigation": "Refunds"
+    },
+    {
+      "child": "finance.Expenses",
+      "name": "FK_Expenses_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": false,
+      "inverseNavigation": "Expenses"
+    },
+    {
+      "child": "finance.Expenses",
+      "name": "FK_Expenses_Branch",
+      "localColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "parent": "organization.Branches",
+      "parentColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "navigation": "Branch",
+      "isOptional": true,
+      "inverseNavigation": "Expenses"
+    },
+    {
+      "child": "finance.PayrollPeriods",
+      "name": "FK_PayrollPeriods_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": false,
+      "inverseNavigation": "PayrollPeriods"
+    },
+    {
+      "child": "finance.EmployeeSalaryRecords",
+      "name": "FK_EmployeeSalary_Employee",
+      "localColumns": [
+        "TenantId",
+        "EmployeeProfileId"
+      ],
+      "parent": "staff.EmployeeProfiles",
+      "parentColumns": [
+        "TenantId",
+        "EmployeeProfileId"
+      ],
+      "navigation": "EmployeeProfile",
+      "isOptional": false,
+      "inverseNavigation": "EmployeeSalaryRecords"
+    },
+    {
+      "child": "finance.Payslips",
+      "name": "FK_Payslips_Employee",
+      "localColumns": [
+        "TenantId",
+        "EmployeeProfileId"
+      ],
+      "parent": "staff.EmployeeProfiles",
+      "parentColumns": [
+        "TenantId",
+        "EmployeeProfileId"
+      ],
+      "navigation": "EmployeeProfile",
+      "isOptional": false,
+      "inverseNavigation": "Payslips"
+    },
+    {
+      "child": "messaging.Conversations",
+      "name": "FK_Conversations_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": false,
+      "inverseNavigation": "Conversations"
+    },
+    {
+      "child": "messaging.Conversations",
+      "name": "FK_Conversations_Branch",
+      "localColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "parent": "organization.Branches",
+      "parentColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "navigation": "Branch",
+      "isOptional": true,
+      "inverseNavigation": "Conversations"
+    },
+    {
+      "child": "notifications.UserNotifications",
+      "name": "FK_UserNotifications_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": false,
+      "inverseNavigation": "UserNotifications"
+    },
+    {
+      "child": "files.FileAssets",
+      "name": "FK_FileAssets_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": true,
+      "inverseNavigation": "FileAssets"
+    },
+    {
+      "child": "files.FileAssets",
+      "name": "FK_FileAssets_Uploader",
+      "localColumns": [
+        "UploadedByUserId"
+      ],
+      "parent": "identity.Users",
+      "parentColumns": [
+        "UserId"
+      ],
+      "navigation": "UploadedByUser",
+      "isOptional": true,
+      "inverseNavigation": "FileAssets"
+    },
+    {
+      "child": "devices.Devices",
+      "name": "FK_Devices_Branch",
+      "localColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "parent": "organization.Branches",
+      "parentColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "navigation": "Branch",
+      "isOptional": false,
+      "inverseNavigation": "Devices"
+    },
+    {
+      "child": "devices.DeviceCommands",
+      "name": "FK_DeviceCommands_Device",
+      "localColumns": [
+        "TenantId",
+        "DeviceId"
+      ],
+      "parent": "devices.Devices",
+      "parentColumns": [
+        "TenantId",
+        "DeviceId"
+      ],
+      "navigation": "Device",
+      "isOptional": false,
+      "inverseNavigation": "DeviceCommands"
+    },
+    {
+      "child": "devices.SecurityIncidents",
+      "name": "FK_SecurityIncidents_Branch",
+      "localColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "parent": "organization.Branches",
+      "parentColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "navigation": "Branch",
+      "isOptional": false,
+      "inverseNavigation": "SecurityIncidents"
+    },
+    {
+      "child": "facilities.Resources",
+      "name": "FK_Resources_Branch",
+      "localColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "parent": "organization.Branches",
+      "parentColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "navigation": "Branch",
+      "isOptional": false,
+      "inverseNavigation": "Resources"
+    },
+    {
+      "child": "facilities.ResourceReservations",
+      "name": "FK_ResourceReservations_Resource",
+      "localColumns": [
+        "TenantId",
+        "ResourceId"
+      ],
+      "parent": "facilities.Resources",
+      "parentColumns": [
+        "TenantId",
+        "ResourceId"
+      ],
+      "navigation": "Resource",
+      "isOptional": false,
+      "inverseNavigation": "ResourceReservations"
+    },
+    {
+      "child": "facilities.ResourceReservations",
+      "name": "FK_ResourceReservations_Customer",
+      "localColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "parent": "crm.CustomerProfiles",
+      "parentColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "navigation": "CustomerProfile",
+      "isOptional": false,
+      "inverseNavigation": "ResourceReservations"
+    },
+    {
+      "child": "audit.ActivityEvents",
+      "name": "FK_ActivityEvents_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": true,
+      "inverseNavigation": "ActivityEvents"
+    },
+    {
+      "child": "audit.ActivityEvents",
+      "name": "FK_ActivityEvents_User",
+      "localColumns": [
+        "UserId"
+      ],
+      "parent": "identity.Users",
+      "parentColumns": [
+        "UserId"
+      ],
+      "navigation": "User",
+      "isOptional": true,
+      "inverseNavigation": "ActivityEvents"
+    },
+    {
+      "child": "security.Roles",
+      "name": "FK_Roles_Tenant",
+      "localColumns": [
+        "TenantId"
+      ],
+      "parent": "platform.Tenants",
+      "parentColumns": [
+        "TenantId"
+      ],
+      "navigation": "Tenant",
+      "isOptional": true,
+      "inverseNavigation": "Roles"
+    },
+    {
+      "child": "security.UserRoleAssignments",
+      "name": "FK_UserRoleAssignments_TenantAccess",
+      "localColumns": [
+        "UserId",
+        "TenantId"
+      ],
+      "parent": "security.UserTenantAccess",
+      "parentColumns": [
+        "UserId",
+        "TenantId"
+      ],
+      "navigation": "UserTenantAccess",
+      "isOptional": false,
+      "inverseNavigation": "UserRoleAssignments"
+    },
+    {
+      "child": "staff.EmployeeProfiles",
+      "name": "FK_EmployeeProfiles_TenantAccess",
+      "localColumns": [
+        "UserId",
+        "TenantId"
+      ],
+      "parent": "security.UserTenantAccess",
+      "parentColumns": [
+        "UserId",
+        "TenantId"
+      ],
+      "navigation": "UserTenantAccess",
+      "isOptional": false,
+      "inverseNavigation": "EmployeeProfiles"
+    },
+    {
+      "child": "crm.CustomerProfiles",
+      "name": "FK_CustomerProfiles_TenantAccess",
+      "localColumns": [
+        "UserId",
+        "TenantId"
+      ],
+      "parent": "security.UserTenantAccess",
+      "parentColumns": [
+        "UserId",
+        "TenantId"
+      ],
+      "navigation": "UserTenantAccess",
+      "isOptional": true,
+      "inverseNavigation": "CustomerProfiles"
+    },
+    {
+      "child": "messaging.Conversations",
+      "name": "FK_Conversations_CreatorTenantAccess",
+      "localColumns": [
+        "CreatedByUserId",
+        "TenantId"
+      ],
+      "parent": "security.UserTenantAccess",
+      "parentColumns": [
+        "UserId",
+        "TenantId"
+      ],
+      "navigation": "CreatorTenantAccess",
+      "isOptional": false,
+      "inverseNavigation": "Conversations"
+    },
+    {
+      "child": "messaging.ConversationParticipants",
+      "name": "FK_ConversationParticipants_ConversationTenant",
+      "localColumns": [
+        "TenantId",
+        "ConversationId"
+      ],
+      "parent": "messaging.Conversations",
+      "parentColumns": [
+        "TenantId",
+        "ConversationId"
+      ],
+      "navigation": "Conversation",
+      "isOptional": false,
+      "inverseNavigation": "ConversationParticipants"
+    },
+    {
+      "child": "messaging.ConversationParticipants",
+      "name": "FK_ConversationParticipants_TenantAccess",
+      "localColumns": [
+        "UserId",
+        "TenantId"
+      ],
+      "parent": "security.UserTenantAccess",
+      "parentColumns": [
+        "UserId",
+        "TenantId"
+      ],
+      "navigation": "UserTenantAccess",
+      "isOptional": false,
+      "inverseNavigation": "ConversationParticipants"
+    },
+    {
+      "child": "messaging.Messages",
+      "name": "FK_Messages_ConversationParticipant",
+      "localColumns": [
+        "ConversationId",
+        "SenderUserId"
+      ],
+      "parent": "messaging.ConversationParticipants",
+      "parentColumns": [
+        "ConversationId",
+        "UserId"
+      ],
+      "navigation": "SenderParticipant",
+      "isOptional": false,
+      "inverseNavigation": "Messages"
+    },
+    {
+      "child": "notifications.UserNotifications",
+      "name": "FK_UserNotifications_TenantAccess",
+      "localColumns": [
+        "UserId",
+        "TenantId"
+      ],
+      "parent": "security.UserTenantAccess",
+      "parentColumns": [
+        "UserId",
+        "TenantId"
+      ],
+      "navigation": "RecipientTenantAccess",
+      "isOptional": false,
+      "inverseNavigation": "UserNotifications"
+    },
+    {
+      "child": "inventory.StockMovements",
+      "name": "FK_StockMovements_TenantAccess",
+      "localColumns": [
+        "CreatedByUserId",
+        "TenantId"
+      ],
+      "parent": "security.UserTenantAccess",
+      "parentColumns": [
+        "UserId",
+        "TenantId"
+      ],
+      "navigation": "CreatorTenantAccess",
+      "isOptional": true,
+      "inverseNavigation": "StockMovements"
+    },
+    {
+      "child": "devices.DeviceCommands",
+      "name": "FK_DeviceCommands_TenantAccess",
+      "localColumns": [
+        "RequestedByUserId",
+        "TenantId"
+      ],
+      "parent": "security.UserTenantAccess",
+      "parentColumns": [
+        "UserId",
+        "TenantId"
+      ],
+      "navigation": "RequesterTenantAccess",
+      "isOptional": false,
+      "inverseNavigation": "DeviceCommands"
+    },
+    {
+      "child": "devices.SecurityIncidents",
+      "name": "FK_SecurityIncidents_ReviewerTenantAccess",
+      "localColumns": [
+        "ReviewedByUserId",
+        "TenantId"
+      ],
+      "parent": "security.UserTenantAccess",
+      "parentColumns": [
+        "UserId",
+        "TenantId"
+      ],
+      "navigation": "ReviewerTenantAccess",
+      "isOptional": true,
+      "inverseNavigation": "SecurityIncidents"
+    },
+    {
+      "child": "files.FileAssets",
+      "name": "FK_FileAssets_UploaderTenantAccess",
+      "localColumns": [
+        "UploadedByUserId",
+        "TenantId"
+      ],
+      "parent": "security.UserTenantAccess",
+      "parentColumns": [
+        "UserId",
+        "TenantId"
+      ],
+      "navigation": "UploaderTenantAccess",
+      "isOptional": true,
+      "inverseNavigation": "FileAssets"
+    },
+    {
+      "child": "audit.ActivityEvents",
+      "name": "FK_ActivityEvents_UserTenantAccess",
+      "localColumns": [
+        "UserId",
+        "TenantId"
+      ],
+      "parent": "security.UserTenantAccess",
+      "parentColumns": [
+        "UserId",
+        "TenantId"
+      ],
+      "navigation": "UserTenantAccess",
+      "isOptional": true,
+      "inverseNavigation": "ActivityEvents"
+    },
+    {
+      "child": "crm.CustomerTagAssignments",
+      "name": "FK_CustomerTagAssignments_CustomerTenant",
+      "localColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "parent": "crm.CustomerProfiles",
+      "parentColumns": [
+        "TenantId",
+        "CustomerProfileId"
+      ],
+      "navigation": "CustomerProfile",
+      "isOptional": false,
+      "inverseNavigation": "CustomerTagAssignments"
+    },
+    {
+      "child": "crm.CustomerTagAssignments",
+      "name": "FK_CustomerTagAssignments_TagTenant",
+      "localColumns": [
+        "TenantId",
+        "CustomerTagId"
+      ],
+      "parent": "crm.CustomerTags",
+      "parentColumns": [
+        "TenantId",
+        "CustomerTagId"
+      ],
+      "navigation": "CustomerTag",
+      "isOptional": false,
+      "inverseNavigation": "CustomerTagAssignments"
+    },
+    {
+      "child": "crm.CustomerInteractions",
+      "name": "FK_CustomerInteractions_Employee",
+      "localColumns": [
+        "TenantId",
+        "EmployeeProfileId"
+      ],
+      "parent": "staff.EmployeeProfiles",
+      "parentColumns": [
+        "TenantId",
+        "EmployeeProfileId"
+      ],
+      "navigation": "EmployeeProfile",
+      "isOptional": true,
+      "inverseNavigation": "CustomerInteractions"
+    },
+    {
+      "child": "crm.ServiceRequests",
+      "name": "FK_ServiceRequests_AssignedEmployee",
+      "localColumns": [
+        "TenantId",
+        "AssignedEmployeeProfileId"
+      ],
+      "parent": "staff.EmployeeProfiles",
+      "parentColumns": [
+        "TenantId",
+        "EmployeeProfileId"
+      ],
+      "navigation": "AssignedEmployeeProfile",
+      "isOptional": true,
+      "inverseNavigation": "ServiceRequests"
+    },
+    {
+      "child": "catalog.BookEditions",
+      "name": "FK_BookEditions_CoverFile",
+      "localColumns": [
+        "CoverFileId"
+      ],
+      "parent": "files.FileAssets",
+      "parentColumns": [
+        "FileAssetId"
+      ],
+      "navigation": "CoverFile",
+      "isOptional": true,
+      "inverseNavigation": "BookEditions"
+    },
+    {
+      "child": "circulation.Loans",
+      "name": "FK_Loans_CheckedOutByEmployee",
+      "localColumns": [
+        "TenantId",
+        "CheckedOutByEmployeeId"
+      ],
+      "parent": "staff.EmployeeProfiles",
+      "parentColumns": [
+        "TenantId",
+        "EmployeeProfileId"
+      ],
+      "navigation": "CheckedOutByEmployee",
+      "isOptional": true,
+      "inverseNavigation": "Loans"
+    },
+    {
+      "child": "shop.OrderItems",
+      "name": "FK_OrderItems_ListingTenant",
+      "localColumns": [
+        "TenantId",
+        "ProductListingId"
+      ],
+      "parent": "shop.ProductListings",
+      "parentColumns": [
+        "TenantId",
+        "ProductListingId"
+      ],
+      "navigation": "ProductListing",
+      "isOptional": false,
+      "inverseNavigation": "OrderItems"
+    },
+    {
+      "child": "shop.OrderFulfillments",
+      "name": "FK_OrderFulfillments_OrderTenant",
+      "localColumns": [
+        "TenantId",
+        "OrderId"
+      ],
+      "parent": "shop.Orders",
+      "parentColumns": [
+        "TenantId",
+        "OrderId"
+      ],
+      "navigation": "Order",
+      "isOptional": false,
+      "inverseNavigation": "OrderFulfillmentsAsOrder"
+    },
+    {
+      "child": "shop.OrderFulfillments",
+      "name": "FK_OrderFulfillments_BranchTenant",
+      "localColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "parent": "organization.Branches",
+      "parentColumns": [
+        "TenantId",
+        "BranchId"
+      ],
+      "navigation": "Branch",
+      "isOptional": true,
+      "inverseNavigation": "OrderFulfillments"
+    },
+    {
+      "child": "finance.Payslips",
+      "name": "FK_Payslips_PeriodTenant",
+      "localColumns": [
+        "TenantId",
+        "PayrollPeriodId"
+      ],
+      "parent": "finance.PayrollPeriods",
+      "parentColumns": [
+        "TenantId",
+        "PayrollPeriodId"
+      ],
+      "navigation": "PayrollPeriod",
+      "isOptional": false,
+      "inverseNavigation": "Payslips"
+    },
+    {
+      "child": "devices.Cameras",
+      "name": "FK_Cameras_DeviceBranch",
+      "localColumns": [
+        "TenantId",
+        "DeviceId",
+        "BranchId"
+      ],
+      "parent": "devices.Devices",
+      "parentColumns": [
+        "TenantId",
+        "DeviceId",
+        "BranchId"
+      ],
+      "navigation": "Device",
+      "isOptional": false,
+      "inverseNavigation": "Cameras"
+    },
+    {
+      "child": "devices.SecurityIncidents",
+      "name": "FK_SecurityIncidents_CameraBranchTenant",
+      "localColumns": [
+        "TenantId",
+        "BranchId",
+        "CameraId"
+      ],
+      "parent": "devices.Cameras",
+      "parentColumns": [
+        "TenantId",
+        "BranchId",
+        "CameraId"
+      ],
+      "navigation": "Camera",
+      "isOptional": true,
+      "inverseNavigation": "SecurityIncidents"
+    },
+    {
+      "child": "devices.VideoEvidenceClips",
+      "name": "FK_VideoEvidence_IncidentTenant",
+      "localColumns": [
+        "TenantId",
+        "SecurityIncidentId"
+      ],
+      "parent": "devices.SecurityIncidents",
+      "parentColumns": [
+        "TenantId",
+        "SecurityIncidentId"
+      ],
+      "navigation": "SecurityIncident",
+      "isOptional": false,
+      "inverseNavigation": "VideoEvidenceClips"
+    },
+    {
+      "child": "devices.VideoEvidenceClips",
+      "name": "FK_VideoEvidence_FileTenant",
+      "localColumns": [
+        "TenantId",
+        "FileAssetId"
+      ],
+      "parent": "files.FileAssets",
+      "parentColumns": [
+        "TenantId",
+        "FileAssetId"
+      ],
+      "navigation": "FileAsset",
+      "isOptional": false,
+      "inverseNavigation": "VideoEvidenceClips"
+    },
+    {
+      "child": "shop.ProductListings",
+      "name": "FK_ProductListings_Product",
+      "localColumns": [
+        "TenantId",
+        "ProductId"
+      ],
+      "parent": "inventory.Products",
+      "parentColumns": [
+        "TenantId",
+        "ProductId"
+      ],
+      "navigation": "Product",
+      "isOptional": true,
+      "inverseNavigation": "ProductListings"
+    },
+    {
+      "child": "inventory.Products",
+      "name": "FK_Products_BookEdition",
+      "localColumns": [
+        "BookEditionId"
+      ],
+      "parent": "catalog.BookEditions",
+      "parentColumns": [
+        "BookEditionId"
+      ],
+      "navigation": "BookEdition",
+      "isOptional": true,
+      "inverseNavigation": "Products"
+    },
+    {
+      "child": "shop.Carts",
+      "name": "FK_Carts_StorefrontTenant",
+      "localColumns": [
+        "TenantId",
+        "StorefrontId"
+      ],
+      "parent": "shop.Storefronts",
+      "parentColumns": [
+        "TenantId",
+        "StorefrontId"
+      ],
+      "navigation": "Storefront",
+      "isOptional": false,
+      "inverseNavigation": "Carts"
+    },
+    {
+      "child": "shop.CartItems",
+      "name": "FK_CartItems_CartStorefrontCurrency",
+      "localColumns": [
+        "TenantId",
+        "StorefrontId",
+        "CartId",
+        "CurrencyCode"
+      ],
+      "parent": "shop.Carts",
+      "parentColumns": [
+        "TenantId",
+        "StorefrontId",
+        "CartId",
+        "CurrencyCode"
+      ],
+      "navigation": "Cart",
+      "isOptional": false,
+      "inverseNavigation": "CartItems"
+    },
+    {
+      "child": "shop.CartItems",
+      "name": "FK_CartItems_ListingStorefrontCurrency",
+      "localColumns": [
+        "TenantId",
+        "StorefrontId",
+        "ProductListingId",
+        "CurrencyCode"
+      ],
+      "parent": "shop.ProductListings",
+      "parentColumns": [
+        "TenantId",
+        "StorefrontId",
+        "ProductListingId",
+        "CurrencyCode"
+      ],
+      "navigation": "ProductListing",
+      "isOptional": false,
+      "inverseNavigation": "CartItems"
+    },
+    {
+      "child": "shop.Orders",
+      "name": "FK_Orders_StorefrontTenant",
+      "localColumns": [
+        "TenantId",
+        "StorefrontId"
+      ],
+      "parent": "shop.Storefronts",
+      "parentColumns": [
+        "TenantId",
+        "StorefrontId"
+      ],
+      "navigation": "Storefront",
+      "isOptional": false,
+      "inverseNavigation": "Orders"
+    },
+    {
+      "child": "shop.OrderItems",
+      "name": "FK_OrderItems_OrderStorefrontCurrency",
+      "localColumns": [
+        "TenantId",
+        "StorefrontId",
+        "OrderId",
+        "CurrencyCode"
+      ],
+      "parent": "shop.Orders",
+      "parentColumns": [
+        "TenantId",
+        "StorefrontId",
+        "OrderId",
+        "CurrencyCode"
+      ],
+      "navigation": "Order",
+      "isOptional": false,
+      "inverseNavigation": "OrderItems"
+    },
+    {
+      "child": "finance.Payments",
+      "name": "FK_Payments_InvoiceCurrency",
+      "localColumns": [
+        "TenantId",
+        "InvoiceId",
+        "CurrencyCode"
+      ],
+      "parent": "finance.Invoices",
+      "parentColumns": [
+        "TenantId",
+        "InvoiceId",
+        "CurrencyCode"
+      ],
+      "navigation": "Invoice",
+      "isOptional": true,
+      "inverseNavigation": "Payments"
+    },
+    {
+      "child": "finance.Refunds",
+      "name": "FK_Refunds_PaymentCurrency",
+      "localColumns": [
+        "TenantId",
+        "PaymentId",
+        "CurrencyCode"
+      ],
+      "parent": "finance.Payments",
+      "parentColumns": [
+        "TenantId",
+        "PaymentId",
+        "CurrencyCode"
+      ],
+      "navigation": "Payment",
+      "isOptional": false,
+      "inverseNavigation": "Refunds"
+    },
+    {
+      "child": "shop.OrderFulfillments",
+      "name": "FK_OrderFulfillments_Order_FulfillmentMethod",
+      "localColumns": [
+        "TenantId",
+        "OrderId",
+        "FulfillmentType"
+      ],
+      "parent": "shop.Orders",
+      "parentColumns": [
+        "TenantId",
+        "OrderId",
+        "FulfillmentMethod"
+      ],
+      "navigation": "OrderByFulfillmentMethod",
+      "isOptional": false,
+      "inverseNavigation": "OrderFulfillmentsAsOrderByFulfillmentMethod"
+    }
+  ],
+  "counts": {
+    "primaryKeys": 67,
+    "uniqueConstraints": 61,
+    "checkConstraints": 109,
+    "foreignKeys": 117,
+    "standaloneIndexes": 24
+  }
+}

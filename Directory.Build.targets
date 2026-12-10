@@ -1,0 +1,8 @@
+<Project>
+  <Target Name="EnforceLibraryErpNet8Only" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(TargetFramework)' != 'net8.0'"
+           Text="LibraryERP is locked to .NET 8 (net8.0). TargetFramework='$(TargetFramework)' is not permitted." />
+    <Error Condition="'$(TargetFrameworks)' != ''"
+           Text="Multi-targeting is disabled. Every LibraryERP project must target only net8.0." />
+  </Target>
+</Project>
