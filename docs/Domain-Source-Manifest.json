@@ -248,7 +248,7 @@
     },
     {
       "path": "Entities/Shop/OrderFulfillment.cs",
-      "sha256": "a4fd2538bbed606078b9e38be1b5189a413854f2927571fbdc465b99590449c8"
+      "sha256": "e10100d033c6510d37ac904fdc5580051482e7733c734a1d682a1c2e8e115741"
     },
     {
       "path": "Entities/Shop/OrderItem.cs",
@@ -404,7 +404,7 @@
     },
     {
       "path": "Enums/Shop/FulfillmentType.cs",
-      "sha256": "67da74aefb2e45ce75eee069ac82bcb31d1f4b69cd5792fadaead54f2b96d5dc"
+      "sha256": "dbf3f490ff5f4dd429a2b18e513d4fbd3cd58ffbaa3f1d08f95912d61b3c034c"
     },
     {
       "path": "Enums/Shop/OrderStatus.cs",

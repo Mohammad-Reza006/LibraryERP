@@ -1,0 +1,20 @@
+{
+  "status": "PASS_DEEP_STATIC_INFRASTRUCTURE_AUDIT",
+  "entityConfigurations": 67,
+  "scalarColumns": 553,
+  "primaryKeys": 67,
+  "alternateKeys": 26,
+  "foreignKeys": 117,
+  "exactSqlEfForeignKeySignatures": 116,
+  "documentedFileAssetPrincipalKeyOverride": 1,
+  "uniqueOnlyIndexes": 35,
+  "standaloneIndexes": 24,
+  "efModelIndexesExpected": 59,
+  "uniqueIndexesExpected": 45,
+  "checks": 109,
+  "namedDefaults": 81,
+  "identityColumns": 60,
+  "rowVersion": 7,
+  "enumByteConversions": 36,
+  "errors": []
+}

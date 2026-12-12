@@ -12,7 +12,7 @@ public class OrderFulfillment : ITenantOwned
     /// <summary>SQL: bigint NOT NULL.</summary>
     public long OrderId { get; set; }
     /// <summary>SQL: tinyint NOT NULL.</summary>
-    public FulfillmentType FulfillmentType { get; set; }
+    public FulfillmentMethod FulfillmentType { get; set; }
     /// <summary>SQL: uniqueidentifier NULL.</summary>
     public Guid? BranchId { get; set; }
     /// <summary>SQL: nvarchar(200) NULL.</summary>

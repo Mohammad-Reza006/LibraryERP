@@ -1,0 +1,655 @@
+{
+  "sourceSql": "LibraryERP_v0.4_Create_All_Tables_Phase8.sql",
+  "sourceSqlSha256": "7e037c765f75636bcef6134106824df00bfe968b38f9c47e0bd5ed29e689b535",
+  "count": 81,
+  "defaults": [
+    {
+      "schema": "platform",
+      "table": "Tenants",
+      "qualifiedTable": "platform.Tenants",
+      "column": "TenantId",
+      "constraintName": "DF_Tenants_Id",
+      "sqlExpression": "NEWSEQUENTIALID()"
+    },
+    {
+      "schema": "platform",
+      "table": "Tenants",
+      "qualifiedTable": "platform.Tenants",
+      "column": "DefaultCurrency",
+      "constraintName": "DF_Tenants_Currency",
+      "sqlExpression": "'IRR'"
+    },
+    {
+      "schema": "platform",
+      "table": "Tenants",
+      "qualifiedTable": "platform.Tenants",
+      "column": "DefaultTimeZoneId",
+      "constraintName": "DF_Tenants_TimeZone",
+      "sqlExpression": "'Asia/Tehran'"
+    },
+    {
+      "schema": "platform",
+      "table": "Tenants",
+      "qualifiedTable": "platform.Tenants",
+      "column": "Status",
+      "constraintName": "DF_Tenants_Status",
+      "sqlExpression": "1"
+    },
+    {
+      "schema": "platform",
+      "table": "Tenants",
+      "qualifiedTable": "platform.Tenants",
+      "column": "CreatedAtUtc",
+      "constraintName": "DF_Tenants_Created",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "platform",
+      "table": "Tenants",
+      "qualifiedTable": "platform.Tenants",
+      "column": "IsDeleted",
+      "constraintName": "DF_Tenants_Deleted",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "platform",
+      "table": "PlatformPlans",
+      "qualifiedTable": "platform.PlatformPlans",
+      "column": "IsActive",
+      "constraintName": "DF_PlatformPlans_Active",
+      "sqlExpression": "1"
+    },
+    {
+      "schema": "platform",
+      "table": "TenantSubscriptions",
+      "qualifiedTable": "platform.TenantSubscriptions",
+      "column": "CreatedAtUtc",
+      "constraintName": "DF_TenantSubs_Created",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "organization",
+      "table": "Branches",
+      "qualifiedTable": "organization.Branches",
+      "column": "BranchId",
+      "constraintName": "DF_Branches_Id",
+      "sqlExpression": "NEWSEQUENTIALID()"
+    },
+    {
+      "schema": "organization",
+      "table": "Branches",
+      "qualifiedTable": "organization.Branches",
+      "column": "IsPublic",
+      "constraintName": "DF_Branches_Public",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "organization",
+      "table": "Branches",
+      "qualifiedTable": "organization.Branches",
+      "column": "IsActive",
+      "constraintName": "DF_Branches_Active",
+      "sqlExpression": "1"
+    },
+    {
+      "schema": "organization",
+      "table": "Branches",
+      "qualifiedTable": "organization.Branches",
+      "column": "CreatedAtUtc",
+      "constraintName": "DF_Branches_Created",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "organization",
+      "table": "TenantSettings",
+      "qualifiedTable": "organization.TenantSettings",
+      "column": "UpdatedAtUtc",
+      "constraintName": "DF_TenantSettings_Updated",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "organization",
+      "table": "BranchServices",
+      "qualifiedTable": "organization.BranchServices",
+      "column": "IsEnabled",
+      "constraintName": "DF_BranchServices_Enabled",
+      "sqlExpression": "1"
+    },
+    {
+      "schema": "identity",
+      "table": "Users",
+      "qualifiedTable": "identity.Users",
+      "column": "UserId",
+      "constraintName": "DF_Users_Id",
+      "sqlExpression": "NEWSEQUENTIALID()"
+    },
+    {
+      "schema": "identity",
+      "table": "Users",
+      "qualifiedTable": "identity.Users",
+      "column": "EmailConfirmed",
+      "constraintName": "DF_Users_EmailConfirmed",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "identity",
+      "table": "Users",
+      "qualifiedTable": "identity.Users",
+      "column": "PhoneConfirmed",
+      "constraintName": "DF_Users_PhoneConfirmed",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "identity",
+      "table": "Users",
+      "qualifiedTable": "identity.Users",
+      "column": "IsActive",
+      "constraintName": "DF_Users_Active",
+      "sqlExpression": "1"
+    },
+    {
+      "schema": "identity",
+      "table": "Users",
+      "qualifiedTable": "identity.Users",
+      "column": "CreatedAtUtc",
+      "constraintName": "DF_Users_Created",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "security",
+      "table": "Roles",
+      "qualifiedTable": "security.Roles",
+      "column": "IsSystemRole",
+      "constraintName": "DF_Roles_System",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "security",
+      "table": "UserTenantAccess",
+      "qualifiedTable": "security.UserTenantAccess",
+      "column": "IsActive",
+      "constraintName": "DF_UserTenantAccess_Active",
+      "sqlExpression": "1"
+    },
+    {
+      "schema": "security",
+      "table": "UserTenantAccess",
+      "qualifiedTable": "security.UserTenantAccess",
+      "column": "JoinedAtUtc",
+      "constraintName": "DF_UserTenantAccess_Joined",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "security",
+      "table": "UserRoleAssignments",
+      "qualifiedTable": "security.UserRoleAssignments",
+      "column": "AssignedAtUtc",
+      "constraintName": "DF_UserRoleAssignments_Assigned",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "staff",
+      "table": "EmployeeProfiles",
+      "qualifiedTable": "staff.EmployeeProfiles",
+      "column": "EmploymentStatus",
+      "constraintName": "DF_EmployeeProfiles_Status",
+      "sqlExpression": "1"
+    },
+    {
+      "schema": "staff",
+      "table": "EmployeeProfiles",
+      "qualifiedTable": "staff.EmployeeProfiles",
+      "column": "CreatedAtUtc",
+      "constraintName": "DF_EmployeeProfiles_Created",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "staff",
+      "table": "EmployeeBranchAssignments",
+      "qualifiedTable": "staff.EmployeeBranchAssignments",
+      "column": "IsPrimary",
+      "constraintName": "DF_EmployeeBranch_Primary",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "crm",
+      "table": "CustomerProfiles",
+      "qualifiedTable": "crm.CustomerProfiles",
+      "column": "Status",
+      "constraintName": "DF_CustomerProfiles_Status",
+      "sqlExpression": "1"
+    },
+    {
+      "schema": "crm",
+      "table": "CustomerProfiles",
+      "qualifiedTable": "crm.CustomerProfiles",
+      "column": "CreatedAtUtc",
+      "constraintName": "DF_CustomerProfiles_Created",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "crm",
+      "table": "CustomerProfiles",
+      "qualifiedTable": "crm.CustomerProfiles",
+      "column": "IsDeleted",
+      "constraintName": "DF_CustomerProfiles_Deleted",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "crm",
+      "table": "CustomerContacts",
+      "qualifiedTable": "crm.CustomerContacts",
+      "column": "IsPrimary",
+      "constraintName": "DF_CustomerContacts_Primary",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "crm",
+      "table": "CustomerContacts",
+      "qualifiedTable": "crm.CustomerContacts",
+      "column": "IsVerified",
+      "constraintName": "DF_CustomerContacts_Verified",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "crm",
+      "table": "CustomerAddresses",
+      "qualifiedTable": "crm.CustomerAddresses",
+      "column": "IsDefault",
+      "constraintName": "DF_CustomerAddresses_Default",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "crm",
+      "table": "CustomerInteractions",
+      "qualifiedTable": "crm.CustomerInteractions",
+      "column": "OccurredAtUtc",
+      "constraintName": "DF_CustomerInteractions_Occurred",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "crm",
+      "table": "ServiceRequests",
+      "qualifiedTable": "crm.ServiceRequests",
+      "column": "Priority",
+      "constraintName": "DF_ServiceRequests_Priority",
+      "sqlExpression": "2"
+    },
+    {
+      "schema": "crm",
+      "table": "ServiceRequests",
+      "qualifiedTable": "crm.ServiceRequests",
+      "column": "Status",
+      "constraintName": "DF_ServiceRequests_Status",
+      "sqlExpression": "1"
+    },
+    {
+      "schema": "crm",
+      "table": "ServiceRequests",
+      "qualifiedTable": "crm.ServiceRequests",
+      "column": "CreatedAtUtc",
+      "constraintName": "DF_ServiceRequests_Created",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "catalog",
+      "table": "BookWorks",
+      "qualifiedTable": "catalog.BookWorks",
+      "column": "CreatedAtUtc",
+      "constraintName": "DF_BookWorks_Created",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "catalog",
+      "table": "BookWorkAuthors",
+      "qualifiedTable": "catalog.BookWorkAuthors",
+      "column": "AuthorOrder",
+      "constraintName": "DF_BookWorkAuthors_Order",
+      "sqlExpression": "1"
+    },
+    {
+      "schema": "circulation",
+      "table": "BookCopies",
+      "qualifiedTable": "circulation.BookCopies",
+      "column": "ConditionStatus",
+      "constraintName": "DF_BookCopies_Condition",
+      "sqlExpression": "1"
+    },
+    {
+      "schema": "circulation",
+      "table": "BookCopies",
+      "qualifiedTable": "circulation.BookCopies",
+      "column": "CirculationStatus",
+      "constraintName": "DF_BookCopies_Status",
+      "sqlExpression": "1"
+    },
+    {
+      "schema": "circulation",
+      "table": "BookCopies",
+      "qualifiedTable": "circulation.BookCopies",
+      "column": "IsDeleted",
+      "constraintName": "DF_BookCopies_Deleted",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "membership",
+      "table": "MembershipPlans",
+      "qualifiedTable": "membership.MembershipPlans",
+      "column": "IsActive",
+      "constraintName": "DF_MembershipPlans_Active",
+      "sqlExpression": "1"
+    },
+    {
+      "schema": "membership",
+      "table": "CustomerMemberships",
+      "qualifiedTable": "membership.CustomerMemberships",
+      "column": "CreatedAtUtc",
+      "constraintName": "DF_CustomerMemberships_Created",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "circulation",
+      "table": "BorrowingRules",
+      "qualifiedTable": "circulation.BorrowingRules",
+      "column": "MaxRenewals",
+      "constraintName": "DF_BorrowingRules_Renewals",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "circulation",
+      "table": "BorrowingRules",
+      "qualifiedTable": "circulation.BorrowingRules",
+      "column": "FinePerDay",
+      "constraintName": "DF_BorrowingRules_Fine",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "circulation",
+      "table": "BorrowingRules",
+      "qualifiedTable": "circulation.BorrowingRules",
+      "column": "IsActive",
+      "constraintName": "DF_BorrowingRules_Active",
+      "sqlExpression": "1"
+    },
+    {
+      "schema": "circulation",
+      "table": "BookReservations",
+      "qualifiedTable": "circulation.BookReservations",
+      "column": "RequestedAtUtc",
+      "constraintName": "DF_BookReservations_Requested",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "inventory",
+      "table": "Products",
+      "qualifiedTable": "inventory.Products",
+      "column": "IsActive",
+      "constraintName": "DF_Products_Active",
+      "sqlExpression": "1"
+    },
+    {
+      "schema": "inventory",
+      "table": "Warehouses",
+      "qualifiedTable": "inventory.Warehouses",
+      "column": "IsActive",
+      "constraintName": "DF_Warehouses_Active",
+      "sqlExpression": "1"
+    },
+    {
+      "schema": "inventory",
+      "table": "StockBalances",
+      "qualifiedTable": "inventory.StockBalances",
+      "column": "QuantityOnHand",
+      "constraintName": "DF_StockBalances_Qty",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "inventory",
+      "table": "StockBalances",
+      "qualifiedTable": "inventory.StockBalances",
+      "column": "QuantityReserved",
+      "constraintName": "DF_StockBalances_Reserved",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "inventory",
+      "table": "StockMovements",
+      "qualifiedTable": "inventory.StockMovements",
+      "column": "OccurredAtUtc",
+      "constraintName": "DF_StockMovements_Occurred",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "inventory",
+      "table": "Suppliers",
+      "qualifiedTable": "inventory.Suppliers",
+      "column": "IsActive",
+      "constraintName": "DF_Suppliers_Active",
+      "sqlExpression": "1"
+    },
+    {
+      "schema": "shop",
+      "table": "Storefronts",
+      "qualifiedTable": "shop.Storefronts",
+      "column": "IsActive",
+      "constraintName": "DF_Storefronts_Active",
+      "sqlExpression": "1"
+    },
+    {
+      "schema": "shop",
+      "table": "ProductListings",
+      "qualifiedTable": "shop.ProductListings",
+      "column": "IsPublished",
+      "constraintName": "DF_ProductListings_Published",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "shop",
+      "table": "Carts",
+      "qualifiedTable": "shop.Carts",
+      "column": "CreatedAtUtc",
+      "constraintName": "DF_Carts_Created",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "shop",
+      "table": "Orders",
+      "qualifiedTable": "shop.Orders",
+      "column": "DiscountTotal",
+      "constraintName": "DF_Orders_Discount",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "shop",
+      "table": "Orders",
+      "qualifiedTable": "shop.Orders",
+      "column": "ShippingTotal",
+      "constraintName": "DF_Orders_Shipping",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "shop",
+      "table": "Orders",
+      "qualifiedTable": "shop.Orders",
+      "column": "CreatedAtUtc",
+      "constraintName": "DF_Orders_Created",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "finance",
+      "table": "Invoices",
+      "qualifiedTable": "finance.Invoices",
+      "column": "TaxTotal",
+      "constraintName": "DF_Invoices_Tax",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "finance",
+      "table": "Payments",
+      "qualifiedTable": "finance.Payments",
+      "column": "CreatedAtUtc",
+      "constraintName": "DF_Payments_Created",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "finance",
+      "table": "Refunds",
+      "qualifiedTable": "finance.Refunds",
+      "column": "RequestedAtUtc",
+      "constraintName": "DF_Refunds_Requested",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "finance",
+      "table": "Expenses",
+      "qualifiedTable": "finance.Expenses",
+      "column": "RecordedAtUtc",
+      "constraintName": "DF_Expenses_Recorded",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "finance",
+      "table": "PayrollPeriods",
+      "qualifiedTable": "finance.PayrollPeriods",
+      "column": "CreatedAtUtc",
+      "constraintName": "DF_PayrollPeriods_Created",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "finance",
+      "table": "EmployeeSalaryRecords",
+      "qualifiedTable": "finance.EmployeeSalaryRecords",
+      "column": "CreatedAtUtc",
+      "constraintName": "DF_EmployeeSalary_Created",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "messaging",
+      "table": "Conversations",
+      "qualifiedTable": "messaging.Conversations",
+      "column": "CreatedAtUtc",
+      "constraintName": "DF_Conversations_Created",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "messaging",
+      "table": "Conversations",
+      "qualifiedTable": "messaging.Conversations",
+      "column": "IsClosed",
+      "constraintName": "DF_Conversations_Closed",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "messaging",
+      "table": "ConversationParticipants",
+      "qualifiedTable": "messaging.ConversationParticipants",
+      "column": "JoinedAtUtc",
+      "constraintName": "DF_ConversationParticipants_Joined",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "messaging",
+      "table": "Messages",
+      "qualifiedTable": "messaging.Messages",
+      "column": "SentAtUtc",
+      "constraintName": "DF_Messages_Sent",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "notifications",
+      "table": "UserNotifications",
+      "qualifiedTable": "notifications.UserNotifications",
+      "column": "CreatedAtUtc",
+      "constraintName": "DF_UserNotifications_Created",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "files",
+      "table": "FileAssets",
+      "qualifiedTable": "files.FileAssets",
+      "column": "CreatedAtUtc",
+      "constraintName": "DF_FileAssets_Created",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "files",
+      "table": "FileAssets",
+      "qualifiedTable": "files.FileAssets",
+      "column": "IsDeleted",
+      "constraintName": "DF_FileAssets_Deleted",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "devices",
+      "table": "Cameras",
+      "qualifiedTable": "devices.Cameras",
+      "column": "IsRecordingEnabled",
+      "constraintName": "DF_Cameras_Recording",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "devices",
+      "table": "DeviceCommands",
+      "qualifiedTable": "devices.DeviceCommands",
+      "column": "RequestedAtUtc",
+      "constraintName": "DF_DeviceCommands_Requested",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "devices",
+      "table": "VideoEvidenceClips",
+      "qualifiedTable": "devices.VideoEvidenceClips",
+      "column": "LegalHold",
+      "constraintName": "DF_VideoEvidence_LegalHold",
+      "sqlExpression": "0"
+    },
+    {
+      "schema": "devices",
+      "table": "VideoEvidenceClips",
+      "qualifiedTable": "devices.VideoEvidenceClips",
+      "column": "CreatedAtUtc",
+      "constraintName": "DF_VideoEvidence_Created",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "facilities",
+      "table": "Resources",
+      "qualifiedTable": "facilities.Resources",
+      "column": "IsReservable",
+      "constraintName": "DF_Resources_Reservable",
+      "sqlExpression": "1"
+    },
+    {
+      "schema": "facilities",
+      "table": "Resources",
+      "qualifiedTable": "facilities.Resources",
+      "column": "IsActive",
+      "constraintName": "DF_Resources_Active",
+      "sqlExpression": "1"
+    },
+    {
+      "schema": "facilities",
+      "table": "ResourceReservations",
+      "qualifiedTable": "facilities.ResourceReservations",
+      "column": "CreatedAtUtc",
+      "constraintName": "DF_ResourceReservations_Created",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "audit",
+      "table": "ActivityEvents",
+      "qualifiedTable": "audit.ActivityEvents",
+      "column": "OccurredAtUtc",
+      "constraintName": "DF_ActivityEvents_Occurred",
+      "sqlExpression": "SYSUTCDATETIME()"
+    },
+    {
+      "schema": "crm",
+      "table": "CustomerProfiles",
+      "qualifiedTable": "crm.CustomerProfiles",
+      "column": "Gender",
+      "constraintName": "DF_CustomerProfiles_Gender",
+      "sqlExpression": "(0)"
+    }
+  ]
+}

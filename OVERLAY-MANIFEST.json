@@ -1,0 +1,668 @@
+{
+  "baseline": "User-uploaded LibraryERP.rar repository snapshot",
+  "newFiles": 93,
+  "modifiedFiles": 17,
+  "deletedFiles": 0,
+  "files": [
+    {
+      "operation": "ADD",
+      "path": ".config/dotnet-tools.json",
+      "sizeBytes": 183,
+      "sha256": "52cc8673128e57353edfebf7a2ca00a896a0735b9e62fb38b102684baba04070"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Domain/docs/Fulfillment-Enum-Compatibility.md",
+      "sizeBytes": 1152,
+      "sha256": "77e45157b7f7bb82c7754c70b77fce5d3732ebc81633849f27e85fcb46dbc1d4"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/DependencyInjection/InfrastructureServiceCollectionExtensions.cs",
+      "sizeBytes": 912,
+      "sha256": "13d0a7dbb68fdff500b7ad9d2114a0e1ecd4e3443a98093ffcbfd82d332d5ed6"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/LibraryERP.Infrastructure.csproj",
+      "sizeBytes": 462,
+      "sha256": "ae17e1b446dadf624411303cf683998a3671ef49e87800c70e8549373d1fb267"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Migrations/README.md",
+      "sizeBytes": 2545,
+      "sha256": "06048d553e8b303006eb8449a5ff29342f5b5e0a1fb9e8df10b5b8db01e83627"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Audit/ActivityEventConfiguration.cs",
+      "sizeBytes": 5009,
+      "sha256": "8ddc259b28d559bd5dac2a01e44676a829470af666deef7b29f5dc7e5c83071f"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Catalog/AuthorConfiguration.cs",
+      "sizeBytes": 887,
+      "sha256": "78472a916780d79a1ef1680c24bf1abf72f51b518cf4b9cfda49d293db02956a"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Catalog/BookEditionCategoryConfiguration.cs",
+      "sizeBytes": 1629,
+      "sha256": "ce7f213e89f59287ca7e1e328788e2aead3b208a4bc3fb8dc50af15b58146567"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Catalog/BookEditionConfiguration.cs",
+      "sizeBytes": 3602,
+      "sha256": "39c99c2e6b62807b14b2a75cb9ec22b54e25eb98151239e773fd7c68e149d082"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Catalog/BookWorkAuthorConfiguration.cs",
+      "sizeBytes": 2010,
+      "sha256": "dc80aa06fc37209c9bdb83bb705e7cfa4f87cd4a56e8cea023b9f65c1f4d9c8e"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Catalog/BookWorkConfiguration.cs",
+      "sizeBytes": 1783,
+      "sha256": "d0111e6a738fc2933796a41ae348eafced9dcf9b00eac7230a883c44372574ab"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Catalog/CategoryConfiguration.cs",
+      "sizeBytes": 1546,
+      "sha256": "167031fadd1e2d488dace4e1944909fdc8be914a4ae7e3e9519c1c7ceab40b90"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Catalog/PublisherConfiguration.cs",
+      "sizeBytes": 1258,
+      "sha256": "939e9ae8dda316ccd775d242a92bdbb7d3bfca57c30abd0d069ffdcce8031fb7"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Circulation/BookCopyConfiguration.cs",
+      "sizeBytes": 4087,
+      "sha256": "bea27b66e1fd188d24f8bc30f117155fc58dcff09d12dd5df60265a4f737c091"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Circulation/BookReservationConfiguration.cs",
+      "sizeBytes": 3652,
+      "sha256": "6ab6f7251822d817838fecb30532ae090f6ad99beff64c8c63a5360f4e3fba79"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Circulation/BorrowingRuleConfiguration.cs",
+      "sizeBytes": 3534,
+      "sha256": "692d57617f455b8dc4cdc9477b345640c2e36f14138f31936436965509403e02"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Circulation/LoanConfiguration.cs",
+      "sizeBytes": 4949,
+      "sha256": "e660666e18d11381d3cdedd8ee971b4348aa715691a8ac0075ea0554ffeb0910"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Crm/CustomerAddressConfiguration.cs",
+      "sizeBytes": 3153,
+      "sha256": "75629a8c5d95276cb0cad86e79fe3de778fd2edd9531fbbf1d1ee0c1243e1726"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Crm/CustomerContactConfiguration.cs",
+      "sizeBytes": 2568,
+      "sha256": "e8774ab36fd4dee10dff68e3ee43934a23d7d2d63c8b73a279ae6207a28c5362"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Crm/CustomerInteractionConfiguration.cs",
+      "sizeBytes": 3549,
+      "sha256": "6cc7aa708009da52a30731b61495135b91fc095d039c9a73a96a9e220cfebb50"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Crm/CustomerProfileConfiguration.cs",
+      "sizeBytes": 5299,
+      "sha256": "cbe6e5915728af210cc8a0f8eeb2fa5d9671ebf601b912dd7708b45892ef0364"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Crm/CustomerTagAssignmentConfiguration.cs",
+      "sizeBytes": 1915,
+      "sha256": "a442080d207f278bb9127ca7a389fed4919f4924f874887354c42bef559d0ae8"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Crm/CustomerTagConfiguration.cs",
+      "sizeBytes": 1860,
+      "sha256": "0f2d4cd7a5fdfd2c556e7735ad10c94457ecbab077f20038e8422608d54535ad"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Crm/ServiceRequestConfiguration.cs",
+      "sizeBytes": 4801,
+      "sha256": "28c65fe728b1877f6fbb7edb7b5a2462040b171588940aeb9da5cd1e30245a06"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Devices/CameraConfiguration.cs",
+      "sizeBytes": 2396,
+      "sha256": "8d7ac9e3e92337a68df47caef2136cf402e795e1b4bdb5a2dc9a45d7653ad53f"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Devices/DeviceCommandConfiguration.cs",
+      "sizeBytes": 4088,
+      "sha256": "aeae3e55186cab86873e1076e9aa52e724d2833ba736a2a426124b12252aff91"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Devices/DeviceConfiguration.cs",
+      "sizeBytes": 4071,
+      "sha256": "5db3d44dfaced073fc4f2c1c564559e8a3ee485c8a323b7a080fdfca6ee83576"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Devices/SecurityIncidentConfiguration.cs",
+      "sizeBytes": 5032,
+      "sha256": "9bd6c058b921594adc0d31fd0aa09e7a6eb6e18d54fcb7f1e90c3c435047f871"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Devices/VideoEvidenceClipConfiguration.cs",
+      "sizeBytes": 3758,
+      "sha256": "9873e0eb513afbf678f75660948d99769ad071c734bb41b5f5c351a3f12647ee"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Facilities/ResourceConfiguration.cs",
+      "sizeBytes": 3120,
+      "sha256": "5ae19a3f04a4ae86edff8acae52244237e2806d563dd856126d2c6451e5a7c5f"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Facilities/ResourceReservationConfiguration.cs",
+      "sizeBytes": 3383,
+      "sha256": "c5f2498d9a543a1f24ed7a0bd04a5243295bf411b74c43a84c8874ac680e3338"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Files/FileAssetConfiguration.cs",
+      "sizeBytes": 4792,
+      "sha256": "e475fd1b2d74571646afe631d3e25fc6f5c98f31d3bfd9b978a74d7846089d0d"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Finance/EmployeeSalaryRecordConfiguration.cs",
+      "sizeBytes": 2643,
+      "sha256": "1c02e6622a1ec53d901be6343341967f933d820edeaeb160350c68119050f6b8"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Finance/ExpenseConfiguration.cs",
+      "sizeBytes": 2987,
+      "sha256": "66200abca5ab7b533ed682a9c6bb1fbe273f13360acbb3fbc42ced06f6b8d806"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Finance/InvoiceConfiguration.cs",
+      "sizeBytes": 5115,
+      "sha256": "9129d69e6a0144e26185622db72a8857484b0901f2273e93014a02c013a45ab7"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Finance/PaymentAttemptConfiguration.cs",
+      "sizeBytes": 3360,
+      "sha256": "4f3cd51e0c4c179da82356a7fb59a8f24c85190cd03289ba5d88830b05b06493"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Finance/PaymentConfiguration.cs",
+      "sizeBytes": 4484,
+      "sha256": "fdf1795a6ec936a9c2bbcb4fb7eade8a2e2c6ce271da95723ecf32622dbab278"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Finance/PayrollPeriodConfiguration.cs",
+      "sizeBytes": 2413,
+      "sha256": "b8bf1727789af750351d97208fdf1c1c3aaa35bb77283401cb13156a903e37c7"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Finance/PayslipConfiguration.cs",
+      "sizeBytes": 3688,
+      "sha256": "401fb00c11a2b914d3d8ba841a38c59fd34d40d6c76f9b1f52f7bd2b73802bfc"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Finance/RefundConfiguration.cs",
+      "sizeBytes": 3242,
+      "sha256": "3f826683d4bb5584acb600f69cf07e12c864d4f95d3a7e05a0538ba96ec274fb"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Identity/UserConfiguration.cs",
+      "sizeBytes": 3197,
+      "sha256": "56147330e6afa2694dc670ceece6a1602bdf31169ea89591a9260b8e3424b762"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Inventory/ProductConfiguration.cs",
+      "sizeBytes": 3486,
+      "sha256": "10b62f1bfed945458ddd4e8cd501a6d2357ed71a8c0dfafc16cebb2717516f38"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Inventory/StockBalanceConfiguration.cs",
+      "sizeBytes": 2881,
+      "sha256": "dcbbe95da4c41c995f5450aba4e366ed39ed456271dcbe2eb08da06a2e6d3f11"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Inventory/StockMovementConfiguration.cs",
+      "sizeBytes": 4236,
+      "sha256": "1c2bf3b35720121bb7d1a42807165b2901c053c5ccded20640f083a919e0ed87"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Inventory/SupplierConfiguration.cs",
+      "sizeBytes": 2099,
+      "sha256": "82e6a4fa77fbe8ac945446e62df46064f3f6e1756454da14ce87d3e6762ca980"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Inventory/WarehouseConfiguration.cs",
+      "sizeBytes": 2198,
+      "sha256": "90fdd6a1e424f90b53df7ba47b7573c9fd54dff6464de685f4eb9bf804e370af"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Membership/CustomerMembershipConfiguration.cs",
+      "sizeBytes": 3046,
+      "sha256": "bc07fff521269faecd7ae6dd12e1a13c6220ebbc7f5e4f2a890a4bba68b0e1aa"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Membership/MembershipPlanConfiguration.cs",
+      "sizeBytes": 2726,
+      "sha256": "cbfb9895d714e306010d44bfecf9a26284d47da5517e9227243afc837381c8b6"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Messaging/ConversationConfiguration.cs",
+      "sizeBytes": 3354,
+      "sha256": "9a1683253cc80e8cda5e70171c26f11124777c01dd550a1429239c13de7d060c"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Messaging/ConversationParticipantConfiguration.cs",
+      "sizeBytes": 3462,
+      "sha256": "c5f598ce4a29508efbb1ee7738b9734b7f5ad362695f36bb0050117daa78700d"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Messaging/MessageConfiguration.cs",
+      "sizeBytes": 3060,
+      "sha256": "5187c6ac5f284322f338c1598671f830033b59bb553c0252db8af008c405e58e"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Notifications/UserNotificationConfiguration.cs",
+      "sizeBytes": 3822,
+      "sha256": "9f52986f243758aa245d650e71134f6adfabe977c59fb8d44dd6aec2b7e20827"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Organization/BranchConfiguration.cs",
+      "sizeBytes": 5141,
+      "sha256": "9af8eb1db0dbfb2d350ded7fd3aacd86b74e0db76588f9c68cd56e2bb77268f4"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Organization/BranchServiceConfiguration.cs",
+      "sizeBytes": 2313,
+      "sha256": "39662e6f6c6faccc442f4fbf131f14373a31da2197e554f5d1e2d09ce04dd737"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Organization/TenantSettingConfiguration.cs",
+      "sizeBytes": 2003,
+      "sha256": "c1fbeb715003da035a605997bc875eac19bf428ef1c1553fe29db79efd3e8265"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Platform/PlatformPlanConfiguration.cs",
+      "sizeBytes": 1651,
+      "sha256": "dd2e86a29f71942ad566a56ad1b4623cb40e8f578a0396269dcb92d34bbccd69"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Platform/TenantConfiguration.cs",
+      "sizeBytes": 3175,
+      "sha256": "60840f70fd69da7df746bb72331d26404f820648dcdc7a7c68bd310c00b07775"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Platform/TenantSubscriptionConfiguration.cs",
+      "sizeBytes": 2920,
+      "sha256": "6e161d0a22b7db024fb66764930aaf183f395d3aa61c9ab8539e7db78527235b"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Security/PermissionConfiguration.cs",
+      "sizeBytes": 1248,
+      "sha256": "ed81658ad49a3840a832d38b5577db8177961d8844abf0273e39a88f3b615ec5"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Security/RoleConfiguration.cs",
+      "sizeBytes": 2096,
+      "sha256": "fa9f2e000137c3e1bebd1ed8cfaaa87c1e5ea3243c82a51ee67fff58ac74d5df"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Security/RolePermissionConfiguration.cs",
+      "sizeBytes": 1550,
+      "sha256": "8e8bb84e2bc774757dc1d5100143437ef0bdf134e9b970d2873beb6faa07c204"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Security/UserRoleAssignmentConfiguration.cs",
+      "sizeBytes": 3341,
+      "sha256": "d208e6ef8a79342c817e46aedfdffba46751aa24d60f6ae8e0779e976a15b627"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Security/UserTenantAccessConfiguration.cs",
+      "sizeBytes": 2211,
+      "sha256": "bcb205acc57785063fb114c95759d7e4deeeaef4402872061446313b90d11c8a"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Shop/CartConfiguration.cs",
+      "sizeBytes": 3231,
+      "sha256": "29e59ac7df623d09903e04fd77ae9e541ea08b7abd617b7a8672aece4765a931"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Shop/CartItemConfiguration.cs",
+      "sizeBytes": 3021,
+      "sha256": "a2ced7337fd223689079477edc4013f2af60e73f0bea6eff3f34087ee6e4a2de"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Shop/OrderConfiguration.cs",
+      "sizeBytes": 5641,
+      "sha256": "33c1350ac0e4fb84d9a7042a359fc3794a510b8d43b4c19814eecda633022a22"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Shop/OrderFulfillmentConfiguration.cs",
+      "sizeBytes": 4480,
+      "sha256": "f85e154c373869c50c4a4349f8d53465d95bbf80b8bdacf190dfe6a68f28f350"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Shop/OrderItemConfiguration.cs",
+      "sizeBytes": 3574,
+      "sha256": "4c04a0beca9702798f878d1477052200899583bb8d22024db1535f8405a9df59"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Shop/ProductListingConfiguration.cs",
+      "sizeBytes": 3518,
+      "sha256": "9cf0ba51ea71816d29408053f805e1f148da1e629b14deaf8c702dc642dceb22"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Shop/StorefrontConfiguration.cs",
+      "sizeBytes": 1804,
+      "sha256": "15a716c2c78de9ead1f15bb23364a6d009afe3b3a1f8f6c240f1f53da98efc64"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Staff/EmployeeBranchAssignmentConfiguration.cs",
+      "sizeBytes": 2641,
+      "sha256": "1e11ad30579970c5d335abf5c04861eee0cad2615bfac976f0561f4dd1c342c3"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/Configurations/Staff/EmployeeProfileConfiguration.cs",
+      "sizeBytes": 3579,
+      "sha256": "54ef81daefff45c710844f12c25ad0100940f53c8ba1823d4d2d4632011453aa"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/Persistence/LibraryErpDbContext.cs",
+      "sizeBytes": 11524,
+      "sha256": "675e79b11d9aea163f27eb9a3ae73b7feedfd37ead5b19a868df7b4b38de45e6"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/docs/Deep-Static-Audit.json",
+      "sizeBytes": 511,
+      "sha256": "05e5cdeca6f5a3d1a49482b31a0fcf4a632b6ff99562b563c9477f8550815237"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/docs/EFCore-Mapping-Strategy.md",
+      "sizeBytes": 4099,
+      "sha256": "93ab14a2849b5d6b0146752e39e0546f2864a7c7ce3d852fb03c7f3f4390967b"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/docs/FK-CLR-Type-Validation.json",
+      "sizeBytes": 89,
+      "sha256": "cd2deea6192dc698baf4ea732fe328d831143b2496cabad650ecaa97aca7207e"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/docs/Infrastructure-Model-Inventory.json",
+      "sizeBytes": 1252,
+      "sha256": "9f089c6df3bd7a000cc0c408c9ab9089433c67e531ad32b3c1bcc738b38b5270"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/docs/Migration-SQL-Exceptions.md",
+      "sizeBytes": 3258,
+      "sha256": "cc8ef2e11912340edafd5eb59e2d82d08b5597e16dd1ec00802a42f5a708f10e"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/docs/Sql-Defaults-Catalog.json",
+      "sizeBytes": 19250,
+      "sha256": "c8447dbcc54b03e9c4870bd722533a3e07f7806b24c5882137db18a64dfb2545"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/docs/Sql-Persistence-Catalog.json",
+      "sizeBytes": 101995,
+      "sha256": "f7f7a7da760954bcf964f3915c134183a5ec4f232c9c62f20739d137b4c3988b"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/docs/Sql-Persistence-Catalog.md",
+      "sizeBytes": 41954,
+      "sha256": "9b2446cb8bee8e7dadc836becb60b1907dd73cfe6ca263d5373ef21c96d194e1"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/docs/SqlSchemaModel.json",
+      "sizeBytes": 193313,
+      "sha256": "c1512742797d2f267c03e79376b1e5690387b2d1855c8d44539b4da8c6c9e387"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/docs/Static-Infrastructure-Build-Inventory.json",
+      "sizeBytes": 864,
+      "sha256": "df18e41930e195dd0ce3f52d07695985141786aae5fc605264bd5755f9907b09"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/docs/Static-Infrastructure-Validation.json",
+      "sizeBytes": 406,
+      "sha256": "89c478f7586d424ebda618717bdd3699f4f48269886851b36d403d3e359169a1"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/docs/source/LibraryERP_v0.4_Create_All_Tables_Phase8.sql",
+      "sizeBytes": 175362,
+      "sha256": "7e037c765f75636bcef6134106824df00bfe968b38f9c47e0bd5ed29e689b535"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/docs/source/Status-Type-Dictionary-v0.4.md",
+      "sizeBytes": 11181,
+      "sha256": "7012f48e0f6c29f0a574b7f432b86f617b9a4720de02450b589a4688e4e2c81f"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/scripts/deep-audit-infrastructure.py",
+      "sizeBytes": 14304,
+      "sha256": "60873d8b4b9449da7acf3d53ae583c34e1c855bd2c741f796ecedc86e612c865"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/scripts/validate-fk-clr-types.py",
+      "sizeBytes": 1451,
+      "sha256": "52560151ca113b2beed3657b3c3a782b11b48e02fcf777e9fbec38969e3267d8"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.Infrastructure/scripts/validate-infrastructure.py",
+      "sizeBytes": 7187,
+      "sha256": "5984628922dee3e0ad1da1cea90c2f6746cd7b651d7a4ba222527aa493ca7492"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.MigrationsHost/LibraryERP.MigrationsHost.csproj",
+      "sizeBytes": 571,
+      "sha256": "08f9cd9918fc0091793ec8fbf1af466674822607867f673ee37da604e4febd43"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.MigrationsHost/LibraryErpDesignTimeDbContextFactory.cs",
+      "sizeBytes": 1131,
+      "sha256": "a348f1972ef2a2915133cd652c7e501ef184d41c85416a51c865cb2a2b593f30"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.MigrationsHost/Program.cs",
+      "sizeBytes": 7384,
+      "sha256": "95fc164a07e752d4ac098ac9a8fb4bac5960ede2e831e322f281ddca85107ea5"
+    },
+    {
+      "operation": "ADD",
+      "path": "LibraryERP.MigrationsHost/README.md",
+      "sizeBytes": 1066,
+      "sha256": "52fab0ca88685c513713b479ff2438a9124c183272396770aee947a382681c70"
+    },
+    {
+      "operation": "REPLACE",
+      "path": ".github/workflows/ci.yml",
+      "sizeBytes": 1870,
+      "sha256": "35c2ec30912d34c97d781103cca256791b38604b1228c3e55fc86038829b6249"
+    },
+    {
+      "operation": "REPLACE",
+      "path": "LibraryERP.Domain/Entities/Shop/OrderFulfillment.cs",
+      "sizeBytes": 2077,
+      "sha256": "e10100d033c6510d37ac904fdc5580051482e7733c734a1d682a1c2e8e115741"
+    },
+    {
+      "operation": "REPLACE",
+      "path": "LibraryERP.Domain/Enums/Shop/FulfillmentType.cs",
+      "sizeBytes": 381,
+      "sha256": "dbf3f490ff5f4dd429a2b18e513d4fbd3cd58ffbaa3f1d08f95912d61b3c034c"
+    },
+    {
+      "operation": "REPLACE",
+      "path": "LibraryERP.Domain/README.md",
+      "sizeBytes": 4169,
+      "sha256": "e7747e574c2f3f5df1eba89dce59ddca42e17d9784f753fafb07b36373186f1f"
+    },
+    {
+      "operation": "REPLACE",
+      "path": "LibraryERP.Domain/docs/SqlSchemaModel.json",
+      "sizeBytes": 193315,
+      "sha256": "eebf5b9e63a222aa4cf8b79dd79c211a004ee82da24ddfd1c512ad009e238dde"
+    },
+    {
+      "operation": "REPLACE",
+      "path": "LibraryERP.Domain/docs/Static-Validation-Report.json",
+      "sizeBytes": 594,
+      "sha256": "fc41d5fe5ef204f7de7b7501f2c99e0102cc0a32c801e42656ecc9388efcbcd5"
+    },
+    {
+      "operation": "REPLACE",
+      "path": "LibraryERP.Domain/docs/Status-Type-Dictionary-v0.4.md",
+      "sizeBytes": 11181,
+      "sha256": "7012f48e0f6c29f0a574b7f432b86f617b9a4720de02450b589a4688e4e2c81f"
+    },
+    {
+      "operation": "REPLACE",
+      "path": "LibraryERP.Domain/docs/source/LibraryERP_v0.4_Status_Type_Dictionary_Final.md",
+      "sizeBytes": 11181,
+      "sha256": "7012f48e0f6c29f0a574b7f432b86f617b9a4720de02450b589a4688e4e2c81f"
+    },
+    {
+      "operation": "REPLACE",
+      "path": "LibraryERP.Domain/scripts/validate-domain.py",
+      "sizeBytes": 20357,
+      "sha256": "7a7f6003d76ea92c6e0eb8ceb597a7cf2023090b3fb4a64be23a408b8086d43d"
+    },
+    {
+      "operation": "REPLACE",
+      "path": "LibraryERP.Infrastructure/README.md",
+      "sizeBytes": 3546,
+      "sha256": "6e9c619b60466205c03f7273857fd86e5ba1347c54325d39b66308a38e458012"
+    },
+    {
+      "operation": "REPLACE",
+      "path": "LibraryERP.sln",
+      "sizeBytes": 1953,
+      "sha256": "87310a11b40aca0175344c73fa90ccfbcaa073962c26a53b5f277b66a1e5c9ab"
+    },
+    {
+      "operation": "REPLACE",
+      "path": "README.md",
+      "sizeBytes": 2997,
+      "sha256": "e39a6b9e416d787c6f2fc66a6eacec8e39bda6e78dd8f3b091683b722cf78bc4"
+    },
+    {
+      "operation": "REPLACE",
+      "path": "build.ps1",
+      "sizeBytes": 2235,
+      "sha256": "8b1cf1f6d6317d949bd5ea0c7d40d159e681ceec2bd660eda1533d7024445dcf"
+    },
+    {
+      "operation": "REPLACE",
+      "path": "build.sh",
+      "sizeBytes": 1165,
+      "sha256": "214679afb7cd7997d63e97a3f788055bb86e9d5b1f33a7e34596833b10610f49"
+    },
+    {
+      "operation": "REPLACE",
+      "path": "docs/Domain-Source-Manifest.json",
+      "sizeBytes": 15881,
+      "sha256": "9ad9a85593edb2cba80b85e9f63107c16b589a121a40f32ffa7a10661fc6efac"
+    },
+    {
+      "operation": "REPLACE",
+      "path": "docs/Repository-Validation-Result.json",
+      "sizeBytes": 417,
+      "sha256": "3876fdf80f417abfab5e97f0b881516a03f6e354e3c9906d508562830a40b1d9"
+    },
+    {
+      "operation": "REPLACE",
+      "path": "scripts/validate-repository.py",
+      "sizeBytes": 6013,
+      "sha256": "4b6663396e753bd5758b344716b91d550e1eb7de547ae179a07875382a7e5652"
+    }
+  ]
+}

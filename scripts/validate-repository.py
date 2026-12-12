@@ -21,10 +21,13 @@ expected_project_names = {
     "LibraryERP.Infrastructure",
     "LibraryERP.Application",
     "LibraryERP.Web",
+    "LibraryERP.MigrationsHost",
 }
 projects = list(ROOT.glob("LibraryERP.*/*.csproj"))
 actual_project_names = {project.parent.name for project in projects}
 check("LibraryERP.Domain" in actual_project_names, "The implemented Domain project is missing.")
+check("LibraryERP.Infrastructure" in actual_project_names, "The implemented Infrastructure project is missing.")
+check("LibraryERP.MigrationsHost" in actual_project_names, "The tooling-only MigrationsHost project is missing.")
 check(actual_project_names.issubset(expected_project_names), f"Unexpected project folder(s): {sorted(actual_project_names - expected_project_names)}.")
 for project in projects:
     tree = ET.parse(project).getroot()
@@ -46,6 +49,8 @@ solution_entries = re.findall(r'Project\([^\n]+?\) = "([^"]+)", "([^"]+\.csproj)
 solution_paths = {entry[1].replace("\\", "/") for entry in solution_entries}
 expected_solution_paths = {project.relative_to(ROOT).as_posix() for project in projects}
 check("LibraryERP.Domain/LibraryERP.Domain.csproj" in solution_paths, "LibraryERP.sln does not include LibraryERP.Domain.")
+check("LibraryERP.Infrastructure/LibraryERP.Infrastructure.csproj" in solution_paths, "LibraryERP.sln does not include Infrastructure.")
+check("LibraryERP.MigrationsHost/LibraryERP.MigrationsHost.csproj" in solution_paths, "LibraryERP.sln does not include MigrationsHost.")
 check(solution_paths == expected_solution_paths, f"Solution project entries differ from actual project files: {solution_paths} != {expected_solution_paths}.")
 
 # All four layer folders exist; not-yet-implemented folders remain README-only, with no fake projects.
@@ -57,6 +62,12 @@ domain_csproj = (ROOT / "LibraryERP.Domain" / "LibraryERP.Domain.csproj").read_t
 check("<TargetFramework>net8.0</TargetFramework>" in domain_csproj, "Domain does not target net8.0.")
 check("PackageReference" not in domain_csproj, "Domain must remain free of package dependencies.")
 check("ProjectReference" not in domain_csproj, "Domain must not reference other application layers.")
+infra_csproj = (ROOT / "LibraryERP.Infrastructure" / "LibraryERP.Infrastructure.csproj").read_text(encoding="utf-8")
+check("LibraryERP.Domain.csproj" in infra_csproj, "Infrastructure must reference Domain.")
+check("Microsoft.EntityFrameworkCore.SqlServer" in infra_csproj, "Infrastructure SQL Server provider reference is missing.")
+host_csproj = (ROOT / "LibraryERP.MigrationsHost" / "LibraryERP.MigrationsHost.csproj").read_text(encoding="utf-8")
+check("LibraryERP.Infrastructure.csproj" in host_csproj, "MigrationsHost must reference Infrastructure.")
+check("Microsoft.EntityFrameworkCore.Design" in host_csproj, "MigrationsHost EF Design reference is missing.")
 
 # Ensure no accidental credentials or local-only secrets are committed in textual project files.
 secret_patterns = [re.compile(r"(?i)(password|pwd)\s*=\s*[^;\s]+"), re.compile(r"(?i)(api[_-]?key|client[_-]?secret)\s*[:=]\s*['\"][^'\"]{8,}")]
