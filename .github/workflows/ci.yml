@@ -32,6 +32,9 @@ jobs:
         with:
           python-version: '3.x'
 
+      - name: Install Python CI dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-ci.txt
+
       - name: Validate repository structure and .NET 8 policy
         run: python scripts/validate-repository.py
 
