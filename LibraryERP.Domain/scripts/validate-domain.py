@@ -212,6 +212,16 @@ def main() -> None:
 
         local_cols = {c["name"]: c for c in child["columns"]}
         parent_cols = {c["name"]: c for c in parent["columns"]}
+        # SQL type equality is not enough for EF relationships: dependent and principal
+        # CLR key property types must also match (nullable wrappers may differ).
+        for local_name, principal_name in zip(fk["localColumns"], fk["parentColumns"]):
+            local_clr = child_props.get(local_name)
+            principal_clr = parent_props.get(principal_name)
+            if local_clr and principal_clr and local_clr.rstrip("?") != principal_clr.rstrip("?"):
+                errors.append(
+                    f"{fk['name']}: FK CLR property type mismatch "
+                    f"{local_name} ({local_clr}) != {principal_name} ({principal_clr})."
+                )
         if len(fk["localColumns"]) != len(fk["parentColumns"]):
             errors.append(f"{fk['name']}: FK column arity mismatch.")
         for local, principal in zip(fk["localColumns"], fk["parentColumns"]):

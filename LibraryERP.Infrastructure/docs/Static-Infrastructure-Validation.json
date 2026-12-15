@@ -1,0 +1,17 @@
+{
+  "status": "PASS_STATIC_INFRASTRUCTURE_CHECKS",
+  "entityConfigurations": 67,
+  "scalarColumns": 553,
+  "primaryKeys": 67,
+  "alternateKeys": 26,
+  "foreignKeys": 117,
+  "uniqueOnlyIndexes": 35,
+  "standaloneIndexes": 24,
+  "efModelIndexes": 59,
+  "checkConstraints": 109,
+  "sqlDefaultExpressions": 81,
+  "identityColumns": 60,
+  "rowVersionProperties": 7,
+  "enumByteProperties": 36,
+  "errors": []
+}

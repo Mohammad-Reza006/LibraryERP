@@ -4,6 +4,10 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryERP.Domain", "LibraryERP.Domain\LibraryERP.Domain.csproj", "{6C2A4A40-7D31-4C1D-A0D0-9B3A3C1E8A21}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryERP.Infrastructure", "LibraryERP.Infrastructure\LibraryERP.Infrastructure.csproj", "{B5CF7E6D-9A7A-4C5F-9BD1-4A4E628D9E10}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryERP.MigrationsHost", "LibraryERP.MigrationsHost\LibraryERP.MigrationsHost.csproj", "{C9C731D5-88E9-4BE8-8919-2C08C4DAA810}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -14,5 +18,13 @@ Global
 		{6C2A4A40-7D31-4C1D-A0D0-9B3A3C1E8A21}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6C2A4A40-7D31-4C1D-A0D0-9B3A3C1E8A21}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6C2A4A40-7D31-4C1D-A0D0-9B3A3C1E8A21}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B5CF7E6D-9A7A-4C5F-9BD1-4A4E628D9E10}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B5CF7E6D-9A7A-4C5F-9BD1-4A4E628D9E10}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B5CF7E6D-9A7A-4C5F-9BD1-4A4E628D9E10}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B5CF7E6D-9A7A-4C5F-9BD1-4A4E628D9E10}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C9C731D5-88E9-4BE8-8919-2C08C4DAA810}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C9C731D5-88E9-4BE8-8919-2C08C4DAA810}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C9C731D5-88E9-4BE8-8919-2C08C4DAA810}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C9C731D5-88E9-4BE8-8919-2C08C4DAA810}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

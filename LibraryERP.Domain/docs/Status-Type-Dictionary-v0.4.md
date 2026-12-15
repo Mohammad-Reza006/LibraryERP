@@ -35,7 +35,7 @@
 | 15 | `shop.Carts.Status` | `CartStatus : byte` | Active=1, ConvertedToOrder=2, Abandoned=3, Expired=4 | None |
 | 16 | `shop.Orders.FulfillmentMethod` | `FulfillmentMethod : byte` | Pickup=1, Delivery=2 | None |
 | 17 | `shop.Orders.OrderStatus` | `OrderStatus : byte` | PendingPayment=1, Confirmed=2, Processing=3, ReadyForPickup=4, Dispatched=5, Completed=6, Cancelled=7 | None |
-| 18 | `shop.OrderFulfillments.FulfillmentType` | `FulfillmentType : byte` | Pickup=1, Delivery=2; values match Orders.FulfillmentMethod | None |
+| 18 | `shop.OrderFulfillments.FulfillmentType` | `FulfillmentMethod : byte` | Pickup=1, Delivery=2; reuses Orders.FulfillmentMethod CLR enum so both sides of the composite FK have the same CLR key type | None |
 | 19 | `shop.OrderFulfillments.Status` | `FulfillmentStatus : byte` | Pending=1, Preparing=2, ReadyForPickup=3, Dispatched=4, Completed=5, Failed=6, Cancelled=7 | None |
 | 20 | `finance.Invoices.InvoiceType` | `InvoiceType : byte` | Membership=1, ShopOrder=2, ServiceRequest=3, Other=4 | None |
 | 21 | `finance.Invoices.Status` | `InvoiceStatus : byte` | Draft=1, Issued=2, PartiallyPaid=3, Paid=4, Cancelled=6; code 5 (Overdue) is reserved because overdue is derived from due date and outstanding balance | None |

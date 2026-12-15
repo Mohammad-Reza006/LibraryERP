@@ -48,3 +48,5 @@ The three latter projects are not implemented yet. Do not duplicate Domain entit
 ## Source provenance
 
 Generated from the exact v0.4 SQL and dictionary files in `docs/source/`. Their SHA-256 hashes, counts, and static validation results are recorded in `docs/Static-Validation-Report.json`.
+
+Fulfillment note: `Order.FulfillmentMethod` and `OrderFulfillment.FulfillmentType` share the `FulfillmentMethod` CLR enum to satisfy their composite EF foreign key. The SQL column remains named `FulfillmentType` and the persisted `tinyint` values remain 1/2. See `docs/Fulfillment-Enum-Compatibility.md`.
