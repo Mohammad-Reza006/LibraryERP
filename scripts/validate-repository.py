@@ -22,6 +22,8 @@ expected_project_names = {
     "LibraryERP.Application",
     "LibraryERP.Web",
     "LibraryERP.MigrationsHost",
+    "LibraryERP.Application.Tests",
+    "LibraryERP.Web.Tests",
 }
 projects = list(ROOT.glob("LibraryERP.*/*.csproj"))
 actual_project_names = {project.parent.name for project in projects}
@@ -37,7 +39,9 @@ for project in projects:
 
 props = ET.parse(ROOT / "Directory.Packages.props").getroot()
 for package in props.iter("PackageVersion"):
-    check(package.attrib.get("Version") == "8.0.34", f"EF package {package.attrib.get('Include')} is not pinned to 8.0.34.")
+    package_name = package.attrib.get("Include", "")
+    if package_name.startswith("Microsoft.EntityFrameworkCore"):
+        check(package.attrib.get("Version") == "8.0.34", f"EF package {package_name} is not pinned to 8.0.34.")
 
 build_targets = (ROOT / "Directory.Build.targets").read_text(encoding="utf-8")
 check("EnforceLibraryErpNet8Only" in build_targets and "$(TargetFramework)" in build_targets, "The .NET 8-only build guard is missing.")
@@ -64,7 +68,15 @@ check("PackageReference" not in domain_csproj, "Domain must remain free of packa
 check("ProjectReference" not in domain_csproj, "Domain must not reference other application layers.")
 infra_csproj = (ROOT / "LibraryERP.Infrastructure" / "LibraryERP.Infrastructure.csproj").read_text(encoding="utf-8")
 check("LibraryERP.Domain.csproj" in infra_csproj, "Infrastructure must reference Domain.")
+check("LibraryERP.Application.csproj" in infra_csproj, "Infrastructure must reference Application.")
+check("LibraryERP.Web.csproj" not in infra_csproj, "Infrastructure must not reference Web.")
 check("Microsoft.EntityFrameworkCore.SqlServer" in infra_csproj, "Infrastructure SQL Server provider reference is missing.")
+app_csproj = (ROOT / "LibraryERP.Application" / "LibraryERP.Application.csproj").read_text(encoding="utf-8")
+check("LibraryERP.Domain.csproj" in app_csproj, "Application must reference Domain.")
+check("LibraryERP.Infrastructure.csproj" not in app_csproj and "LibraryERP.Web.csproj" not in app_csproj, "Application must not reference Infrastructure or Web.")
+web_csproj = (ROOT / "LibraryERP.Web" / "LibraryERP.Web.csproj").read_text(encoding="utf-8")
+check("LibraryERP.Application.csproj" in web_csproj and "LibraryERP.Infrastructure.csproj" in web_csproj, "Web must reference Application and Infrastructure.")
+check("LibraryERP.Domain.csproj" not in web_csproj, "Web must not reference Domain directly.")
 host_csproj = (ROOT / "LibraryERP.MigrationsHost" / "LibraryERP.MigrationsHost.csproj").read_text(encoding="utf-8")
 check("LibraryERP.Infrastructure.csproj" in host_csproj, "MigrationsHost must reference Infrastructure.")
 check("Microsoft.EntityFrameworkCore.Design" in host_csproj, "MigrationsHost EF Design reference is missing.")

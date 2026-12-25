@@ -6,8 +6,8 @@ This is one monorepo for the four application layers. Domain and Infrastructure 
 |---|---|
 | `LibraryERP.Domain` | Implemented; persistence-independent |
 | `LibraryERP.Infrastructure` | Implemented; EF Core 8 SQL Server persistence |
-| `LibraryERP.Application` | Reserved for future use cases/DTOs |
-| `LibraryERP.Web` | Reserved for future ASP.NET Core API host |
+| `LibraryERP.Application` | Foundation for CQRS contracts, DTO conventions, and validation |
+| `LibraryERP.Web` | ASP.NET Core API composition root with health and OpenAPI |
 | `LibraryERP.MigrationsHost` | Tooling-only EF startup/verifier, not a fifth business layer |
 
 ## Fixed framework policy

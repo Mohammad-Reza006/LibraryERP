@@ -6,6 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\LibraryERP.Domain\LibraryERP.Domain.csproj" />
+    <ProjectReference Include="..\LibraryERP.Application\LibraryERP.Application.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />

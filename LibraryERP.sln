@@ -1,4 +1,4 @@
-Microsoft Visual Studio Solution File, Format Version 12.00
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
@@ -7,6 +7,14 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryERP.Infrastructure", "LibraryERP.Infrastructure\LibraryERP.Infrastructure.csproj", "{B5CF7E6D-9A7A-4C5F-9BD1-4A4E628D9E10}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryERP.MigrationsHost", "LibraryERP.MigrationsHost\LibraryERP.MigrationsHost.csproj", "{C9C731D5-88E9-4BE8-8919-2C08C4DAA810}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryERP.Application", "LibraryERP.Application\LibraryERP.Application.csproj", "{7C8A66CB-A3E8-4CC2-91F2-EB95660ED469}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryERP.Web", "LibraryERP.Web\LibraryERP.Web.csproj", "{09D591DE-60CB-46E4-9E51-1481F06F31A3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryERP.Application.Tests", "LibraryERP.Application.Tests\LibraryERP.Application.Tests.csproj", "{783F7FDE-13D3-43A4-847F-2FE6D04AEB17}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryERP.Web.Tests", "LibraryERP.Web.Tests\LibraryERP.Web.Tests.csproj", "{092C1D87-D9F8-425B-A446-44C27A3FE558}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -26,5 +34,21 @@ Global
 		{C9C731D5-88E9-4BE8-8919-2C08C4DAA810}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C9C731D5-88E9-4BE8-8919-2C08C4DAA810}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C9C731D5-88E9-4BE8-8919-2C08C4DAA810}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7C8A66CB-A3E8-4CC2-91F2-EB95660ED469}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7C8A66CB-A3E8-4CC2-91F2-EB95660ED469}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7C8A66CB-A3E8-4CC2-91F2-EB95660ED469}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7C8A66CB-A3E8-4CC2-91F2-EB95660ED469}.Release|Any CPU.Build.0 = Release|Any CPU
+		{09D591DE-60CB-46E4-9E51-1481F06F31A3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{09D591DE-60CB-46E4-9E51-1481F06F31A3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{09D591DE-60CB-46E4-9E51-1481F06F31A3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{09D591DE-60CB-46E4-9E51-1481F06F31A3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{783F7FDE-13D3-43A4-847F-2FE6D04AEB17}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{783F7FDE-13D3-43A4-847F-2FE6D04AEB17}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{783F7FDE-13D3-43A4-847F-2FE6D04AEB17}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{783F7FDE-13D3-43A4-847F-2FE6D04AEB17}.Release|Any CPU.Build.0 = Release|Any CPU
+		{092C1D87-D9F8-425B-A446-44C27A3FE558}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{092C1D87-D9F8-425B-A446-44C27A3FE558}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{092C1D87-D9F8-425B-A446-44C27A3FE558}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{092C1D87-D9F8-425B-A446-44C27A3FE558}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
