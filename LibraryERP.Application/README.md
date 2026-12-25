@@ -1,5 +1,5 @@
-# LibraryERP.Application — planned
+# LibraryERP.Application
 
-**Status:** Not implemented yet.
+The Application project is the foundation for feature-oriented use cases. It has no Infrastructure or Web dependency and references only Domain.
 
-This folder is reserved for use cases, application services, commands/queries, DTOs, validation orchestration, authorization policies, and transaction coordination. Application should depend on Domain, not on Web. Add its real `.csproj` and solution entry when the layer is implemented.
+It provides lightweight CQRS contracts, a sender for resolving handlers from dependency injection, and FluentValidation registration. It does not contain business features or repositories yet.

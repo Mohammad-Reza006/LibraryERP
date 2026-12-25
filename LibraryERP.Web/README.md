@@ -1,5 +1,5 @@
-# LibraryERP.Web — planned
+# LibraryERP.Web
 
-**Status:** Not implemented yet.
+The Web project is the ASP.NET Core API composition root. It references Application and Infrastructure and exposes REST endpoints under `/api/v1`.
 
-This folder is reserved for the ASP.NET Core API/web host, endpoint/controllers, authentication integration, configuration binding, and application composition root. Web will wire Application and Infrastructure together. Add its real `.csproj` and solution entry when the layer is implemented.
+The foundation includes controller-based API conventions, `/health` and `/api/v1/health` health endpoints, OpenAPI/Swagger, RFC 7807 problem responses, and consistent validation errors. It does not implement authentication or database-dependent behavior.

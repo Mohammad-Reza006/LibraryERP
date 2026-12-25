@@ -35,6 +35,9 @@ try {
     dotnet build $solution --configuration Release --no-restore
     if ($LASTEXITCODE -ne 0) { throw "dotnet build failed: $LASTEXITCODE" }
 
+    dotnet test $solution --configuration Release --no-build
+    if ($LASTEXITCODE -ne 0) { throw "Application/Web tests failed: $LASTEXITCODE" }
+
     dotnet run --project $hostProject --configuration Release --no-build -- --verify-model
     if ($LASTEXITCODE -ne 0) { throw "EF model verification failed: $LASTEXITCODE" }
 
