@@ -1,5 +1,5 @@
-using System.Diagnostics;
 using LibraryERP.Application.Common.Cqrs;
+using LibraryERP.Web.Validation;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,7 +7,8 @@ namespace LibraryERP.Web.ExceptionHandling;
 
 public sealed class GlobalExceptionHandler(
     IHostEnvironment environment,
-    ILogger<GlobalExceptionHandler> logger) : IExceptionHandler
+    ILogger<GlobalExceptionHandler> logger,
+    IProblemDetailsService problemDetailsService) : IExceptionHandler
 {
     public async ValueTask<bool> TryHandleAsync(
         HttpContext httpContext,
@@ -26,37 +27,33 @@ public sealed class GlobalExceptionHandler(
                     group => group.Key,
                     group => group.Select(error => error.ErrorMessage).ToArray());
 
-            var validationProblem = new ValidationProblemDetails(errors)
-            {
-                Status = StatusCodes.Status400BadRequest,
-                Title = "One or more validation errors occurred.",
-                Type = "https://tools.ietf.org/html/rfc9110#section-15.5.1",
-                Instance = httpContext.Request.Path
-            };
-            validationProblem.Extensions["traceId"] = Activity.Current?.Id ?? httpContext.TraceIdentifier;
-
-            httpContext.Response.StatusCode = StatusCodes.Status400BadRequest;
-            await httpContext.Response.WriteAsJsonAsync(validationProblem, cancellationToken);
+            var validationProblem = ApiProblemDetails.CreateValidationProblemDetails(httpContext, errors);
+            await WriteProblemDetailsAsync(httpContext, validationProblem);
             return true;
         }
 
-        var problem = new ProblemDetails
-        {
-            Status = StatusCodes.Status500InternalServerError,
-            Title = "An unexpected server error occurred.",
-            Type = "https://tools.ietf.org/html/rfc9110#section-15.6.1",
-            Instance = httpContext.Request.Path
-        };
+        var problem = ApiProblemDetails.CreateProblemDetails(
+            httpContext,
+            StatusCodes.Status500InternalServerError,
+            "An unexpected server error occurred.",
+            "https://tools.ietf.org/html/rfc9110#section-15.6.1");
 
         if (environment.IsDevelopment())
         {
             problem.Detail = exception.Message;
         }
 
-        problem.Extensions["traceId"] = Activity.Current?.Id ?? httpContext.TraceIdentifier;
-
-        httpContext.Response.StatusCode = StatusCodes.Status500InternalServerError;
-        await httpContext.Response.WriteAsJsonAsync(problem, cancellationToken);
+        await WriteProblemDetailsAsync(httpContext, problem);
         return true;
+    }
+
+    private async Task WriteProblemDetailsAsync(HttpContext httpContext, ProblemDetails problem)
+    {
+        httpContext.Response.StatusCode = problem.Status ?? StatusCodes.Status500InternalServerError;
+        await problemDetailsService.WriteAsync(new ProblemDetailsContext
+        {
+            HttpContext = httpContext,
+            ProblemDetails = problem
+        });
     }
 }

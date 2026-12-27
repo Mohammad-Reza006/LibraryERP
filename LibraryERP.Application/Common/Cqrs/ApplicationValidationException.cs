@@ -8,7 +8,8 @@ public sealed class ApplicationValidationException : Exception
     public ApplicationValidationException(IReadOnlyCollection<ValidationFailure> failures)
         : base("One or more application validation errors occurred.")
     {
-        Failures = failures;
+        ArgumentNullException.ThrowIfNull(failures);
+        Failures = failures.ToArray();
     }
 
     public IReadOnlyCollection<ValidationFailure> Failures { get; }

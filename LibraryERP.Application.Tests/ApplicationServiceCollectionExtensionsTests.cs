@@ -25,6 +25,7 @@ public sealed class ApplicationServiceCollectionExtensionsTests
         using var provider = CreateProvider();
         var sender = provider.GetRequiredService<ISender>();
         var command = new VoidCommand();
+        VoidCommandHandler.Reset();
 
         await sender.SendAsync(command);
 
@@ -55,6 +56,22 @@ public sealed class ApplicationServiceCollectionExtensionsTests
     }
 
     [Fact]
+    public async Task RuntimeAmbiguousHandlerRegistrationProducesClearError()
+    {
+        var services = new ServiceCollection();
+        services.AddLibraryErpApplication();
+        services.AddScoped<IQueryHandler<TestQuery, string>, TestQueryHandler>();
+        services.AddScoped<IQueryHandler<TestQuery, string>, TestQueryHandler>();
+        using var provider = services.BuildServiceProvider();
+        var sender = provider.GetRequiredService<ISender>();
+
+        var exception = await Assert.ThrowsAsync<InvalidOperationException>(
+            () => sender.SendQueryAsync<TestQuery, string>(new TestQuery("Ada")));
+
+        Assert.Contains("Multiple query handlers", exception.Message);
+    }
+
+    [Fact]
     public async Task DiscoversAndRunsValidator()
     {
         using var provider = CreateProvider();
@@ -70,6 +87,8 @@ public sealed class ApplicationServiceCollectionExtensionsTests
         using var provider = CreateProvider();
         var sender = provider.GetRequiredService<ISender>();
         ValidatedQueryHandler.Executed = false;
+        ValidatedQueryNameValidator.Executed = false;
+        ValidatedQueryDepartmentValidator.Executed = false;
 
         var exception = await Assert.ThrowsAsync<ApplicationValidationException>(
             () => sender.SendQueryAsync<ValidatedQuery, string>(
@@ -78,6 +97,8 @@ public sealed class ApplicationServiceCollectionExtensionsTests
 
         Assert.Equal(2, exception.Failures.Count);
         Assert.False(ValidatedQueryHandler.Executed);
+        Assert.True(ValidatedQueryNameValidator.Executed);
+        Assert.True(ValidatedQueryDepartmentValidator.Executed);
     }
 
     [Fact]
@@ -114,6 +135,9 @@ public sealed class ApplicationServiceCollectionExtensionsTests
 
         Assert.NotNull(provider.GetRequiredService<ISender>());
         Assert.NotEmpty(provider.GetServices<IValidator<ResultCommand>>());
+        Assert.DoesNotContain(
+            typeof(ISender).Assembly.GetReferencedAssemblies(),
+            reference => reference.Name?.StartsWith("Microsoft.AspNetCore", StringComparison.Ordinal) == true);
     }
 
     private static ServiceProvider CreateProvider()
@@ -142,6 +166,8 @@ public sealed record VoidCommand : ICommand;
 public sealed class VoidCommandHandler : ICommandHandler<VoidCommand>
 {
     public static bool Executed { get; private set; }
+    public static void Reset() => Executed = false;
+
     public Task HandleAsync(VoidCommand command, CancellationToken cancellationToken = default)
     {
         Executed = true;
@@ -158,6 +184,7 @@ public sealed class TestQueryHandler : IQueryHandler<TestQuery, string>
 
 public sealed record MissingQuery : IQuery<string>;
 
+
 public sealed record ValidatedQuery(string Name, string Department) : IQuery<string>;
 public sealed class ValidatedQueryHandler : IQueryHandler<ValidatedQuery, string>
 {
@@ -168,12 +195,35 @@ public sealed class ValidatedQueryHandler : IQueryHandler<ValidatedQuery, string
         return Task.FromResult($"{query.Name}-{query.Department}");
     }
 }
-public sealed class ValidatedQueryValidator : AbstractValidator<ValidatedQuery>
+public sealed class ValidatedQueryNameValidator : AbstractValidator<ValidatedQuery>
 {
-    public ValidatedQueryValidator()
+    public static bool Executed { get; set; }
+
+    public ValidatedQueryNameValidator()
     {
-        RuleFor(query => query.Name).NotEmpty();
-        RuleFor(query => query.Department).NotEmpty();
+        RuleFor(query => query.Name)
+            .NotEmpty()
+            .Must(_ =>
+            {
+                Executed = true;
+                return true;
+            });
+    }
+}
+
+public sealed class ValidatedQueryDepartmentValidator : AbstractValidator<ValidatedQuery>
+{
+    public static bool Executed { get; set; }
+
+    public ValidatedQueryDepartmentValidator()
+    {
+        RuleFor(query => query.Department)
+            .NotEmpty()
+            .Must(_ =>
+            {
+                Executed = true;
+                return true;
+            });
     }
 }
 

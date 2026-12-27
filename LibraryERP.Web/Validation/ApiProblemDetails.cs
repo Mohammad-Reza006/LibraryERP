@@ -6,6 +6,8 @@ namespace LibraryERP.Web.Validation;
 
 public static class ApiProblemDetails
 {
+    public const string ProblemJsonContentType = "application/problem+json";
+
     public static BadRequestObjectResult ValidationProblem(
         HttpContext httpContext,
         ModelStateDictionary modelState)
@@ -20,15 +22,48 @@ public static class ApiProblemDetails
                         : error.ErrorMessage)
                     .ToArray());
 
-        var problem = new ValidationProblemDetails(errors)
-        {
-            Status = StatusCodes.Status400BadRequest,
-            Title = "One or more validation errors occurred.",
-            Type = "https://tools.ietf.org/html/rfc9110#section-15.5.1",
-            Instance = httpContext.Request.Path
-        };
-        problem.Extensions["traceId"] = Activity.Current?.Id ?? httpContext.TraceIdentifier;
+        var problem = CreateValidationProblemDetails(httpContext, errors);
+        var result = new BadRequestObjectResult(problem);
+        result.ContentTypes.Add(ProblemJsonContentType);
+        return result;
+    }
 
-        return new BadRequestObjectResult(problem);
+    public static ValidationProblemDetails CreateValidationProblemDetails(
+        HttpContext httpContext,
+        IDictionary<string, string[]> errors)
+    {
+        var problem = new ValidationProblemDetails(errors);
+        SetCommonMetadata(
+            problem,
+            httpContext,
+            StatusCodes.Status400BadRequest,
+            "One or more validation errors occurred.",
+            "https://tools.ietf.org/html/rfc9110#section-15.5.1");
+        return problem;
+    }
+
+    public static ProblemDetails CreateProblemDetails(
+        HttpContext httpContext,
+        int status,
+        string title,
+        string type)
+    {
+        var problem = new ProblemDetails();
+        SetCommonMetadata(problem, httpContext, status, title, type);
+        return problem;
+    }
+
+    private static void SetCommonMetadata(
+        ProblemDetails problem,
+        HttpContext httpContext,
+        int status,
+        string title,
+        string type)
+    {
+        problem.Status = status;
+        problem.Title = title;
+        problem.Type = type;
+        problem.Instance = httpContext.Request.Path;
+        problem.Extensions["traceId"] = Activity.Current?.Id ?? httpContext.TraceIdentifier;
     }
 }

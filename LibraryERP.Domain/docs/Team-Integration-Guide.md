@@ -5,22 +5,26 @@
 ```text
 LibraryERP/
 ├── LibraryERP.sln
-├── LibraryERP.Domain/          # implemented
-├── LibraryERP.Infrastructure/  # planned
-├── LibraryERP.Application/     # planned
-└── LibraryERP.Web/             # planned
+├── LibraryERP.Domain/
+├── LibraryERP.Application/
+├── LibraryERP.Infrastructure/
+├── LibraryERP.Web/
+├── LibraryERP.MigrationsHost/
+├── LibraryERP.Application.Tests/
+└── LibraryERP.Web.Tests/
 ```
 
-This is one four-layer monorepo. `LibraryERP.Domain` is the only implemented project currently included in the root solution. The other three folders contain status/readme placeholders only; they are not fake project files.
+This is one monorepo. All seven projects are included in the root solution.
 
 ## Dependency boundaries
 
 - Domain has no project references.
 - Application references Domain.
-- Infrastructure references Domain and the Application abstractions that its adapters implement, once those contracts are designed.
+- Infrastructure references Domain only.
 - Web is the composition root and wires Application and Infrastructure together.
+- MigrationsHost references Infrastructure; each test project references its corresponding production project.
 
-Do not add references prematurely. Create each actual project, agree on its contracts, add it to `LibraryERP.sln`, and verify it targets `net8.0`.
+The repository validator enforces this graph and the `net8.0` target for each project.
 
 ## Team collaboration rules
 

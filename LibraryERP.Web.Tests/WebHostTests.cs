@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;
@@ -20,10 +21,12 @@ namespace LibraryERP.Web.Tests;
 public sealed class WebHostTests : IClassFixture<WebApplicationFactory<Program>>
 {
     private readonly WebApplicationFactory<Program> _factory;
+    private readonly IProblemDetailsService _problemDetailsService;
 
     public WebHostTests(WebApplicationFactory<Program> factory)
     {
         _factory = factory;
+        _problemDetailsService = factory.Services.GetRequiredService<IProblemDetailsService>();
     }
 
     [Theory]
@@ -84,11 +87,14 @@ public sealed class WebHostTests : IClassFixture<WebApplicationFactory<Program>>
 
         Assert.True(handled);
         Assert.Equal(StatusCodes.Status400BadRequest, context.Response.StatusCode);
+        Assert.Equal(ApiProblemDetails.ProblemJsonContentType, context.Response.ContentType);
 
         using var document = await ReadJson(context);
+        Assert.Equal(StatusCodes.Status400BadRequest, document.RootElement.GetProperty("status").GetInt32());
         Assert.Equal("One or more validation errors occurred.", document.RootElement.GetProperty("title").GetString());
+        Assert.Equal("https://tools.ietf.org/html/rfc9110#section-15.5.1", document.RootElement.GetProperty("type").GetString());
         Assert.Equal("/api/v1/test", document.RootElement.GetProperty("instance").GetString());
-        Assert.True(document.RootElement.TryGetProperty("traceId", out _));
+        Assert.Equal("test-trace", document.RootElement.GetProperty("traceId").GetString());
         Assert.Equal(2, document.RootElement.GetProperty("errors").GetProperty("Name").GetArrayLength());
     }
 
@@ -105,9 +111,14 @@ public sealed class WebHostTests : IClassFixture<WebApplicationFactory<Program>>
 
         Assert.True(handled);
         Assert.Equal(StatusCodes.Status500InternalServerError, context.Response.StatusCode);
+        Assert.Equal(ApiProblemDetails.ProblemJsonContentType, context.Response.ContentType);
 
         using var document = await ReadJson(context);
+        Assert.Equal(StatusCodes.Status500InternalServerError, document.RootElement.GetProperty("status").GetInt32());
         Assert.Equal("An unexpected server error occurred.", document.RootElement.GetProperty("title").GetString());
+        Assert.Equal("https://tools.ietf.org/html/rfc9110#section-15.6.1", document.RootElement.GetProperty("type").GetString());
+        Assert.Equal("/api/v1/test", document.RootElement.GetProperty("instance").GetString());
+        Assert.Equal("test-trace", document.RootElement.GetProperty("traceId").GetString());
         Assert.False(document.RootElement.TryGetProperty("detail", out _));
     }
 
@@ -137,17 +148,21 @@ public sealed class WebHostTests : IClassFixture<WebApplicationFactory<Program>>
         var result = ApiProblemDetails.ValidationProblem(httpContext, modelState);
 
         Assert.Equal(StatusCodes.Status400BadRequest, result.StatusCode);
+        Assert.Contains(ApiProblemDetails.ProblemJsonContentType, result.ContentTypes);
         var problem = Assert.IsType<ValidationProblemDetails>(result.Value);
         Assert.Equal("/api/v1/test", problem.Instance);
+        Assert.Equal(StatusCodes.Status400BadRequest, problem.Status);
+        Assert.Equal("https://tools.ietf.org/html/rfc9110#section-15.5.1", problem.Type);
+        Assert.Equal("test-trace", problem.Extensions["traceId"]);
         Assert.Equal(2, problem.Errors["Name"].Length);
-        Assert.True(problem.Extensions.ContainsKey("traceId"));
     }
 
-    private static GlobalExceptionHandler CreateExceptionHandler(bool development)
+    private GlobalExceptionHandler CreateExceptionHandler(bool development)
     {
         return new GlobalExceptionHandler(
             new TestHostEnvironment(development),
-            NullLogger<GlobalExceptionHandler>.Instance);
+            NullLogger<GlobalExceptionHandler>.Instance,
+            _problemDetailsService);
     }
 
     private static DefaultHttpContext CreateHttpContext(string path)

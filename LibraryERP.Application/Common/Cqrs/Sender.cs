@@ -14,12 +14,18 @@ internal sealed class Sender(IServiceProvider serviceProvider) : ISender
         ArgumentNullException.ThrowIfNull(query);
         await ValidateAsync(query, cancellationToken).ConfigureAwait(false);
 
-        var handler = serviceProvider.GetService<IQueryHandler<TQuery, TResponse>>();
-        if (handler is null)
+        var handlers = serviceProvider.GetServices<IQueryHandler<TQuery, TResponse>>().ToArray();
+        if (handlers.Length == 0)
         {
             throw new InvalidOperationException(
                 $"No query handler is registered for '{typeof(TQuery).Name}' returning '{typeof(TResponse).Name}'.");
         }
+        if (handlers.Length > 1)
+        {
+            throw new InvalidOperationException(
+                $"Multiple query handlers are registered for '{typeof(TQuery).Name}' returning '{typeof(TResponse).Name}'.");
+        }
+        var handler = handlers[0];
 
         return await handler.HandleAsync(query, cancellationToken).ConfigureAwait(false);
     }
@@ -32,12 +38,18 @@ internal sealed class Sender(IServiceProvider serviceProvider) : ISender
         ArgumentNullException.ThrowIfNull(command);
         await ValidateAsync(command, cancellationToken).ConfigureAwait(false);
 
-        var handler = serviceProvider.GetService<ICommandHandler<TCommand, TResponse>>();
-        if (handler is null)
+        var handlers = serviceProvider.GetServices<ICommandHandler<TCommand, TResponse>>().ToArray();
+        if (handlers.Length == 0)
         {
             throw new InvalidOperationException(
                 $"No command handler is registered for '{typeof(TCommand).Name}' returning '{typeof(TResponse).Name}'.");
         }
+        if (handlers.Length > 1)
+        {
+            throw new InvalidOperationException(
+                $"Multiple command handlers are registered for '{typeof(TCommand).Name}' returning '{typeof(TResponse).Name}'.");
+        }
+        var handler = handlers[0];
 
         return await handler.HandleAsync(command, cancellationToken).ConfigureAwait(false);
     }
@@ -50,12 +62,18 @@ internal sealed class Sender(IServiceProvider serviceProvider) : ISender
         ArgumentNullException.ThrowIfNull(command);
         await ValidateAsync(command, cancellationToken).ConfigureAwait(false);
 
-        var handler = serviceProvider.GetService<ICommandHandler<TCommand>>();
-        if (handler is null)
+        var handlers = serviceProvider.GetServices<ICommandHandler<TCommand>>().ToArray();
+        if (handlers.Length == 0)
         {
             throw new InvalidOperationException(
                 $"No command handler is registered for '{typeof(TCommand).Name}'.");
         }
+        if (handlers.Length > 1)
+        {
+            throw new InvalidOperationException(
+                $"Multiple command handlers are registered for '{typeof(TCommand).Name}'.");
+        }
+        var handler = handlers[0];
 
         await handler.HandleAsync(command, cancellationToken).ConfigureAwait(false);
     }

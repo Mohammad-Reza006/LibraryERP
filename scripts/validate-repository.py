@@ -2,7 +2,7 @@
 """Validate root monorepo structure and enforce the .NET 8-only policy."""
 from __future__ import annotations
 import json, re, sys, xml.etree.ElementTree as ET
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parents[1]
 errors: list[str] = []
 
@@ -30,12 +30,57 @@ actual_project_names = {project.parent.name for project in projects}
 check("LibraryERP.Domain" in actual_project_names, "The implemented Domain project is missing.")
 check("LibraryERP.Infrastructure" in actual_project_names, "The implemented Infrastructure project is missing.")
 check("LibraryERP.MigrationsHost" in actual_project_names, "The tooling-only MigrationsHost project is missing.")
+check(actual_project_names == expected_project_names, f"Expected exactly the seven production/test projects; found {sorted(actual_project_names)}.")
 check(actual_project_names.issubset(expected_project_names), f"Unexpected project folder(s): {sorted(actual_project_names - expected_project_names)}.")
+expected_references = {
+    "LibraryERP.Domain": set(),
+    "LibraryERP.Application": {"LibraryERP.Domain"},
+    "LibraryERP.Infrastructure": {"LibraryERP.Domain"},
+    "LibraryERP.Web": {"LibraryERP.Application", "LibraryERP.Infrastructure"},
+    "LibraryERP.MigrationsHost": {"LibraryERP.Infrastructure"},
+    "LibraryERP.Application.Tests": {"LibraryERP.Application"},
+    "LibraryERP.Web.Tests": {"LibraryERP.Web"},
+}
+
+def project_references(project: Path) -> set[str]:
+    tree = ET.parse(project).getroot()
+    return {
+        PurePosixPath(reference.attrib["Include"].replace("\\", "/")).parent.name
+        for reference in tree.iter("ProjectReference")
+    }
+
 for project in projects:
     tree = ET.parse(project).getroot()
     frameworks = [x.text for x in tree.iter("TargetFramework")]
     check(frameworks == ["net8.0"], f"{project.relative_to(ROOT)} must target only net8.0.")
     check(not list(tree.iter("TargetFrameworks")), f"{project.relative_to(ROOT)} must not multi-target.")
+    project_name = project.parent.name
+    check(
+        project_references(project) == expected_references.get(project_name, set()),
+        f"{project.relative_to(ROOT)} project references must be exactly {sorted(expected_references.get(project_name, set()))}; "
+        f"found {sorted(project_references(project))}.",
+    )
+
+# Project-reference graph must be acyclic.
+graph = {project.parent.name: project_references(project) for project in projects}
+visiting: set[str] = set()
+visited: set[str] = set()
+
+def visit(project_name: str) -> bool:
+    if project_name in visiting:
+        return False
+    if project_name in visited:
+        return True
+    visiting.add(project_name)
+    for referenced in graph.get(project_name, set()):
+        if not visit(referenced):
+            return False
+    visiting.remove(project_name)
+    visited.add(project_name)
+    return True
+
+for project_name in graph:
+    check(visit(project_name), f"Circular project dependency detected involving {project_name}.")
 
 props = ET.parse(ROOT / "Directory.Packages.props").getroot()
 for package in props.iter("PackageVersion"):
@@ -68,7 +113,6 @@ check("PackageReference" not in domain_csproj, "Domain must remain free of packa
 check("ProjectReference" not in domain_csproj, "Domain must not reference other application layers.")
 infra_csproj = (ROOT / "LibraryERP.Infrastructure" / "LibraryERP.Infrastructure.csproj").read_text(encoding="utf-8")
 check("LibraryERP.Domain.csproj" in infra_csproj, "Infrastructure must reference Domain.")
-check("LibraryERP.Application.csproj" in infra_csproj, "Infrastructure must reference Application.")
 check("LibraryERP.Web.csproj" not in infra_csproj, "Infrastructure must not reference Web.")
 check("Microsoft.EntityFrameworkCore.SqlServer" in infra_csproj, "Infrastructure SQL Server provider reference is missing.")
 app_csproj = (ROOT / "LibraryERP.Application" / "LibraryERP.Application.csproj").read_text(encoding="utf-8")

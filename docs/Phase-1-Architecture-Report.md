@@ -8,7 +8,7 @@ Phase 1 adds the Application and Web foundation projects on the existing .NET 8,
 
 - Domain: no project references.
 - Application: references Domain.
-- Infrastructure: references Domain and Application.
+- Infrastructure: references Domain only.
 - Web: references Application and Infrastructure.
 - MigrationsHost: references Infrastructure.
 - Application.Tests: references Application.
@@ -20,10 +20,12 @@ No reverse dependency direction was introduced.
 
 - Lightweight command/query contracts and generic command/query handlers.
 - `ISender` resolves handlers through dependency injection without a mediator package.
-- Concrete handlers and their closed generic interfaces are discovered and registered from the Application assembly.
+- Concrete handlers and their closed generic interfaces are discovered and registered from the Application assembly and explicitly supplied feature assemblies. Duplicate handler interfaces are rejected across those assemblies.
+- Missing and ambiguous handler resolution is explicit and deterministic.
 - `Sender` validates requests and throws `ApplicationValidationException` before dispatch.
 - `Dto` is a minimal DTO convention base record.
 - FluentValidation is registered from the Application assembly.
+- FluentValidation validators run asynchronously before dispatch; all failures are aggregated and the handler is not called when validation fails.
 - No repository abstraction, customer feature, CRM endpoint, authentication, or business implementation was added.
 
 ## Web
@@ -35,7 +37,7 @@ No reverse dependency direction was introduced.
 - Health routes are available at `/health` and `/api/v1/health`.
 - Swagger/OpenAPI is enabled in Development.
 - Global exception handling returns RFC 7807 Problem Details for application validation and unexpected exceptions.
-- Model-state and application validation failures use consistent 400 validation responses.
+- Model-state and application validation failures share status, type, title, instance, trace ID, validation errors, and `application/problem+json` response metadata.
 - Production responses do not include exception details.
 
 ## Configuration
@@ -61,7 +63,7 @@ Existing EF Core 8.0.34 packages remain pinned.
 
 ## Validation
 
-The repository, Domain, FK CLR compatibility, Infrastructure, and deep Infrastructure validators pass.
+The repository validator enforces the exact project-reference graph, project inventory, and `net8.0` targets. The Domain, FK CLR compatibility, Infrastructure, and deep Infrastructure validators also pass.
 
 The Release solution build passes with zero warnings and zero errors.
 

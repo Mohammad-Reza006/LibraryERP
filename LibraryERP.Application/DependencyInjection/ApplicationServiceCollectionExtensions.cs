@@ -17,22 +17,24 @@ public static class ApplicationServiceCollectionExtensions
         var assemblies = new[] { typeof(ApplicationServiceCollectionExtensions).Assembly }
             .Concat(additionalAssemblies)
             .Distinct();
+        var registeredInterfaces = new HashSet<Type>();
 
         foreach (var assembly in assemblies)
         {
             services.AddValidatorsFromAssembly(assembly);
-            RegisterHandlers(services, assembly);
+            RegisterHandlers(services, assembly, registeredInterfaces);
         }
 
         return services;
     }
 
-    private static void RegisterHandlers(IServiceCollection services, Assembly assembly)
+    private static void RegisterHandlers(
+        IServiceCollection services,
+        Assembly assembly,
+        ISet<Type> registeredInterfaces)
     {
-        var registeredInterfaces = new HashSet<Type>();
-
         foreach (var implementationType in assembly.GetTypes().Where(type =>
-                     type is { IsClass: true, IsAbstract: false }))
+                     type is { IsClass: true, IsAbstract: false } && !type.ContainsGenericParameters))
         {
             foreach (var interfaceType in implementationType.GetInterfaces())
             {
@@ -52,7 +54,7 @@ public static class ApplicationServiceCollectionExtensions
                 if (!registeredInterfaces.Add(interfaceType))
                 {
                     throw new InvalidOperationException(
-                        $"Multiple handlers are registered for '{interfaceType.Name}'.");
+                        $"Multiple handlers are registered for '{interfaceType.Name}', including '{implementationType.FullName}'.");
                 }
 
                 services.AddScoped(interfaceType, implementationType);
