@@ -2,7 +2,7 @@
   "sourceSql": "LibraryERP_v0.4_Create_All_Tables_Phase8.sql",
   "sourceSqlSha256": "7e037c765f75636bcef6134106824df00bfe968b38f9c47e0bd5ed29e689b535",
   "statusDictionary": "LibraryERP_v0.4_Status_Type_Dictionary_Final.md",
-  "statusDictionarySha256": "febe30127a0e84271234478af36ccdad72bfb0b7ea86632dfd24e0b59688f72e",
+  "statusDictionarySha256": "7012f48e0f6c29f0a574b7f432b86f617b9a4720de02450b589a4688e4e2c81f",
   "targetFramework": "net8.0",
   "entityCount": 67,
   "columnCount": 553,
@@ -7411,7 +7411,7 @@
       "schema": "shop",
       "table": "OrderFulfillments",
       "column": "FulfillmentType",
-      "name": "FulfillmentType",
+      "name": "FulfillmentMethod",
       "members": [
         [
           "Pickup",
