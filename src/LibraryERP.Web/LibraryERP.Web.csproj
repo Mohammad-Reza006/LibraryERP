@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\LibraryERP.Application\LibraryERP.Application.csproj" />
+    <ProjectReference Include="..\LibraryERP.Infrastructure\LibraryERP.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- Single source of truth: after every successful build, refresh the
+       portable deployment (app\ in this unified folder) from this project via
+       scripts\Publish-Portable.ps1. The script skips publishing when no
+       source changed, publishes to staging and swaps atomically, and keeps
+       the last working portable version if publishing fails.
+       - LIBRARYERP_PUBLISHING guard prevents recursion when the script
+         itself runs dotnet publish.
+       - Opt out for a single build with -p:AutoPublishPortable=false -->
+  <Target Name="PublishPortableAfterBuild" AfterTargets="Build"
+          Condition="'$(AutoPublishPortable)' != 'false' and '$(LIBRARYERP_PUBLISHING)' == '' and '$(DesignTimeBuild)' != 'true'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\..\scripts\Publish-Portable.ps1&quot;" />
+  </Target>
+
+</Project>

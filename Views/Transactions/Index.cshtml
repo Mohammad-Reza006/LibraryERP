@@ -1,0 +1,47 @@
+@model IEnumerable<LibraryERP.Models.Transaction>
+@{
+    ViewData["Title"] = "Transactions";
+    var all = Model.ToList();
+}
+
+<section class="page-head">
+    <div>
+        <h1>Transactions</h1>
+        <p class="subtitle">History of rentals, returns and sales.</p>
+    </div>
+    <a class="btn btn-ghost" asp-controller="Books" asp-action="Index">&#8592; Back to Inventory</a>
+</section>
+
+<section class="panel">
+    <div class="table-wrap">
+        <table class="inventory">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Book</th>
+                    <th>Type</th>
+                    <th class="num">Quantity</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!all.Any())
+                {
+                    <tr>
+                        <td colspan="4" class="empty">No transactions recorded yet.</td>
+                    </tr>
+                }
+                @foreach (var t in all)
+                {
+                    <tr>
+                        <td>@t.Date.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>@(t.Book?.Title ?? "(deleted book)")</td>
+                        <td>
+                            <span class="type type-@t.Type.ToString().ToLower()">@t.Type</span>
+                        </td>
+                        <td class="num">@t.Quantity</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

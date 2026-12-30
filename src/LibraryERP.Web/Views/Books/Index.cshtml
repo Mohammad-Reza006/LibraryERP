@@ -1,0 +1,156 @@
+@model LibraryERP.Web.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Inventory";
+    var all = Model.Books;
+    var stats = Model.Stats;
+    var search = Model.Search;
+}
+
+<section class="page-head">
+    <div>
+        <h1>Inventory Dashboard</h1>
+        <p class="subtitle">Manage your library books, stock and transactions.</p>
+    </div>
+    <a class="btn btn-primary" asp-controller="Books" asp-action="Create">
+        <span class="btn-plus">+</span> Register Book
+    </a>
+</section>
+
+<section class="stats">
+    <div class="stat-card">
+        <span class="stat-value">@stats.TotalTitles</span>
+        <span class="stat-label">Total Titles</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-value">@stats.TotalCopies</span>
+        <span class="stat-label">Total Copies</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-value stat-ok">@stats.AvailableCopies</span>
+        <span class="stat-label">Available Copies</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-value stat-rent">@stats.RentedCopies</span>
+        <span class="stat-label">Rented Copies</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-value stat-sale">@stats.SoldCopies</span>
+        <span class="stat-label">Sold Copies</span>
+    </div>
+</section>
+
+<section class="panel">
+    <form method="get" asp-controller="Books" asp-action="Index" class="search-bar">
+        <input type="search" name="search" value="@search"
+               placeholder="Search by title or author..." />
+        <button class="btn btn-primary" type="submit">Search</button>
+        @if (!string.IsNullOrWhiteSpace(search))
+        {
+            <a class="btn btn-ghost" asp-controller="Books" asp-action="Index">Clear</a>
+        }
+    </form>
+
+    <div class="table-wrap">
+        <table class="inventory">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>ISBN</th>
+                    <th>Category</th>
+                    <th>Options</th>
+                    <th class="num">Total</th>
+                    <th class="num">Rented</th>
+                    <th class="num">Sold</th>
+                    <th class="num">Available</th>
+                    <th>Status</th>
+                    <th class="actions">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!all.Any())
+                {
+                    <tr>
+                        <td colspan="11" class="empty">
+                            No books found@(string.IsNullOrWhiteSpace(search) ? "." : $" for \"{search}\".")
+                        </td>
+                    </tr>
+                }
+                @foreach (var book in all)
+                {
+                    <tr>
+                        <td class="title-cell">
+                            <span class="book-title">@book.Title</span>
+                            @if (!string.IsNullOrWhiteSpace(book.Description))
+                            {
+                                <span class="book-desc">@book.Description</span>
+                            }
+                        </td>
+                        <td>@book.Author</td>
+                        <td class="mono">@book.Isbn</td>
+                        <td><span class="chip">@book.Category</span></td>
+                        <td>
+                            @if (book.CanBeRented)
+                            {
+                                <span class="type type-rental">Rental</span>
+                            }
+                            @if (book.CanBeSold)
+                            {
+                                <span class="type type-sale">Sale</span>
+                            }
+                        </td>
+                        <td class="num">@book.TotalQuantity</td>
+                        <td class="num">@book.RentedQuantity</td>
+                        <td class="num">@book.SoldQuantity</td>
+                        <td class="num"><strong>@book.AvailableQuantity</strong></td>
+                        <td>
+                            @if (book.IsAvailable)
+                            {
+                                <span class="status status-ok">Available</span>
+                            }
+                            else
+                            {
+                                <span class="status status-out">Unavailable</span>
+                            }
+                        </td>
+                        <td class="actions">
+                            <div class="row-actions">
+                                @if (book.CanBeRented)
+                                {
+                                    <form method="post" asp-controller="Transactions" asp-action="Rent" class="inline-form">
+                                        <input type="hidden" name="bookId" value="@book.Id" />
+                                        <input type="number" name="quantity" value="1" min="1" class="qty-input" title="Quantity" />
+                                        <button class="mini-btn mini-rent" type="submit">Rent</button>
+                                    </form>
+                                }
+                                @if (book.RentedQuantity > 0)
+                                {
+                                    <form method="post" asp-controller="Transactions" asp-action="Return" class="inline-form">
+                                        <input type="hidden" name="bookId" value="@book.Id" />
+                                        <input type="number" name="quantity" value="1" min="1" class="qty-input" title="Quantity" />
+                                        <button class="mini-btn mini-return" type="submit">Return</button>
+                                    </form>
+                                }
+                                @if (book.CanBeSold)
+                                {
+                                    <form method="post" asp-controller="Transactions" asp-action="Sell" class="inline-form">
+                                        <input type="hidden" name="bookId" value="@book.Id" />
+                                        <input type="number" name="quantity" value="1" min="1" class="qty-input" title="Quantity" />
+                                        <button class="mini-btn mini-sell" type="submit">Sell</button>
+                                    </form>
+                                }
+                                <a class="icon-btn" asp-controller="Books" asp-action="Edit" asp-route-id="@book.Id" title="Edit">&#9998;</a>
+                                <form method="post" asp-controller="Books" asp-action="Delete" asp-route-id="@book.Id"
+                                      class="inline-form"
+                                      onsubmit="return confirm('Delete this book?');">
+                                    <input type="hidden" name="id" value="@book.Id" />
+                                    <button class="icon-btn icon-danger" type="submit" title="Delete">&#128465;</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

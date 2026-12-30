@@ -1,0 +1,167 @@
+@echo off
+setlocal EnableExtensions EnableDelayedExpansion
+title LibraryERP Launcher
+
+set "APP_URL=http://localhost:5096"
+set "APP_EXE=%~dp0app\LibraryERP.Web.exe"
+set "PREREQ_DIR=%~dp0Prerequisites"
+
+echo ============================================================
+echo  LibraryERP - Portable Launcher
+echo ============================================================
+echo.
+
+REM ----------------------------------------------------------
+REM Step 1: Locate SqlLocalDB.exe (LocalDB already installed?)
+REM ----------------------------------------------------------
+set "LOCALDB_EXE="
+where sqllocaldb >nul 2>&1
+if not errorlevel 1 set "LOCALDB_EXE=sqllocaldb"
+
+if not defined LOCALDB_EXE (
+    for %%V in (170 160 150 140 130 120) do (
+        if exist "%ProgramFiles%\Microsoft SQL Server\%%V\Tools\Binn\SqlLocalDB.exe" (
+            set "LOCALDB_EXE=%ProgramFiles%\Microsoft SQL Server\%%V\Tools\Binn\SqlLocalDB.exe"
+        )
+    )
+)
+
+if defined LOCALDB_EXE goto :localdb_found
+
+REM ----------------------------------------------------------
+REM LocalDB is missing: install it from the bundled installer.
+REM ----------------------------------------------------------
+echo [INFO] SQL Server LocalDB was not found on this computer.
+echo        It will be installed from the offline installer in:
+echo        %PREREQ_DIR%
+echo.
+
+set "INSTALLER_MSI="
+set "INSTALLER_EXE="
+if exist "%PREREQ_DIR%\SqlLocalDB.msi" set "INSTALLER_MSI=%PREREQ_DIR%\SqlLocalDB.msi"
+for %%F in ("%PREREQ_DIR%\SQLEXPR*.exe") do set "INSTALLER_EXE=%%~fF"
+
+if not defined INSTALLER_MSI if not defined INSTALLER_EXE (
+    echo [ERROR] No LocalDB installer was found in the Prerequisites folder.
+    echo.
+    echo         To run LibraryERP offline on this computer, either:
+    echo           1. Copy "SqlLocalDB.msi" - or the SQL Server Express
+    echo              bootstrapper "SQLEXPR_x64_ENU.exe" - into:
+    echo                 %PREREQ_DIR%
+    echo              then run this launcher again, OR
+    echo           2. Download and install SQL Server Express LocalDB once from:
+    echo                 https://www.microsoft.com/en-us/sql-server/sql-server-downloads
+    echo              then run this launcher again.
+    echo.
+    echo         LibraryERP cannot start without SQL Server LocalDB.
+    pause
+    exit /b 1
+)
+
+REM Installing requires administrator rights. Relaunch elevated if needed.
+net session >nul 2>&1
+if errorlevel 1 (
+    echo [INFO] Administrator permission is required to install SQL Server LocalDB.
+    echo        A Windows approval prompt will appear - please confirm.
+    echo        If you cancel the prompt, run this launcher again and approve it.
+    echo.
+    powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Process -FilePath '%~f0' -Verb RunAs"
+    exit /b 0
+)
+
+echo [INFO] Installing SQL Server LocalDB (this can take a few minutes)...
+if defined INSTALLER_MSI (
+    msiexec /i "!INSTALLER_MSI!" IACCEPTSQLLOCALDBLICENSETERMS=YES /quiet /norestart /log "%~dp0localdb-install.log"
+) else (
+    "!INSTALLER_EXE!" /ACTION=Install /FEATURES=SQLEngine /IACCEPTSQLSERVERLICENSETERMS /QUIET /NORestart
+)
+set "INSTALL_RC=%ERRORLEVEL%"
+if "!INSTALL_RC!"=="3010" (
+    echo [INFO] Installation succeeded; a Windows restart is recommended later. Continuing...
+)
+if not "!INSTALL_RC!"=="0" if not "!INSTALL_RC!"=="3010" (
+    echo [ERROR] SQL Server LocalDB installation failed with exit code !INSTALL_RC!.
+    echo         Check "%~dp0localdb-install.log" and the SQL Server setup logs in %TEMP%.
+    pause
+    exit /b 1
+)
+echo [INFO] SQL Server LocalDB installed.
+
+REM Re-locate SqlLocalDB.exe after install.
+set "LOCALDB_EXE="
+where sqllocaldb >nul 2>&1
+if not errorlevel 1 set "LOCALDB_EXE=sqllocaldb"
+if not defined LOCALDB_EXE (
+    for %%V in (170 160 150 140 130 120) do (
+        if exist "%ProgramFiles%\Microsoft SQL Server\%%V\Tools\Binn\SqlLocalDB.exe" (
+            set "LOCALDB_EXE=%ProgramFiles%\Microsoft SQL Server\%%V\Tools\Binn\SqlLocalDB.exe"
+        )
+    )
+)
+if not defined LOCALDB_EXE (
+    echo [ERROR] SqlLocalDB.exe still not found after installation.
+    echo         Please restart this launcher.
+    pause
+    exit /b 1
+)
+
+:localdb_found
+echo [INFO] SQL Server LocalDB found.
+
+REM ----------------------------------------------------------
+REM Step 2: Start the LocalDB instance.
+REM ----------------------------------------------------------
+echo [INFO] Starting SQL Server LocalDB instance (MSSQLLocalDB)...
+"%LOCALDB_EXE%" start MSSQLLocalDB >nul 2>&1
+if errorlevel 1 (
+    echo [INFO] Instance not running yet - creating and starting it...
+    "%LOCALDB_EXE%" create MSSQLLocalDB >nul 2>&1
+    "%LOCALDB_EXE%" start MSSQLLocalDB >nul 2>&1
+)
+"%LOCALDB_EXE%" info MSSQLLocalDB | findstr /I "State:" | findstr /I "Running" >nul
+if errorlevel 1 (
+    echo [ERROR] Could not start the SQL Server LocalDB instance.
+    pause
+    exit /b 1
+)
+echo [INFO] SQL Server LocalDB is running.
+
+REM ----------------------------------------------------------
+REM Step 3: Verify the application files exist.
+REM ----------------------------------------------------------
+if not exist "%APP_EXE%" (
+    echo [ERROR] Application executable not found:
+    echo           %APP_EXE%
+    echo         Please copy the complete deployment folder again.
+    pause
+    exit /b 1
+)
+
+REM ----------------------------------------------------------
+REM Step 4: Start the application.
+REM The app applies EF Core migrations on startup (creates the
+REM LibraryERP_Dev database if needed) without deleting data.
+REM ----------------------------------------------------------
+echo [INFO] Starting LibraryERP...
+echo        URL: %APP_URL%
+set "ASPNETCORE_URLS=%APP_URL%"
+set "ASPNETCORE_CONTENTROOT=%~dp0app"
+start "LibraryERP" /D "%~dp0app" "%APP_EXE%"
+
+REM Give the app a moment to start and run migrations.
+ping -n 5 127.0.0.1 >nul
+
+REM ----------------------------------------------------------
+REM Step 5: Open the website in the default browser.
+REM ----------------------------------------------------------
+echo [INFO] Opening the website in your browser...
+start "" "%APP_URL%"
+
+echo.
+echo ============================================================
+echo  LibraryERP is running at %APP_URL%
+echo  Keep this window open. Press any key to finish launcher
+echo  (the application keeps running in its own window).
+echo ============================================================
+pause >nul
+exit /b 0

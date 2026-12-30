@@ -1,0 +1,74 @@
+@model LibraryERP.Models.Book
+@{
+    ViewData["Title"] = "Edit Book";
+}
+
+<section class="page-head">
+    <div>
+        <h1>Edit Book</h1>
+        <p class="subtitle">Update the details below.</p>
+    </div>
+    <a class="btn btn-ghost" asp-controller="Books" asp-action="Index">&#8592; Back</a>
+</section>
+
+<section class="panel">
+    <form method="post" asp-controller="Books" asp-action="Edit" class="book-form">
+        <input type="hidden" asp-for="Id" />
+        <div asp-validation-summary="ModelOnly" class="val-summary"></div>
+
+        <div class="form-grid">
+            <div class="field">
+                <label asp-for="Title">Title</label>
+                <input asp-for="Title" />
+                <span class="field-error" asp-validation-for="Title"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Author">Author</label>
+                <input asp-for="Author" />
+                <span class="field-error" asp-validation-for="Author"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Isbn">ISBN</label>
+                <input asp-for="Isbn" />
+                <span class="field-error" asp-validation-for="Isbn"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Category">Category</label>
+                <input asp-for="Category" />
+                <span class="field-error" asp-validation-for="Category"></span>
+            </div>
+            <div class="field">
+                <label asp-for="TotalQuantity">Total Quantity</label>
+                <input asp-for="TotalQuantity" type="number" min="0" />
+                <span class="field-error" asp-validation-for="TotalQuantity"></span>
+            </div>
+            <div class="field">
+                <label>Available Options</label>
+                <div class="checkbox-row">
+                    <label class="checkbox">
+                        <input asp-for="CanBeRented" type="checkbox" />
+                        <span>Can be rented</span>
+                    </label>
+                    <label class="checkbox">
+                        <input asp-for="CanBeSold" type="checkbox" />
+                        <span>Can be sold</span>
+                    </label>
+                </div>
+            </div>
+            <div class="field field-full">
+                <label asp-for="Description">Description</label>
+                <textarea asp-for="Description" rows="3"></textarea>
+                <span class="field-error" asp-validation-for="Description"></span>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Save Changes</button>
+            <a class="btn btn-ghost" asp-controller="Books" asp-action="Index">Cancel</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

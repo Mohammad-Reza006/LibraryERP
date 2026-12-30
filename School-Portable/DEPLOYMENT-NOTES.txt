@@ -1,0 +1,30 @@
+LibraryERP Portable Deployment - Fixed Package
+=============================================
+This package is a clean, portable deployment of LibraryERP (ASP.NET Core 8, self-contained win-x64, SQL Server Express LocalDB).
+It is separate from the development project. The original project/database was not modified.
+
+WHAT CHANGED VS THE ORIGINAL LAUNCHER
+- Run-LibraryERP-Fixed.bat keeps the original LocalDB detection/install/elevation logic.
+- Step 4 now automatically finds an available port (5096-5199), starts the app with captured logs, verifies HTTP 200 on the selected port, opens the browser only after the app responds, and exits non-zero on failure.
+- LibraryERP-Run.ps1 scans ports 5096-5199 on both IPv4 and IPv6 loopback, selects the first available port, starts the app, captures logs, waits up to 90 seconds, and terminates a hung app on failure. If a port is taken between the check and the bind, it retries with the next port.
+- Logs default to %LOCALAPPDATA%\LibraryERP\logs\app-run.log and app-run.err.log. Set LOG_DIR to override.
+- The deployment folder does not need write access; logs are written outside it.
+
+REQUIREMENTS AND CAVEATS
+- Windows 10/11 x64. This x64 build does not support ARM64.
+- SQL Server Express LocalDB is required. If it is not installed, the launcher installs the bundled SqlLocalDB.msi, which requires an elevated administrator prompt. A standard user cannot install LocalDB; an administrator must do it or preinstall LocalDB.
+- Port 5096 is preferred. If it is in use, the launcher automatically tries 5097, 5098, ... up to 5199 and selects the first available port. The selected URL is displayed in the launcher window and opened in the browser. If no port is available in the range, the launcher shows an error and exits. No manual port configuration is needed.
+- The app uses the default LocalDB instance MSSQLLocalDB and database LibraryERP_Dev. It creates/migrates the database on first run and never deletes data.
+- No .NET SDK, Visual Studio, or internet access is required: the app is self-contained and the LocalDB installer is offline.
+- First run creates the database and applies EF Core migrations. The app does not read the old SQLite library.db or any development database.
+- The original Run-LibraryERP.bat and app were not modified. This package contains the fixed launcher and a trimmed copy of the published app (PDBs, build-state file, and appsettings.Development.json removed; they are not required at runtime).
+- Tested in an isolated simulation: new LocalDB instance MSSQLLocalDBTest, fresh database, fixed launcher, HTTP 200 for /, /Books, /Transactions; Unicode path and read-only deployment folder also passed. The MSI was verified by administrative extract/signature, not installed (installing/modifying the user's LocalDB was out of scope). A real clean Windows VM/Sandbox was not available.
+
+SCHOOL COMPUTER INSTRUCTIONS
+1. Copy the whole package folder to a local folder, e.g. C:\LibraryERP (avoid OneDrive/network/very long paths).
+2. If LocalDB is not installed, run the launcher as an administrator (or approve the UAC prompt). The first run installs the offline LocalDB MSI, creates/starts MSSQLLocalDB, creates/migrates LibraryERP_Dev, starts the app, and opens the browser.
+3. If LocalDB is already installed, run the launcher normally (double-click Run-LibraryERP-Fixed.bat). Approve a UAC prompt only if you are an administrator and the launcher asks to install something.
+4. Wait for the browser to open at the selected URL (shown in the launcher window). If it does not, check %LOCALAPPDATA%\LibraryERP\logs\app-run.log and app-run.err.log.
+5. To stop the app, close the app window or the launcher window. To restart, run the launcher again; existing data is kept.
+6. The launcher automatically selects an available port (5096-5199). No manual configuration is needed.
+7. If the deployment folder is read-only, it still works; logs are written to %LOCALAPPDATA%\LibraryERP\logs.

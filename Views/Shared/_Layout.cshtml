@@ -1,0 +1,44 @@
+@using LibraryERP.Models
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Library ERP</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" asp-controller="Books" asp-action="Index">
+                <span class="brand-mark">&#128218;</span>
+                <span class="brand-text">Library <span class="brand-accent">ERP</span></span>
+            </a>
+            <nav class="nav">
+                <a class="nav-link" asp-controller="Books" asp-action="Index">Inventory</a>
+                <a class="nav-link" asp-controller="Transactions" asp-action="Index">Transactions</a>
+                <a class="nav-link" asp-controller="Books" asp-action="Create">Add Book</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        @if (TempData["Success"] is string success)
+        {
+            <div class="alert alert-success">@success</div>
+        }
+        @if (TempData["Error"] is string error)
+        {
+            <div class="alert alert-error">@error</div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <div class="container">Library &amp; Inventory Management &mdash; Prototype</div>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
