@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PageTitleInventory" xml:space="preserve">
+    <value>Inventory</value>
+  </data>
+  <data name="BooksIndexHeading" xml:space="preserve">
+    <value>Inventory Dashboard</value>
+  </data>
+  <data name="BooksIndexSubtitle" xml:space="preserve">
+    <value>Manage your library books, stock and transactions.</value>
+  </data>
+  <data name="BooksIndexRegisterBook" xml:space="preserve">
+    <value>Register Book</value>
+  </data>
+  <data name="StatTotalTitles" xml:space="preserve">
+    <value>Total Titles</value>
+  </data>
+  <data name="StatTotalCopies" xml:space="preserve">
+    <value>Total Copies</value>
+  </data>
+  <data name="StatAvailableCopies" xml:space="preserve">
+    <value>Available Copies</value>
+  </data>
+  <data name="StatRentedCopies" xml:space="preserve">
+    <value>Rented Copies</value>
+  </data>
+  <data name="StatSoldCopies" xml:space="preserve">
+    <value>Sold Copies</value>
+  </data>
+  <data name="SearchPlaceholder" xml:space="preserve">
+    <value>Search by title or author...</value>
+  </data>
+  <data name="SearchButton" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="ClearButton" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="ColumnTitle" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="ColumnAuthor" xml:space="preserve">
+    <value>Author</value>
+  </data>
+  <data name="ColumnIsbn" xml:space="preserve">
+    <value>ISBN</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="ColumnOptions" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="ColumnTotal" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="ColumnRented" xml:space="preserve">
+    <value>Rented</value>
+  </data>
+  <data name="ColumnSold" xml:space="preserve">
+    <value>Sold</value>
+  </data>
+  <data name="ColumnAvailable" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="ColumnStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="ColumnActions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="NoBooksFound" xml:space="preserve">
+    <value>No books found.</value>
+  </data>
+  <data name="NoBooksFoundForSearch" xml:space="preserve">
+    <value>No books found for &quot;{0}&quot;.</value>
+  </data>
+  <data name="TransactionTypeRental" xml:space="preserve">
+    <value>Rental</value>
+  </data>
+  <data name="TransactionTypeReturn" xml:space="preserve">
+    <value>Return</value>
+  </data>
+  <data name="TransactionTypeSale" xml:space="preserve">
+    <value>Sale</value>
+  </data>
+  <data name="StatusAvailable" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="StatusUnavailable" xml:space="preserve">
+    <value>Unavailable</value>
+  </data>
+  <data name="ActionRent" xml:space="preserve">
+    <value>Rent</value>
+  </data>
+  <data name="ActionReturn" xml:space="preserve">
+    <value>Return</value>
+  </data>
+  <data name="ActionSell" xml:space="preserve">
+    <value>Sell</value>
+  </data>
+  <data name="TitleQuantity" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="TitleEdit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="TitleDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="ConfirmDeleteBook" xml:space="preserve">
+    <value>Delete this book?</value>
+  </data>
+</root>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BooksCreateTitle" xml:space="preserve">
+    <value>Register Book</value>
+  </data>
+  <data name="BooksCreateHeading" xml:space="preserve">
+    <value>Register New Book</value>
+  </data>
+  <data name="BooksCreateSubtitle" xml:space="preserve">
+    <value>Fill in the details below.</value>
+  </data>
+  <data name="BackButton" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="BackToInventory" xml:space="preserve">
+    <value>Back to Inventory</value>
+  </data>
+  <data name="LabelTitle" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="PlaceholderTitle" xml:space="preserve">
+    <value>e.g. The Hobbit</value>
+  </data>
+  <data name="LabelAuthor" xml:space="preserve">
+    <value>Author</value>
+  </data>
+  <data name="PlaceholderAuthor" xml:space="preserve">
+    <value>e.g. J.R.R. Tolkien</value>
+  </data>
+  <data name="LabelIsbn" xml:space="preserve">
+    <value>ISBN</value>
+  </data>
+  <data name="PlaceholderIsbn" xml:space="preserve">
+    <value>e.g. 9780547928227</value>
+  </data>
+  <data name="LabelCategory" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="PlaceholderCategory" xml:space="preserve">
+    <value>e.g. Fantasy</value>
+  </data>
+  <data name="LabelTotalQuantity" xml:space="preserve">
+    <value>Total Quantity</value>
+  </data>
+  <data name="LabelAvailableOptions" xml:space="preserve">
+    <value>Available Options</value>
+  </data>
+  <data name="CheckboxCanBeRented" xml:space="preserve">
+    <value>Can be rented</value>
+  </data>
+  <data name="CheckboxCanBeSold" xml:space="preserve">
+    <value>Can be sold</value>
+  </data>
+  <data name="LabelDescription" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="PlaceholderDescription" xml:space="preserve">
+    <value>Short description (optional)</value>
+  </data>
+  <data name="ButtonAddBook" xml:space="preserve">
+    <value>Add Book</value>
+  </data>
+  <data name="ButtonCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ButtonSaveChanges" xml:space="preserve">
+    <value>Save Changes</value>
+  </data>
+</root>

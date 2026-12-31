@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BookRented" xml:space="preserve">
+    <value>{0} نسخه از &quot;{1}&quot; جزیره شد.</value>
+  </data>
+  <data name="BookReturned" xml:space="preserve">
+    <value>{0} نسخه از &quot;{1}&quot; بازگردانده شد.</value>
+  </data>
+  <data name="BookSold" xml:space="preserve">
+    <value>{0} نسخه از &quot;{1}&quot; فروش یافت.</value>
+  </data>
+  <data name="ErrorBookNotFound" xml:space="preserve">
+    <value>کتاب یافت نشد.</value>
+  </data>
+  <data name="ErrorOperationFailed" xml:space="preserve">
+    <value>عملیات با شکست مواجه شد.</value>
+  </data>
+  <data name="ErrorNotAvailableForRental" xml:space="preserve">
+    <value>&quot;{0}&quot; برای جزیره کردن موجود نیست.</value>
+  </data>
+  <data name="ErrorNotAvailableForSale" xml:space="preserve">
+    <value>&quot;{0}&quot; برای فروش موجود نیست.</value>
+  </data>
+  <data name="ErrorQuantityMustBeAtLeastOne" xml:space="preserve">
+    <value>تعداد باید حداقل ۱ باشد.</value>
+  </data>
+  <data name="ErrorInsufficientCopies" xml:space="preserve">
+    <value>نسخ‌های کافی از &quot;{0}&quot; موجود نیست.</value>
+  </data>
+</root>

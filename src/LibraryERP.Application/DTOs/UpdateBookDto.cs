@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using LibraryERP.Application.Resources;
 
 namespace LibraryERP.Application.Dtos;
 
@@ -6,19 +7,19 @@ public class UpdateBookDto
 {
     public int Id { get; set; }
 
-    [Required(ErrorMessage = "Title is required.")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = "TitleRequired")]
     [StringLength(200)]
     public string Title { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Author is required.")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = "AuthorRequired")]
     [StringLength(150)]
     public string Author { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "ISBN is required.")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = "IsbnRequired")]
     [StringLength(20)]
     public string Isbn { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Category is required.")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = "CategoryRequired")]
     [StringLength(80)]
     public string Category { get; set; } = string.Empty;
 
@@ -29,6 +30,6 @@ public class UpdateBookDto
 
     public bool CanBeSold { get; set; }
 
-    [Range(0, 100000, ErrorMessage = "Total quantity must be zero or more.")]
+    [Range(0, 100000, ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = "TotalQuantityRange")]
     public int TotalQuantity { get; set; }
 }

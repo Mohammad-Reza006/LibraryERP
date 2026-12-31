@@ -1748,6 +1748,11 @@
             "assemblyVersion": "1.0.0",
             "fileVersion": "1.0.0.0"
           }
+        },
+        "resources": {
+          "fa-IR/LibraryERP.Application.resources.dll": {
+            "locale": "fa-IR"
+          }
         }
       },
       "LibraryERP.Domain/1.0.0": {

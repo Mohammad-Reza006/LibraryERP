@@ -1,10 +1,10 @@
 @{
-    ViewData["Title"] = "Error";
+    ViewData["Title"] = Local["ErrorTitle"];
 }
 <section class="page-head">
     <div>
-        <h1>Something went wrong</h1>
-        <p class="subtitle">An unexpected error occurred while processing your request.</p>
+        <h1>@Local["ErrorHeading"]</h1>
+        <p class="subtitle">@Local["ErrorSubtitle"]</p>
     </div>
-    <a class="btn btn-ghost" asp-controller="Books" asp-action="Index">Back to Inventory</a>
+    <a class="btn btn-ghost" asp-controller="Books" asp-action="Index">@Local["BackToInventory"]</a>
 </section>

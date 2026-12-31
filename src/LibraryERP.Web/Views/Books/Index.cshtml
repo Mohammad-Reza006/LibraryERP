@@ -1,6 +1,6 @@
 @model LibraryERP.Web.ViewModels.DashboardViewModel
 @{
-    ViewData["Title"] = "Inventory";
+    ViewData["Title"] = Local["PageTitleInventory"];
     var all = Model.Books;
     var stats = Model.Stats;
     var search = Model.Search;
@@ -8,45 +8,45 @@
 
 <section class="page-head">
     <div>
-        <h1>Inventory Dashboard</h1>
-        <p class="subtitle">Manage your library books, stock and transactions.</p>
+        <h1>@Local["BooksIndexHeading"]</h1>
+        <p class="subtitle">@Local["BooksIndexSubtitle"]</p>
     </div>
     <a class="btn btn-primary" asp-controller="Books" asp-action="Create">
-        <span class="btn-plus">+</span> Register Book
+        <span class="btn-plus">+</span> @Local["BooksIndexRegisterBook"]
     </a>
 </section>
 
 <section class="stats">
     <div class="stat-card">
         <span class="stat-value">@LocalizedFormat.Number(stats.TotalTitles)</span>
-        <span class="stat-label">Total Titles</span>
+        <span class="stat-label">@Local["StatTotalTitles"]</span>
     </div>
     <div class="stat-card">
         <span class="stat-value">@LocalizedFormat.Number(stats.TotalCopies)</span>
-        <span class="stat-label">Total Copies</span>
+        <span class="stat-label">@Local["StatTotalCopies"]</span>
     </div>
     <div class="stat-card">
         <span class="stat-value stat-ok">@LocalizedFormat.Number(stats.AvailableCopies)</span>
-        <span class="stat-label">Available Copies</span>
+        <span class="stat-label">@Local["StatAvailableCopies"]</span>
     </div>
     <div class="stat-card">
         <span class="stat-value stat-rent">@LocalizedFormat.Number(stats.RentedCopies)</span>
-        <span class="stat-label">Rented Copies</span>
+        <span class="stat-label">@Local["StatRentedCopies"]</span>
     </div>
     <div class="stat-card">
         <span class="stat-value stat-sale">@LocalizedFormat.Number(stats.SoldCopies)</span>
-        <span class="stat-label">Sold Copies</span>
+        <span class="stat-label">@Local["StatSoldCopies"]</span>
     </div>
 </section>
 
 <section class="panel">
     <form method="get" asp-controller="Books" asp-action="Index" class="search-bar">
         <input type="search" name="search" value="@search"
-               placeholder="Search by title or author..." />
-        <button class="btn btn-primary" type="submit">Search</button>
+               placeholder="@Local["SearchPlaceholder"]" />
+        <button class="btn btn-primary" type="submit">@Local["SearchButton"]</button>
         @if (!string.IsNullOrWhiteSpace(search))
         {
-            <a class="btn btn-ghost" asp-controller="Books" asp-action="Index">Clear</a>
+            <a class="btn btn-ghost" asp-controller="Books" asp-action="Index">@Local["ClearButton"]</a>
         }
     </form>
 
@@ -54,17 +54,17 @@
         <table class="inventory">
             <thead>
                 <tr>
-                    <th>Title</th>
-                    <th>Author</th>
-                    <th>ISBN</th>
-                    <th>Category</th>
-                    <th>Options</th>
-                    <th class="num">Total</th>
-                    <th class="num">Rented</th>
-                    <th class="num">Sold</th>
-                    <th class="num">Available</th>
-                    <th>Status</th>
-                    <th class="actions">Actions</th>
+                    <th>@Local["ColumnTitle"]</th>
+                    <th>@Local["ColumnAuthor"]</th>
+                    <th>@Local["ColumnIsbn"]</th>
+                    <th>@Local["ColumnCategory"]</th>
+                    <th>@Local["ColumnOptions"]</th>
+                    <th class="num">@Local["ColumnTotal"]</th>
+                    <th class="num">@Local["ColumnRented"]</th>
+                    <th class="num">@Local["ColumnSold"]</th>
+                    <th class="num">@Local["ColumnAvailable"]</th>
+                    <th>@Local["ColumnStatus"]</th>
+                    <th class="actions">@Local["ColumnActions"]</th>
                 </tr>
             </thead>
             <tbody>
@@ -72,7 +72,9 @@
                 {
                     <tr>
                         <td colspan="11" class="empty">
-                            No books found@(string.IsNullOrWhiteSpace(search) ? "." : $" for \"{search}\".")
+                            @(string.IsNullOrWhiteSpace(search)
+                                ? Local["NoBooksFound"]
+                                : Local["NoBooksFoundForSearch", search])
                         </td>
                     </tr>
                 }
@@ -92,11 +94,11 @@
                         <td>
                             @if (book.CanBeRented)
                             {
-                                <span class="type type-rental">Rental</span>
+                                <span class="type type-rental">@Local["TransactionTypeRental"]</span>
                             }
                             @if (book.CanBeSold)
                             {
-                                <span class="type type-sale">Sale</span>
+                                <span class="type type-sale">@Local["TransactionTypeSale"]</span>
                             }
                         </td>
                         <td class="num">@LocalizedFormat.Number(book.TotalQuantity)</td>
@@ -106,11 +108,11 @@
                         <td>
                             @if (book.IsAvailable)
                             {
-                                <span class="status status-ok">Available</span>
+                                <span class="status status-ok">@Local["StatusAvailable"]</span>
                             }
                             else
                             {
-                                <span class="status status-out">Unavailable</span>
+                                <span class="status status-out">@Local["StatusUnavailable"]</span>
                             }
                         </td>
                         <td class="actions">
@@ -119,32 +121,32 @@
                                 {
                                     <form method="post" asp-controller="Transactions" asp-action="Rent" class="inline-form">
                                         <input type="hidden" name="bookId" value="@book.Id" />
-                                        <input type="number" name="quantity" value="1" min="1" class="qty-input" title="Quantity" />
-                                        <button class="mini-btn mini-rent" type="submit">Rent</button>
+                                        <input type="number" name="quantity" value="1" min="1" class="qty-input" title="@Local["TitleQuantity"]" />
+                                        <button class="mini-btn mini-rent" type="submit">@Local["ActionRent"]</button>
                                     </form>
                                 }
                                 @if (book.RentedQuantity > 0)
                                 {
                                     <form method="post" asp-controller="Transactions" asp-action="Return" class="inline-form">
                                         <input type="hidden" name="bookId" value="@book.Id" />
-                                        <input type="number" name="quantity" value="1" min="1" class="qty-input" title="Quantity" />
-                                        <button class="mini-btn mini-return" type="submit">Return</button>
+                                        <input type="number" name="quantity" value="1" min="1" class="qty-input" title="@Local["TitleQuantity"]" />
+                                        <button class="mini-btn mini-return" type="submit">@Local["ActionReturn"]</button>
                                     </form>
                                 }
                                 @if (book.CanBeSold)
                                 {
                                     <form method="post" asp-controller="Transactions" asp-action="Sell" class="inline-form">
                                         <input type="hidden" name="bookId" value="@book.Id" />
-                                        <input type="number" name="quantity" value="1" min="1" class="qty-input" title="Quantity" />
-                                        <button class="mini-btn mini-sell" type="submit">Sell</button>
+                                        <input type="number" name="quantity" value="1" min="1" class="qty-input" title="@Local["TitleQuantity"]" />
+                                        <button class="mini-btn mini-sell" type="submit">@Local["ActionSell"]</button>
                                     </form>
                                 }
-                                <a class="icon-btn" asp-controller="Books" asp-action="Edit" asp-route-id="@book.Id" title="Edit">&#9998;</a>
+                                <a class="icon-btn" asp-controller="Books" asp-action="Edit" asp-route-id="@book.Id" title="@Local["TitleEdit"]">&#9998;</a>
                                 <form method="post" asp-controller="Books" asp-action="Delete" asp-route-id="@book.Id"
                                       class="inline-form"
-                                      onsubmit="return confirm('Delete this book?');">
+                                      onsubmit="return confirm(@Html.Raw(Json.Serialize(Local["ConfirmDeleteBook"])));">
                                     <input type="hidden" name="id" value="@book.Id" />
-                                    <button class="icon-btn icon-danger" type="submit" title="Delete">&#128465;</button>
+                                    <button class="icon-btn icon-danger" type="submit" title="@Local["TitleDelete"]">&#128465;</button>
                                 </form>
                             </div>
                         </td>

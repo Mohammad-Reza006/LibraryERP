@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BooksCreateTitle" xml:space="preserve">
+    <value>ثبت کتاب جدید</value>
+  </data>
+  <data name="BooksCreateHeading" xml:space="preserve">
+    <value>ثبت کتاب جدید</value>
+  </data>
+  <data name="BooksCreateSubtitle" xml:space="preserve">
+    <value>جزئیات زیر را پر کنید.</value>
+  </data>
+  <data name="BackButton" xml:space="preserve">
+    <value>بازگشت</value>
+  </data>
+  <data name="BackToInventory" xml:space="preserve">
+    <value>بازگشت به انبار</value>
+  </data>
+  <data name="LabelTitle" xml:space="preserve">
+    <value>عنوان</value>
+  </data>
+  <data name="PlaceholderTitle" xml:space="preserve">
+    <value>مثلاً هویت‌ها</value>
+  </data>
+  <data name="LabelAuthor" xml:space="preserve">
+    <value>نویسنده</value>
+  </data>
+  <data name="PlaceholderAuthor" xml:space="preserve">
+    <value>مثلاً جيه.آر.آر. تالکین</value>
+  </data>
+  <data name="LabelIsbn" xml:space="preserve">
+    <value>ISBN</value>
+  </data>
+  <data name="PlaceholderIsbn" xml:space="preserve">
+    <value>مثلاً ۹۷۸۰۵۴۷۹۲۸۲۲۷</value>
+  </data>
+  <data name="LabelCategory" xml:space="preserve">
+    <value>دسته‌بندی</value>
+  </data>
+  <data name="PlaceholderCategory" xml:space="preserve">
+    <value>مثلاً فانتزی</value>
+  </data>
+  <data name="LabelTotalQuantity" xml:space="preserve">
+    <value>تعداد کل</value>
+  </data>
+  <data name="LabelAvailableOptions" xml:space="preserve">
+    <value>گزینه‌های موجود</value>
+  </data>
+  <data name="CheckboxCanBeRented" xml:space="preserve">
+    <value>امکان جزیره</value>
+  </data>
+  <data name="CheckboxCanBeSold" xml:space="preserve">
+    <value>امکان فروش</value>
+  </data>
+  <data name="LabelDescription" xml:space="preserve">
+    <value>توضیحات</value>
+  </data>
+  <data name="PlaceholderDescription" xml:space="preserve">
+    <value>توضیح کوتاه (اختیاری)</value>
+  </data>
+  <data name="ButtonAddBook" xml:space="preserve">
+    <value>افزودن کتاب</value>
+  </data>
+  <data name="ButtonCancel" xml:space="preserve">
+    <value>لغو</value>
+  </data>
+  <data name="ButtonSaveChanges" xml:space="preserve">
+    <value>ذخیره تغییرات</value>
+  </data>
+</root>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BookRented" xml:space="preserve">
+    <value>Rented {0} copy(ies) of &quot;{1}&quot;.</value>
+  </data>
+  <data name="BookReturned" xml:space="preserve">
+    <value>Returned {0} copy(ies) of &quot;{1}&quot;.</value>
+  </data>
+  <data name="BookSold" xml:space="preserve">
+    <value>Sold {0} copy(ies) of &quot;{1}&quot;.</value>
+  </data>
+  <data name="ErrorBookNotFound" xml:space="preserve">
+    <value>Book not found.</value>
+  </data>
+  <data name="ErrorOperationFailed" xml:space="preserve">
+    <value>Operation failed.</value>
+  </data>
+  <data name="ErrorNotAvailableForRental" xml:space="preserve">
+    <value>&quot;{0}&quot; is not available for rental.</value>
+  </data>
+  <data name="ErrorNotAvailableForSale" xml:space="preserve">
+    <value>&quot;{0}&quot; is not available for sale.</value>
+  </data>
+  <data name="ErrorQuantityMustBeAtLeastOne" xml:space="preserve">
+    <value>Quantity must be at least 1.</value>
+  </data>
+  <data name="ErrorInsufficientCopies" xml:space="preserve">
+    <value>Not enough copies of &quot;{0}&quot; available.</value>
+  </data>
+</root>

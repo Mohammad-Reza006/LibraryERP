@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TransactionsTitle" xml:space="preserve">
+    <value>تراکنش‌ها</value>
+  </data>
+  <data name="TransactionsHeading" xml:space="preserve">
+    <value>تراکنش‌ها</value>
+  </data>
+  <data name="TransactionsSubtitle" xml:space="preserve">
+    <value>تاریخچه امانت‌ها، بازگشت‌ها و فروش‌ها.</value>
+  </data>
+  <data name="ColumnDate" xml:space="preserve">
+    <value>تاریخ</value>
+  </data>
+  <data name="ColumnBook" xml:space="preserve">
+    <value>کتاب</value>
+  </data>
+  <data name="ColumnType" xml:space="preserve">
+    <value>نوع</value>
+  </data>
+  <data name="ColumnQuantity" xml:space="preserve">
+    <value>تعداد</value>
+  </data>
+  <data name="TransactionTypeRental" xml:space="preserve">
+    <value>امانت</value>
+  </data>
+  <data name="TransactionTypeReturn" xml:space="preserve">
+    <value>بازگشت</value>
+  </data>
+  <data name="TransactionTypeSale" xml:space="preserve">
+    <value>فروش</value>
+  </data>
+  <data name="NoTransactionsYet" xml:space="preserve">
+    <value>هیچ تراکنشی ثبت نشده است.</value>
+  </data>
+</root>

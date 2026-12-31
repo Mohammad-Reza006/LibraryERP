@@ -1,15 +1,15 @@
 @model IEnumerable<LibraryERP.Application.Dtos.TransactionDto>
 @{
-    ViewData["Title"] = "Transactions";
+    ViewData["Title"] = Local["TransactionsTitle"];
     var all = Model.ToList();
 }
 
 <section class="page-head">
     <div>
-        <h1>Transactions</h1>
-        <p class="subtitle">History of rentals, returns and sales.</p>
+        <h1>@Local["TransactionsHeading"]</h1>
+        <p class="subtitle">@Local["TransactionsSubtitle"]</p>
     </div>
-    <a class="btn btn-ghost" asp-controller="Books" asp-action="Index">&#8592; Back to Inventory</a>
+    <a class="btn btn-ghost" asp-controller="Books" asp-action="Index">&#8592; @Local["BackToInventory"]</a>
 </section>
 
 <section class="panel">
@@ -17,17 +17,17 @@
         <table class="inventory">
             <thead>
                 <tr>
-                    <th>Date</th>
-                    <th>Book</th>
-                    <th>Type</th>
-                    <th class="num">Quantity</th>
+                    <th>@Local["ColumnDate"]</th>
+                    <th>@Local["ColumnBook"]</th>
+                    <th>@Local["ColumnType"]</th>
+                    <th class="num">@Local["ColumnQuantity"]</th>
                 </tr>
             </thead>
             <tbody>
                 @if (!all.Any())
                 {
                     <tr>
-                        <td colspan="4" class="empty">No transactions recorded yet.</td>
+                        <td colspan="4" class="empty">@Local["NoTransactionsYet"]</td>
                     </tr>
                 }
                 @foreach (var t in all)
@@ -36,7 +36,17 @@
                         <td>@LocalizedFormat.DateTime(t.Date)</td>
                         <td>@t.BookTitle</td>
                         <td>
-                            <span class="type type-@t.Type.ToString().ToLower()">@t.Type</span>
+                            @{
+                                var typeKey = t.Type switch
+                                {
+                                    LibraryERP.Domain.Enums.TransactionType.Rental => "TransactionTypeRental",
+                                    LibraryERP.Domain.Enums.TransactionType.Return => "TransactionTypeReturn",
+                                    LibraryERP.Domain.Enums.TransactionType.Sale => "TransactionTypeSale",
+                                    _ => "TransactionTypeRental"
+                                };
+                                var typeClass = t.Type.ToString().ToLower();
+                            }
+                            <span class="type type-@typeClass">@Local[typeKey]</span>
                         </td>
                         <td class="num">@LocalizedFormat.Number(t.Quantity)</td>
                     </tr>

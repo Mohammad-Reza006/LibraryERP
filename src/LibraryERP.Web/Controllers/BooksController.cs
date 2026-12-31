@@ -3,6 +3,8 @@ using LibraryERP.Application.Dashboard;
 using LibraryERP.Application.Dtos;
 using LibraryERP.Web.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Localization;
+using Microsoft.Extensions.Localization;
 
 namespace LibraryERP.Web.Controllers;
 
@@ -10,11 +12,13 @@ public class BooksController : Controller
 {
     private readonly BookService _bookService;
     private readonly DashboardService _dashboardService;
+    private readonly IStringLocalizer<BooksController> _localizer;
 
-    public BooksController(BookService bookService, DashboardService dashboardService)
+    public BooksController(BookService bookService, DashboardService dashboardService, IStringLocalizer<BooksController> localizer)
     {
         _bookService = bookService;
         _dashboardService = dashboardService;
+        _localizer = localizer;
     }
 
     public async Task<IActionResult> Index(string? search)
@@ -43,7 +47,7 @@ public class BooksController : Controller
         }
 
         await _bookService.CreateAsync(dto, HttpContext.RequestAborted);
-        TempData["Success"] = $"\"{dto.Title}\" was added to the inventory.";
+        TempData["Success"] = string.Format(_localizer["BookAdded"], dto.Title);
         return RedirectToAction(nameof(Index));
     }
 
@@ -69,7 +73,7 @@ public class BooksController : Controller
         }
 
         await _bookService.UpdateAsync(dto, HttpContext.RequestAborted);
-        TempData["Success"] = $"\"{dto.Title}\" was updated.";
+        TempData["Success"] = string.Format(_localizer["BookUpdated"], dto.Title);
         return RedirectToAction(nameof(Index));
     }
 
@@ -78,7 +82,7 @@ public class BooksController : Controller
     public async Task<IActionResult> Delete(int id)
     {
         await _bookService.DeleteAsync(id, HttpContext.RequestAborted);
-        TempData["Success"] = "Book removed from the inventory.";
+        TempData["Success"] = _localizer["BookRemoved"];
         return RedirectToAction(nameof(Index));
     }
 }

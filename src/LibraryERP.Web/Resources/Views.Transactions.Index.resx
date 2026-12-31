@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TransactionsTitle" xml:space="preserve">
+    <value>Transactions</value>
+  </data>
+  <data name="TransactionsHeading" xml:space="preserve">
+    <value>Transactions</value>
+  </data>
+  <data name="TransactionsSubtitle" xml:space="preserve">
+    <value>History of rentals, returns and sales.</value>
+  </data>
+  <data name="ColumnDate" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="ColumnBook" xml:space="preserve">
+    <value>Book</value>
+  </data>
+  <data name="ColumnType" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="ColumnQuantity" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="TransactionTypeRental" xml:space="preserve">
+    <value>Rental</value>
+  </data>
+  <data name="TransactionTypeReturn" xml:space="preserve">
+    <value>Return</value>
+  </data>
+  <data name="TransactionTypeSale" xml:space="preserve">
+    <value>Sale</value>
+  </data>
+  <data name="NoTransactionsYet" xml:space="preserve">
+    <value>No transactions recorded yet.</value>
+  </data>
+</root>

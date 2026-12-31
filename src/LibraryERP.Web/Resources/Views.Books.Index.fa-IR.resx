@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PageTitleInventory" xml:space="preserve">
+    <value>انبار</value>
+  </data>
+  <data name="BooksIndexHeading" xml:space="preserve">
+    <value>داشبورد انبار</value>
+  </data>
+  <data name="BooksIndexSubtitle" xml:space="preserve">
+    <value>مدیریت کتاب‌ها، موجودی و تراکنش‌های کتابخانه.</value>
+  </data>
+  <data name="BooksIndexRegisterBook" xml:space="preserve">
+    <value>ثبت کتاب جدید</value>
+  </data>
+  <data name="StatTotalTitles" xml:space="preserve">
+    <value>کل عناوین</value>
+  </data>
+  <data name="StatTotalCopies" xml:space="preserve">
+    <value>کل نسخ‌ها</value>
+  </data>
+  <data name="StatAvailableCopies" xml:space="preserve">
+    <value>نسخ‌های موجود</value>
+  </data>
+  <data name="StatRentedCopies" xml:space="preserve">
+    <value>نسخ‌های جزیره شده</value>
+  </data>
+  <data name="StatSoldCopies" xml:space="preserve">
+    <value>نسخ‌های فروخته شده</value>
+  </data>
+  <data name="SearchPlaceholder" xml:space="preserve">
+    <value>جستجو بر اساس عنوان یا نویسنده...</value>
+  </data>
+  <data name="SearchButton" xml:space="preserve">
+    <value>جستجو</value>
+  </data>
+  <data name="ClearButton" xml:space="preserve">
+    <value>پاکسازی</value>
+  </data>
+  <data name="ColumnTitle" xml:space="preserve">
+    <value>عنوان</value>
+  </data>
+  <data name="ColumnAuthor" xml:space="preserve">
+    <value>نویسنده</value>
+  </data>
+  <data name="ColumnIsbn" xml:space="preserve">
+    <value>ISBN</value>
+  </data>
+  <data name="ColumnCategory" xml:space="preserve">
+    <value>دسته‌بندی</value>
+  </data>
+  <data name="ColumnOptions" xml:space="preserve">
+    <value>امکانات</value>
+  </data>
+  <data name="ColumnTotal" xml:space="preserve">
+    <value>کل</value>
+  </data>
+  <data name="ColumnRented" xml:space="preserve">
+    <value>جزیره شده</value>
+  </data>
+  <data name="ColumnSold" xml:space="preserve">
+    <value>فروخته شده</value>
+  </data>
+  <data name="ColumnAvailable" xml:space="preserve">
+    <value>موجود</value>
+  </data>
+  <data name="ColumnStatus" xml:space="preserve">
+    <value>وضعیت</value>
+  </data>
+  <data name="ColumnActions" xml:space="preserve">
+    <value>عمليات</value>
+  </data>
+  <data name="NoBooksFound" xml:space="preserve">
+    <value>کتابی یافت نشد.</value>
+  </data>
+  <data name="NoBooksFoundForSearch" xml:space="preserve">
+    <value>کتابی برای &quot;{0}&quot; یافت نشد.</value>
+  </data>
+  <data name="TransactionTypeRental" xml:space="preserve">
+    <value>امانت</value>
+  </data>
+  <data name="TransactionTypeReturn" xml:space="preserve">
+    <value>بازگشت</value>
+  </data>
+  <data name="TransactionTypeSale" xml:space="preserve">
+    <value>فروش</value>
+  </data>
+  <data name="StatusAvailable" xml:space="preserve">
+    <value>موجود</value>
+  </data>
+  <data name="StatusUnavailable" xml:space="preserve">
+    <value>ناموجود</value>
+  </data>
+  <data name="ActionRent" xml:space="preserve">
+    <value>جزیره</value>
+  </data>
+  <data name="ActionReturn" xml:space="preserve">
+    <value>بازگشت</value>
+  </data>
+  <data name="ActionSell" xml:space="preserve">
+    <value>فروش</value>
+  </data>
+  <data name="TitleQuantity" xml:space="preserve">
+    <value>تعداد</value>
+  </data>
+  <data name="TitleEdit" xml:space="preserve">
+    <value>ویرایش</value>
+  </data>
+  <data name="TitleDelete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="ConfirmDeleteBook" xml:space="preserve">
+    <value>آیا مطمئن هستید که می‌خواهید این کتاب را حذف کنید؟</value>
+  </data>
+</root>
