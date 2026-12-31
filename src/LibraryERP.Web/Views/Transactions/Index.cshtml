@@ -33,12 +33,12 @@
                 @foreach (var t in all)
                 {
                     <tr>
-                        <td>@t.Date.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>@LocalizedFormat.DateTime(t.Date)</td>
                         <td>@t.BookTitle</td>
                         <td>
                             <span class="type type-@t.Type.ToString().ToLower()">@t.Type</span>
                         </td>
-                        <td class="num">@t.Quantity</td>
+                        <td class="num">@LocalizedFormat.Number(t.Quantity)</td>
                     </tr>
                 }
             </tbody>

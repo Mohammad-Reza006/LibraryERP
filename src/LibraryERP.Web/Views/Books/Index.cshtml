@@ -18,23 +18,23 @@
 
 <section class="stats">
     <div class="stat-card">
-        <span class="stat-value">@stats.TotalTitles</span>
+        <span class="stat-value">@LocalizedFormat.Number(stats.TotalTitles)</span>
         <span class="stat-label">Total Titles</span>
     </div>
     <div class="stat-card">
-        <span class="stat-value">@stats.TotalCopies</span>
+        <span class="stat-value">@LocalizedFormat.Number(stats.TotalCopies)</span>
         <span class="stat-label">Total Copies</span>
     </div>
     <div class="stat-card">
-        <span class="stat-value stat-ok">@stats.AvailableCopies</span>
+        <span class="stat-value stat-ok">@LocalizedFormat.Number(stats.AvailableCopies)</span>
         <span class="stat-label">Available Copies</span>
     </div>
     <div class="stat-card">
-        <span class="stat-value stat-rent">@stats.RentedCopies</span>
+        <span class="stat-value stat-rent">@LocalizedFormat.Number(stats.RentedCopies)</span>
         <span class="stat-label">Rented Copies</span>
     </div>
     <div class="stat-card">
-        <span class="stat-value stat-sale">@stats.SoldCopies</span>
+        <span class="stat-value stat-sale">@LocalizedFormat.Number(stats.SoldCopies)</span>
         <span class="stat-label">Sold Copies</span>
     </div>
 </section>
@@ -99,10 +99,10 @@
                                 <span class="type type-sale">Sale</span>
                             }
                         </td>
-                        <td class="num">@book.TotalQuantity</td>
-                        <td class="num">@book.RentedQuantity</td>
-                        <td class="num">@book.SoldQuantity</td>
-                        <td class="num"><strong>@book.AvailableQuantity</strong></td>
+                        <td class="num">@LocalizedFormat.Number(book.TotalQuantity)</td>
+                        <td class="num">@LocalizedFormat.Number(book.RentedQuantity)</td>
+                        <td class="num">@LocalizedFormat.Number(book.SoldQuantity)</td>
+                        <td class="num"><strong>@LocalizedFormat.Number(book.AvailableQuantity)</strong></td>
                         <td>
                             @if (book.IsAvailable)
                             {

@@ -3,6 +3,8 @@
 @{
     var cultureName = System.Globalization.CultureInfo.CurrentUICulture.Name;
     var isRtl = cultureName.StartsWith("fa");
+    var query = Context.Request.QueryString.ToString();
+    var returnUrl = Context.Request.Path + query;
 }
 <!DOCTYPE html>
 <html lang="@cultureName" dir="@(isRtl ? "rtl" : "ltr")">
@@ -25,7 +27,7 @@
                 <a class="nav-link" asp-controller="Books" asp-action="Create">@Local["NavAddBook"]</a>
             </nav>
             <form asp-controller="Home" asp-action="SetCulture" method="post" class="lang-selector">
-                <input type="hidden" name="returnUrl" value="@Context.Request.Path" />
+                <input type="hidden" name="returnUrl" value="@returnUrl" />
                 <button type="submit" name="culture" value="fa-IR" @(isRtl ? "aria-pressed=\"true\"" : "") class="lang-btn">@Local["LangPersian"]</button>
                 <button type="submit" name="culture" value="en-US" @(!isRtl ? "aria-pressed=\"true\"" : "") class="lang-btn">@Local["LangEnglish"]</button>
             </form>
